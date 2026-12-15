@@ -1,0 +1,79 @@
+{
+  "slug": "vingadores-doutor-destino-esgota-sessoes-estreia-madrugada",
+  "generatedAt": "2026-12-15T22:30:43.513Z",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Leda",
+  "styleDirective": "Natural Brazilian Portuguese narration by a woman in her mid-to-late twenties, with a warm, confident, engaging, and conversational voice and a natural podcast-style delivery. Maintain a fluid and consistent pace with expressive, controlled intonation and no sharp vocal peaks. Use authentic standard English phonetics for English and technical terms. For direct, rhetorical, and complex questions, use a natural rising interrogative inflection. Avoid commercial delivery, theatrical drama, and artificial rush.",
+  "styleDirectiveHash": "cf034ca6e0162a3a443ffc58d0e260f7eb3d8b21909b861197113cc35a8f97f6",
+  "summaryWavSha256": "81cba3a6c26a1a345eee7ea384a95cf365d8433aac247a15984987f4d105c4a7",
+  "summaryBytes": 1555244,
+  "fullWavSha256": "09438f213617757d18afd239b47bc031e1e3f8f99e6cbc33c276e57190d3f111",
+  "fullBytes": 11328524,
+  "profile": "podcast-studio",
+  "pipeline": "podcast-studio",
+  "integratedLufs": -18.085697411001377,
+  "truePeakDbtp": -1.256397439141429,
+  "callCount": 5,
+  "blocks": [
+    {
+      "index": 0,
+      "type": "synthesis",
+      "label": "seg-0",
+      "heading": "“Vingadores: Doutor Destino” esgota sessões de estreia e ganha horários extras na madrugada",
+      "pauseAfterMs": 250,
+      "startSegmentIndex": 0,
+      "endSegmentIndex": 0,
+      "charCount": 1192,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 1,
+      "type": "synthesis",
+      "label": "seg-1",
+      "heading": "Assista ao trailer",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 1,
+      "endSegmentIndex": 1,
+      "charCount": 140,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 2,
+      "type": "synthesis",
+      "label": "seg-2",
+      "heading": "Horários extras e formatos disponíveis",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 2,
+      "endSegmentIndex": 2,
+      "charCount": 815,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 3,
+      "type": "synthesis",
+      "label": "seg-3",
+      "heading": "De Homem de Ferro a Doutor Destino",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 3,
+      "endSegmentIndex": 3,
+      "charCount": 644,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 4,
+      "type": "synthesis",
+      "label": "seg-4",
+      "heading": "Colapso do multiverso e encontro de gerações",
+      "pauseAfterMs": 0,
+      "startSegmentIndex": 4,
+      "endSegmentIndex": 4,
+      "charCount": 754,
+      "callCount": 1,
+      "certified": false
+    }
+  ]
+}

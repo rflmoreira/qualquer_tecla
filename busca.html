@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <script>!function(){var d=document.documentElement;try{var t=localStorage.getItem("qualquer-tecla-theme");t=t==="dark"||t==="light"?t:"dark";d.setAttribute("data-theme",t);try{sessionStorage.removeItem("qt-stream-arrive")}catch(_){}var bg=t==="light"?"#f2f2f3":"#141414";d.classList.add("qt-loader-pending");var s=document.createElement("style");s.id="qt-loader-critical";s.textContent="html.qt-loader-pending::before{content:'';position:fixed;inset:0;z-index:49999;pointer-events:auto;background-color:"+bg+"}";(document.head||d).appendChild(s);window.__qtLoaderHeadTimer=setTimeout(function(){if(!window.__qtLoaderBooted){d.classList.remove("qt-loader-pending");var el=document.getElementById("qt-loader-critical");if(el&&el.parentNode)el.parentNode.removeChild(el)}},6000)}catch(e){d.setAttribute("data-theme","dark");d.classList.remove("qt-loader-pending")}}();</script>
+    <script src="assets/js/theme.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca | Qualquer Tecla</title>
+    <meta name="description" content="Busque notícias e análises no Qualquer Tecla.">
+    <meta name="robots" content="noindex,follow">
+    <link rel="canonical" href="https://qualquertecla.com.br/busca.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Busca | Qualquer Tecla">
+    <meta property="og:description" content="Busque notícias e análises no Qualquer Tecla.">
+    <meta property="og:site_name" content="Qualquer Tecla">
+    <meta name="twitter:card" content="summary">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="assets/vendor/phosphor/regular/Phosphor.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="assets/vendor/phosphor/fill/Phosphor-Fill.woff2">
+    <link rel="stylesheet" href="assets/vendor/phosphor/regular/style.css">
+    <link rel="stylesheet" href="assets/vendor/phosphor/fill/style.css">
+    <link rel="icon" href="favicon.ico?v=20261209mustard5" sizes="any">
+    <link rel="icon" href="assets/img/brand/qt-favicon-32x32.png?v=20261209mustard5" type="image/png" sizes="32x32">
+    <link rel="icon" href="assets/img/brand/qt-favicon-16x16.png?v=20261209mustard5" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="assets/img/brand/qt-apple-touch-icon.png?v=20261209mustard5">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Massive brand (.massive-brand-wrapper): Genos 700 latin — wordmark texture / static -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="https://fonts.gstatic.com/s/genos/v17/SlGNmQqPqpUOYTYjacb0Hc91fTwVTU_Yqki7CbN8A797.woff2">
+    <link href="https://fonts.googleapis.com/css2?family=Noticia+Text:ital,wght@0,400;0,700;1,400;1,700&family=Bricolage+Grotesque:wght@700;800&family=Genos:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css?v=20261215wcag1">
+    <link rel="stylesheet" href="assets/vendor/simple-scrollbar/simple-scrollbar.css">
+    <link rel="stylesheet" href="assets/css/public-skeleton.css?v=20261204iara2">
+</head>
+<body>
+    <script src="assets/js/page-loader.js?v=20261205pjax7"></script>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
+    <div id="app-header"></div>
+    <div id="app-mobile-menu"></div>
+
+    <div class="category-header" aria-hidden="true" data-watermark="brand">
+        <div class="category-title category-title--start">QUALQUER TECLA</div>
+        <div class="category-title category-title--end">QUALQUER TECLA</div>
+    </div>
+
+    <main class="container my-5 page-main-min" id="main-content">
+        <h1 class="search-results-heading" id="searchResultText">Buscar notícias</h1>
+        <div class="row g-4" id="search-results"></div>
+        <script>
+            (function () {
+                var el = document.getElementById('search-results');
+                if (!el) return;
+                var q = String(new URLSearchParams(window.location.search).get('q') || '').trim();
+                if (!q) {
+                    el.innerHTML =
+                        '<div class="col-12">' +
+                        '<div class="page-search-prompt">' +
+                        '<form class="page-search-form" action="busca.html" method="get" role="search">' +
+                        '<label class="visually-hidden" for="pageSearchInput">Buscar notícias</label>' +
+                        '<div class="input-group page-search-input-group">' +
+                        '<input type="search" class="form-control" id="pageSearchInput" name="q" placeholder="Buscar no Qualquer Tecla…" autocomplete="off" required>' +
+                        '<button type="submit" class="btn btn-gold">Buscar</button>' +
+                        '</div></form>' +
+                        '<p class="page-search-hint text-secondary mt-3 mb-0">Digite um termo ou use a lupa no topo da página.</p>' +
+                        '</div></div>';
+                    return;
+                }
+                el.setAttribute('aria-busy', 'true');
+                function card(titleW1, titleW2, excerptW2, extraCol) {
+                    return (
+                        '<div class="col-md-6 col-lg-4 latest-news-item' + (extraCol || '') + '">' +
+                        '<article class="editorial-card" aria-hidden="true">' +
+                        '<div class="img-wrapper qt-skel-host qt-skel--pending"><div class="qt-skel-fill"></div></div>' +
+                        '<div class="editorial-card-body">' +
+                        '<span class="qt-skel-line qt-skel-line--badge"></span>' +
+                        '<div class="qt-skel-lines qt-skel-lines--card-title">' +
+                        '<span class="qt-skel-line qt-skel-line--title ' + titleW1 + '"></span>' +
+                        '<span class="qt-skel-line qt-skel-line--title ' + titleW2 + '"></span>' +
+                        '</div>' +
+                        '<div class="qt-skel-lines qt-skel-lines--card-excerpt">' +
+                        '<span class="qt-skel-line qt-skel-line--excerpt qt-skel-line--w100"></span>' +
+                        '<span class="qt-skel-line qt-skel-line--excerpt ' + excerptW2 + '"></span>' +
+                        '</div></div></article></div>'
+                    );
+                }
+                el.innerHTML =
+                    card('qt-skel-line--w92', 'qt-skel-line--w64', 'qt-skel-line--w78', '') +
+                    card('qt-skel-line--w100', 'qt-skel-line--w48', 'qt-skel-line--w64', '') +
+                    card('qt-skel-line--w78', 'qt-skel-line--w64', 'qt-skel-line--w78', '') +
+                    card('qt-skel-line--w92', 'qt-skel-line--w40', 'qt-skel-line--w78', ' d-none d-md-block') +
+                    card('qt-skel-line--w100', 'qt-skel-line--w64', 'qt-skel-line--w48', ' d-none d-md-block') +
+                    card('qt-skel-line--w78', 'qt-skel-line--w64', 'qt-skel-line--w64', ' d-none d-lg-block');
+            })();
+        </script>
+    </main>
+
+    <div id="app-footer"></div>
+    <div id="app-search"></div>
+
+    <script>window.SITE_BASE = '';</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous" defer></script>
+    <script src="config/supabase.js" defer></script>
+    <script src="assets/js/utils/html.js?v=20260909prod1" defer></script>
+    <script src="assets/js/utils/format.js?v=20260909prod1" defer></script>
+    <script src="assets/js/data/mock-data.js?v=20261215news4" defer></script>
+    <script src="assets/js/api.js?v=20260909prod1" defer></script>
+    <script src="assets/js/consent.js?v=20260909prod1" defer></script>
+    <script src="assets/js/pwa-install.js?v=20261207mustard1" defer></script>
+    <script src="assets/js/keycap-logo.js?v=20261204pjax1" defer></script>
+    <script src="assets/js/page-transition.js?v=20261205pjax2" defer></script>
+    <script src="assets/js/layout.js?v=20261215fix1" defer></script>
+    <script src="assets/js/public-skeleton.js?v=20261204pjax1" defer></script>
+    <script src="assets/js/main.js?v=20261215fix1" defer></script>
+    <script src="assets/vendor/simple-scrollbar/simple-scrollbar.min.js" defer></script>
+    <script src="assets/js/simple-scrollbar-init.js?v=20261205loader2" defer></script>
+</body>
+</html>

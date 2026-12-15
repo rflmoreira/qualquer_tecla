@@ -1,0 +1,79 @@
+{
+  "slug": "rock-in-rio-2026-guia-completo",
+  "generatedAt": "2026-11-24T11:25:06.561Z",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Leda",
+  "styleDirective": "Natural Brazilian Portuguese narration by a woman in her mid-to-late twenties, with a warm, confident, engaging, and conversational voice and a natural podcast-style delivery. Maintain a fluid and consistent pace with expressive, controlled intonation and no sharp vocal peaks. Use authentic standard English phonetics for English and technical terms. For direct, rhetorical, and complex questions, use a natural rising interrogative inflection. Avoid commercial delivery, theatrical drama, and artificial rush.",
+  "styleDirectiveHash": "cf034ca6e0162a3a443ffc58d0e260f7eb3d8b21909b861197113cc35a8f97f6",
+  "summaryWavSha256": "c0a4625b3aeda58df2371a86167830b952fa198e8989e4350e4aeb70d2f3e665",
+  "summaryBytes": 1555244,
+  "fullWavSha256": "aacb6e6874c21442ee5d91f80d2093e90e0a06ee5a6e356127f3715221bc268c",
+  "fullBytes": 21619724,
+  "profile": "podcast-studio",
+  "pipeline": "podcast-studio",
+  "integratedLufs": -18.103601751490093,
+  "truePeakDbtp": -1.179967086642359,
+  "callCount": 5,
+  "blocks": [
+    {
+      "index": 0,
+      "type": "synthesis",
+      "label": "seg-0",
+      "heading": "Róque in Rio 2026: programação, como chegar, o que levar e como assistir ao festival",
+      "pauseAfterMs": 250,
+      "startSegmentIndex": 0,
+      "endSegmentIndex": 0,
+      "charCount": 877,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 1,
+      "type": "synthesis",
+      "label": "seg-1",
+      "heading": "Programação dia a dia",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 1,
+      "endSegmentIndex": 1,
+      "charCount": 1714,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 2,
+      "type": "synthesis",
+      "label": "seg-2",
+      "heading": "Como chegar à Cidade do Rock",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 2,
+      "endSegmentIndex": 2,
+      "charCount": 1563,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 3,
+      "type": "synthesis",
+      "label": "seg-3",
+      "heading": "O que levar (e o que não pode entrar)",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 3,
+      "endSegmentIndex": 3,
+      "charCount": 1231,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 4,
+      "type": "synthesis",
+      "label": "seg-4",
+      "heading": "Como ver o festival ao vivo",
+      "pauseAfterMs": 0,
+      "startSegmentIndex": 4,
+      "endSegmentIndex": 4,
+      "charCount": 1011,
+      "callCount": 1,
+      "certified": false
+    }
+  ]
+}

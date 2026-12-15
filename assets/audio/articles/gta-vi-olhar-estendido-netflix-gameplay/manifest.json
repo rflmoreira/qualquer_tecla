@@ -1,0 +1,79 @@
+{
+  "slug": "gta-vi-olhar-estendido-netflix-gameplay",
+  "generatedAt": "2026-11-22T02:36:17.400Z",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Leda",
+  "styleDirective": "Natural Brazilian Portuguese narration by a woman in her mid-to-late twenties, with a warm, confident, engaging, and conversational voice and a natural podcast-style delivery. Maintain a fluid and consistent pace with expressive, controlled intonation and no sharp vocal peaks. Use authentic standard English phonetics for English and technical terms. For direct, rhetorical, and complex questions, use a natural rising interrogative inflection. Avoid commercial delivery, theatrical drama, and artificial rush.",
+  "styleDirectiveHash": "cf034ca6e0162a3a443ffc58d0e260f7eb3d8b21909b861197113cc35a8f97f6",
+  "summaryWavSha256": "326de1894a58ca54e3ee90127952cc59f1773bffc465a71da2aa2e14e3467d07",
+  "summaryBytes": 1413164,
+  "fullWavSha256": "21308b9e837f82ba437037aee8b08d24f7774a39f7763a4da3215b83775d06de",
+  "fullBytes": 9044204,
+  "profile": "podcast-studio",
+  "pipeline": "podcast-studio",
+  "integratedLufs": -18.06234673701572,
+  "truePeakDbtp": -1.7633662911018642,
+  "callCount": 5,
+  "blocks": [
+    {
+      "index": 0,
+      "type": "synthesis",
+      "label": "seg-0",
+      "heading": "GTA VI: “Um Olhar Estendido” chega à Netflix com 27 minutos de gameplay inédito — veja a gameplay",
+      "pauseAfterMs": 250,
+      "startSegmentIndex": 0,
+      "endSegmentIndex": 0,
+      "charCount": 671,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 1,
+      "type": "synthesis",
+      "label": "seg-1",
+      "heading": "Assista ao gameplay",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 1,
+      "endSegmentIndex": 1,
+      "charCount": 20,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 2,
+      "type": "synthesis",
+      "label": "seg-2",
+      "heading": "Uma parceria histórica entre Rockstar e Netflix",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 2,
+      "endSegmentIndex": 2,
+      "charCount": 746,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 3,
+      "type": "synthesis",
+      "label": "seg-3",
+      "heading": "O que foi mostrado no vídeo",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 3,
+      "endSegmentIndex": 3,
+      "charCount": 1058,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 4,
+      "type": "synthesis",
+      "label": "seg-4",
+      "heading": "Data de lançamento",
+      "pauseAfterMs": 0,
+      "startSegmentIndex": 4,
+      "endSegmentIndex": 4,
+      "charCount": 138,
+      "callCount": 1,
+      "certified": false
+    }
+  ]
+}

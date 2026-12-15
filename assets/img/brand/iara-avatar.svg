@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Iara">
+  <rect width="64" height="64" fill="#d4af37"/>
+  <g fill="#f2f2f3">
+    <circle cx="32" cy="23.5" r="10"/>
+    <path d="M11 64c0-11.6 9.4-20 21-20s21 8.4 21 20Z"/>
+  </g>
+</svg>

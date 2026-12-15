@@ -1,0 +1,103 @@
+{
+  "slug": "pantheon-serie-netflix-consciencia-digital-ia",
+  "generatedAt": "2026-11-22T02:12:51.144Z",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Leda",
+  "styleDirective": "Natural Brazilian Portuguese narration by a woman in her mid-to-late twenties, with a warm, confident, engaging, and conversational voice and a natural podcast-style delivery. Maintain a fluid and consistent pace with expressive, controlled intonation and no sharp vocal peaks. Use authentic standard English phonetics for English and technical terms. For direct, rhetorical, and complex questions, use a natural rising interrogative inflection. Avoid commercial delivery, theatrical drama, and artificial rush.",
+  "styleDirectiveHash": "cf034ca6e0162a3a443ffc58d0e260f7eb3d8b21909b861197113cc35a8f97f6",
+  "summaryWavSha256": "35308d77ab83a460523045df7c0cad24e32c2f1a0783b337df74654ee0d20275",
+  "summaryBytes": 1516844,
+  "fullWavSha256": "724183e16b137f2e87d5dee977bf9f20003388f70e3b7f85b462e74b8a9d85be",
+  "fullBytes": 18311084,
+  "profile": "podcast-studio",
+  "pipeline": "podcast-studio",
+  "integratedLufs": -18.107251631508024,
+  "truePeakDbtp": -1.2668912261591072,
+  "callCount": 7,
+  "blocks": [
+    {
+      "index": 0,
+      "type": "synthesis",
+      "label": "seg-0",
+      "heading": "Pânteon: a série de ficção científica sobre consciência digital que a Netflix ainda trata como segredo",
+      "pauseAfterMs": 250,
+      "startSegmentIndex": 0,
+      "endSegmentIndex": 0,
+      "charCount": 1017,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 1,
+      "type": "synthesis",
+      "label": "seg-1",
+      "heading": "Assista ao trailer",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 1,
+      "endSegmentIndex": 1,
+      "charCount": 115,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 2,
+      "type": "synthesis",
+      "label": "seg-2",
+      "heading": "Do que se trata",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 2,
+      "endSegmentIndex": 2,
+      "charCount": 867,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 3,
+      "type": "synthesis",
+      "label": "seg-3",
+      "heading": "Personagens e elenco de voz",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 3,
+      "endSegmentIndex": 3,
+      "charCount": 580,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 4,
+      "type": "synthesis",
+      "label": "seg-4",
+      "heading": "IA, consciência digital e o que resta de humano",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 4,
+      "endSegmentIndex": 4,
+      "charCount": 1180,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 5,
+      "type": "synthesis",
+      "label": "seg-5",
+      "heading": "Por que a 2ª temporada muda o jogo",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 5,
+      "endSegmentIndex": 5,
+      "charCount": 745,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 6,
+      "type": "synthesis",
+      "label": "seg-6",
+      "heading": "Por que Pantheon merece atenção agora",
+      "pauseAfterMs": 0,
+      "startSegmentIndex": 6,
+      "endSegmentIndex": 6,
+      "charCount": 875,
+      "callCount": 1,
+      "certified": false
+    }
+  ]
+}

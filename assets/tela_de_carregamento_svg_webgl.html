@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carregando - SVG + WebGL Glitch</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #141414;
+      color: #F2F2F2;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+    }
+
+    #glcanvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Botão minimalista para reiniciar o ciclo */
+    #replay-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(242, 242, 242, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+
+    #replay-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    #replay-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="glcanvas"></canvas>
+  <button id="replay-btn" title="Reiniciar animação de 8 segundos">REINICIAR (8s)</button>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("glcanvas");
+      const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
+
+      if (!gl) {
+        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#fff;">WebGL não suportado neste navegador.</div>';
+        return;
+      }
+
+      // Espaço de coordenadas base do SVG (16:9)
+      const BASE_WIDTH = 1280;
+      const BASE_HEIGHT = 720;
+      const HEX_CHARS = "0123456789ABCDEF";
+
+      // Gera uma linha hexadecimal aleatória com N caracteres
+      function generateHexLine(length) {
+        let result = "";
+        for (let i = 0; i < length; i++) {
+          result += HEX_CHARS[(Math.random() * 16) | 0];
+        }
+        return result;
+      }
+
+      let hexLine1 = generateHexLine(44);
+      let hexLine2 = generateHexLine(44);
+      let lastHexUpdate = -1;
+
+      // Constrói o SVG dinâmico a cada frame com escala proporcional ao viewport
+      function createSVGMarkup(progress, opacity, elapsedSec, aspectWidth, aspectHeight) {
+        // Atualiza os caracteres hexadecimais ~24 vezes por segundo
+        if (elapsedSec < lastHexUpdate || elapsedSec - lastHexUpdate >= 0.041) {
+          hexLine1 = generateHexLine(44);
+          hexLine2 = generateHexLine(44);
+          lastHexUpdate = elapsedSec;
+        }
+
+        const cx = aspectWidth / 2;
+        const cy = aspectHeight / 2;
+
+        // Mantém proporção visual consistente em telas mobile ou desktop
+        const scale = Math.min(aspectWidth / BASE_WIDTH, aspectHeight / BASE_HEIGHT);
+        const uiScale = Math.max(0.68, scale);
+
+        const barWidth = 420 * uiScale;
+        const barHeight = 36 * uiScale;
+        const barX = cx - barWidth / 2;
+        const barY = cy - barHeight / 2;
+        const fillWidth = Math.max(0, Math.min(barWidth, barWidth * progress));
+
+        const titleSize = 30 * uiScale;
+        const titleY = barY - 26 * uiScale;
+        const strokeWidth = Math.max(1.5, 2.4 * uiScale);
+
+        const hexSize = 14.2 * uiScale;
+        const hexY1 = barY + barHeight + 27 * uiScale;
+        const hexY2 = barY + barHeight + 46 * uiScale;
+
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${aspectWidth}" height="${aspectHeight}" viewBox="0 0 ${aspectWidth} ${aspectHeight}">
+          <rect width="100%" height="100%" fill="#141414" />
+          <g opacity="${opacity.toFixed(3)}">
+            <!-- Título Principal -->
+            <text x="${cx}" y="${titleY}"
+                  fill="#F2F2F2"
+                  font-family="Arial, Helvetica, sans-serif"
+                  font-weight="700"
+                  font-size="${titleSize.toFixed(1)}"
+                  letter-spacing="${(1.8 * uiScale).toFixed(2)}"
+                  text-anchor="middle">CARREGANDO</text>
+
+            <!-- Moldura externa da barra de progresso -->
+            <rect x="${barX.toFixed(2)}" y="${barY.toFixed(2)}"
+                  width="${barWidth.toFixed(2)}" height="${barHeight.toFixed(2)}"
+                  fill="none"
+                  stroke="#F2F2F2"
+                  stroke-width="${strokeWidth.toFixed(2)}" />
+
+            <!-- Preenchimento interno dinâmico -->
+            <rect x="${barX.toFixed(2)}" y="${barY.toFixed(2)}"
+                  width="${fillWidth.toFixed(2)}" height="${barHeight.toFixed(2)}"
+                  fill="#F2F2F2" />
+
+            <!-- Linhas hexadecimais dinâmicas -->
+            <text x="${cx}" y="${hexY1.toFixed(2)}"
+                  fill="#DCDCDC"
+                  font-family="'Courier New', Courier, monospace"
+                  font-weight="700"
+                  font-size="${hexSize.toFixed(1)}"
+                  letter-spacing="${(1.1 * uiScale).toFixed(2)}"
+                  text-anchor="middle">${hexLine1}</text>
+
+            <text x="${cx}" y="${hexY2.toFixed(2)}"
+                  fill="#DCDCDC"
+                  font-family="'Courier New', Courier, monospace"
+                  font-weight="700"
+                  font-size="${hexSize.toFixed(1)}"
+                  letter-spacing="${(1.1 * uiScale).toFixed(2)}"
+                  text-anchor="middle">${hexLine2}</text>
+          </g>
+        </svg>`;
+      }
+
+      // Vertex Shader
+      const vertexShaderSource = `
+        attribute vec2 a_position;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = a_position * 0.5 + 0.5;
+          v_uv.y = 1.0 - v_uv.y;
+          gl_Position = vec4(a_position, 0.0, 1.0);
+        }
+      `;
+
+      // Fragment Shader com Scanline Tearing, Aberração Cromática e Ruído de Filme
+      const fragmentShaderSource = `
+        precision mediump float;
+        uniform sampler2D u_texture;
+        uniform float u_time;
+        uniform float u_glitch;
+        varying vec2 v_uv;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+
+        void main() {
+          vec2 uv = v_uv;
+
+          if (u_glitch > 0.001) {
+            // Fatiamento horizontal (scanline tearing) em múltiplas frequências
+            float bandFine = floor(uv.y * 42.0);
+            float bandCoarse = floor(uv.y * 14.0);
+            float stepTime = floor(u_time * 28.0);
+
+            float noiseFine = hash(vec2(bandFine, stepTime));
+            float noiseCoarse = hash(vec2(bandCoarse, stepTime + 19.0));
+
+            // Deslocamento horizontal abrupto em fatias específicas (fiel ao corte de 0:06-0:07)
+            if (noiseFine > (1.0 - u_glitch * 0.58)) {
+              float shift = (hash(vec2(bandFine, stepTime * 1.7)) - 0.5) * 0.16 * u_glitch;
+              uv.x += shift;
+            }
+
+            if (noiseCoarse > (1.0 - u_glitch * 0.35)) {
+              float bigShift = (hash(vec2(bandCoarse, stepTime * 2.3)) - 0.5) * 0.24 * u_glitch;
+              uv.x += bigShift;
+            }
+
+            // Micro-tremor vertical em blocos
+            float blockY = floor(uv.y * 9.0);
+            if (hash(vec2(blockY, floor(u_time * 22.0))) > (1.0 - u_glitch * 0.25)) {
+              uv.y += (hash(vec2(u_time, blockY)) - 0.5) * 0.018 * u_glitch;
+            }
+          }
+
+          // Aberração cromática nos canais RGB durante o glitch
+          float rgbOffset = 0.0055 * u_glitch * (0.6 + 0.4 * sin(u_time * 45.0));
+          float r = texture2D(u_texture, clamp(uv + vec2(rgbOffset, 0.0), 0.0, 1.0)).r;
+          float g = texture2D(u_texture, clamp(uv, 0.0, 1.0)).g;
+          float b = texture2D(u_texture, clamp(uv - vec2(rgbOffset, 0.0), 0.0, 1.0)).b;
+
+          vec3 color = vec3(r, g, b);
+
+          // Granulação sutil de filme (film grain) constante sobre o fundo #141414
+          float grain = (hash(uv * 100.0 + fract(u_time * 13.0)) - 0.5) * 0.026;
+          color += grain;
+
+          gl_FragColor = vec4(color, 1.0);
+        }
+      `;
+
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(shader));
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      const vs = compileShader(gl.VERTEX_SHADER, vertexShaderSource);
+      const fs = compileShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
+      const program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      gl.useProgram(program);
+
+      // Quad de tela cheia
+      const quadBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+        gl.STATIC_DRAW
+      );
+
+      const posLoc = gl.getAttribLocation(program, "a_position");
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+      // Textura WebGL alimentada pelo SVG rasterizado
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+      const timeUniform = gl.getUniformLocation(program, "u_time");
+      const glitchUniform = gl.getUniformLocation(program, "u_glitch");
+
+      // Canvas 2D offscreen para rasterização rápida do SVG
+      const offscreen = document.createElement("canvas");
+      const ctx2d = offscreen.getContext("2d");
+      const svgImage = new Image();
+
+      let renderW = BASE_WIDTH;
+      let renderH = BASE_HEIGHT;
+
+      function handleResize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        renderW = Math.max(320, Math.floor(window.innerWidth * dpr));
+        renderH = Math.max(240, Math.floor(window.innerHeight * dpr));
+
+        canvas.width = renderW;
+        canvas.height = renderH;
+        offscreen.width = renderW;
+        offscreen.height = renderH;
+
+        gl.viewport(0, 0, renderW, renderH);
+      }
+
+      window.addEventListener("resize", handleResize);
+      handleResize();
+
+      let startTime = performance.now();
+      let isRenderingFrame = false;
+
+      document.getElementById("replay-btn").addEventListener("click", () => {
+        startTime = performance.now();
+        lastHexUpdate = -1;
+      });
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+
+        if (isRenderingFrame) return;
+        isRenderingFrame = true;
+
+        const elapsed = ((now - startTime) / 1000) % 8.0;
+
+        // 1. 0.0s -> 0.8s: Fade-in suave
+        let opacity = 1.0;
+        if (elapsed < 0.8) {
+          opacity = elapsed / 0.8;
+        }
+
+        // 2. 0.8s -> 4.0s: Preenchimento da barra (0% a 100%)
+        let progress = 0.0;
+        if (elapsed >= 0.8 && elapsed <= 4.0) {
+          const t = (elapsed - 0.8) / 3.2;
+          // Curva sutilmente orgânica no carregamento
+          progress = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        } else if (elapsed > 4.0) {
+          progress = 1.0;
+        }
+
+        // 3. 5.5s -> 8.0s: Intensidade crescente do glitch WebGL
+        let glitch = 0.0;
+        if (elapsed > 5.5) {
+          const gNorm = (elapsed - 5.5) / 2.5;
+          glitch = Math.min(1.0, Math.pow(gNorm, 1.35));
+        }
+
+        const svgString = createSVGMarkup(progress, opacity, elapsed, renderW, renderH);
+        const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
+
+        svgImage.onload = function () {
+          ctx2d.clearRect(0, 0, renderW, renderH);
+          ctx2d.drawImage(svgImage, 0, 0, renderW, renderH);
+
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, offscreen);
+
+          gl.uniform1f(timeUniform, elapsed);
+          gl.uniform1f(glitchUniform, glitch);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+          isRenderingFrame = false;
+        };
+
+        svgImage.onerror = function () {
+          isRenderingFrame = false;
+        };
+
+        svgImage.src = svgDataUrl;
+      }
+
+      window.onload = function () {
+        startTime = performance.now();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>

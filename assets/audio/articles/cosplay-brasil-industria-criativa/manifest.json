@@ -1,0 +1,55 @@
+{
+  "slug": "cosplay-brasil-industria-criativa",
+  "generatedAt": "2026-11-22T04:42:43.244Z",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Leda",
+  "styleDirective": "Natural Brazilian Portuguese narration by a woman in her mid-to-late twenties, with a warm, confident, engaging, and conversational voice and a natural podcast-style delivery. Maintain a fluid and consistent pace with expressive, controlled intonation and no sharp vocal peaks. Use authentic standard English phonetics for English and technical terms. For direct, rhetorical, and complex questions, use a natural rising interrogative inflection. Avoid commercial delivery, theatrical drama, and artificial rush.",
+  "styleDirectiveHash": "cf034ca6e0162a3a443ffc58d0e260f7eb3d8b21909b861197113cc35a8f97f6",
+  "summaryWavSha256": "9aa0d3bb5df1d9fe206a28fb97cbab94c8bb4d5076cc52c1f9544b9f4cb119b2",
+  "summaryBytes": 1420844,
+  "fullWavSha256": "3653ba3825bac74af56442db7c2d4fd8228658391bf2f269b45ebf6bfc1a4163",
+  "fullBytes": 6101804,
+  "profile": "podcast-studio",
+  "pipeline": "podcast-studio",
+  "integratedLufs": -18.08401787475813,
+  "truePeakDbtp": -2.3568860326198844,
+  "callCount": 3,
+  "blocks": [
+    {
+      "index": 0,
+      "type": "synthesis",
+      "label": "seg-0",
+      "heading": "Cosplay no Brasil: de hobby de convenção a cadeia da economia criativa",
+      "pauseAfterMs": 250,
+      "startSegmentIndex": 0,
+      "endSegmentIndex": 0,
+      "charCount": 756,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 1,
+      "type": "synthesis",
+      "label": "seg-1",
+      "heading": "Economia que não aparece no “hobby”",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 1,
+      "endSegmentIndex": 1,
+      "charCount": 493,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 2,
+      "type": "synthesis",
+      "label": "seg-2",
+      "heading": "O que vem a seguir",
+      "pauseAfterMs": 0,
+      "startSegmentIndex": 2,
+      "endSegmentIndex": 2,
+      "charCount": 497,
+      "callCount": 1,
+      "certified": false
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "homem-aranha-um-novo-dia-e-o-filme-mais-rapido-a-faturar-us-800-milhoes-nos-eua",
+  "generatedAt": "2026-11-22T04:00:26.163Z",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Leda",
+  "styleDirective": "Natural Brazilian Portuguese narration by a woman in her mid-to-late twenties, with a warm, confident, engaging, and conversational voice and a natural podcast-style delivery. Maintain a fluid and consistent pace with expressive, controlled intonation and no sharp vocal peaks. Use authentic standard English phonetics for English and technical terms. For direct, rhetorical, and complex questions, use a natural rising interrogative inflection. Avoid commercial delivery, theatrical drama, and artificial rush.",
+  "styleDirectiveHash": "cf034ca6e0162a3a443ffc58d0e260f7eb3d8b21909b861197113cc35a8f97f6",
+  "summaryWavSha256": "f9ac51ebc4a358b548935d45b50ad754cd0b246f64ee8e1c2845385b8f5c20b9",
+  "summaryBytes": 1451564,
+  "fullWavSha256": "c279d9e83719e92759f42de95f3238c05562f0f6d37aa9de33ea885b93aa127a",
+  "fullBytes": 6692684,
+  "profile": "podcast-studio",
+  "pipeline": "podcast-studio",
+  "integratedLufs": -18.11979381542883,
+  "truePeakDbtp": -1.9999230762932474,
+  "callCount": 4,
+  "blocks": [
+    {
+      "index": 0,
+      "type": "synthesis",
+      "label": "seg-0",
+      "heading": "‘Homem-Aranha: um novo dia’ quebra recordes e ultrapassa marca histórica nos EUA",
+      "pauseAfterMs": 250,
+      "startSegmentIndex": 0,
+      "endSegmentIndex": 0,
+      "charCount": 824,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 1,
+      "type": "synthesis",
+      "label": "seg-1",
+      "heading": "Dominância global e recorde da Sony",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 1,
+      "endSegmentIndex": 1,
+      "charCount": 485,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 2,
+      "type": "synthesis",
+      "label": "seg-2",
+      "heading": "Um clube cada vez mais restrito",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 2,
+      "endSegmentIndex": 2,
+      "charCount": 607,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 3,
+      "type": "synthesis",
+      "label": "seg-3",
+      "heading": "Assista ao trailer",
+      "pauseAfterMs": 0,
+      "startSegmentIndex": 3,
+      "endSegmentIndex": 3,
+      "charCount": 113,
+      "callCount": 1,
+      "certified": false
+    }
+  ]
+}

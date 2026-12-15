@@ -1,0 +1,79 @@
+{
+  "slug": "warp-code-fluxo-prompt-producao-agentes-ia",
+  "generatedAt": "2026-11-22T02:58:59.170Z",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Leda",
+  "styleDirective": "Natural Brazilian Portuguese narration by a woman in her mid-to-late twenties, with a warm, confident, engaging, and conversational voice and a natural podcast-style delivery. Maintain a fluid and consistent pace with expressive, controlled intonation and no sharp vocal peaks. Use authentic standard English phonetics for English and technical terms. For direct, rhetorical, and complex questions, use a natural rising interrogative inflection. Avoid commercial delivery, theatrical drama, and artificial rush.",
+  "styleDirectiveHash": "cf034ca6e0162a3a443ffc58d0e260f7eb3d8b21909b861197113cc35a8f97f6",
+  "summaryWavSha256": "d78c7d07177e273fa09a16142d55abc791c74c91fef3cc9808be772fce2af571",
+  "summaryBytes": 1297964,
+  "fullWavSha256": "60c99be2551f85dbfe58d5da9708d984ec96f5e99589bd16f2cf59b7d8085748",
+  "fullBytes": 11960684,
+  "profile": "podcast-studio",
+  "pipeline": "podcast-studio",
+  "integratedLufs": -18.0882259855073,
+  "truePeakDbtp": -1.2677317239446284,
+  "callCount": 5,
+  "blocks": [
+    {
+      "index": 0,
+      "type": "synthesis",
+      "label": "seg-0",
+      "heading": "Warp Code amplia o fluxo “do prompt à produção” com agentes de I.A.",
+      "pauseAfterMs": 250,
+      "startSegmentIndex": 0,
+      "endSegmentIndex": 0,
+      "charCount": 997,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 1,
+      "type": "synthesis",
+      "label": "seg-1",
+      "heading": "Do arquivo aberto ao prompt",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 1,
+      "endSegmentIndex": 1,
+      "charCount": 830,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 2,
+      "type": "synthesis",
+      "label": "seg-2",
+      "heading": "Agent steering: mais comando no volante",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 2,
+      "endSegmentIndex": 2,
+      "charCount": 571,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 3,
+      "type": "synthesis",
+      "label": "seg-3",
+      "heading": "O vídeo da campanha",
+      "pauseAfterMs": 150,
+      "startSegmentIndex": 3,
+      "endSegmentIndex": 3,
+      "charCount": 214,
+      "callCount": 1,
+      "certified": false
+    },
+    {
+      "index": 4,
+      "type": "synthesis",
+      "label": "seg-4",
+      "heading": "Disponibilidade e o que observar",
+      "pauseAfterMs": 0,
+      "startSegmentIndex": 4,
+      "endSegmentIndex": 4,
+      "charCount": 988,
+      "callCount": 1,
+      "certified": false
+    }
+  ]
+}
