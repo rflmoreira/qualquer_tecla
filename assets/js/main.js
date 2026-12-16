@@ -40,6 +40,130 @@
         return token === pageCycleToken;
     }
 
+    /**
+     * Ajusta automaticamente a altura dos embeds do Instagram via postMessage (MEASURE)
+     * e desativa rolagem interna no iframe.
+     */
+    function initInstagramEmbedResize(root) {
+        if (root && typeof root.querySelectorAll === 'function') {
+            root.querySelectorAll('.social-embed--instagram iframe').forEach((ifr) => {
+                ifr.setAttribute('scrolling', 'no');
+            });
+        }
+
+        if (window.__qtIgEmbedResizeBound) return;
+        window.__qtIgEmbedResizeBound = true;
+
+        window.addEventListener('message', (event) => {
+            if (
+                event.origin !== 'https://www.instagram.com' &&
+                event.origin !== 'https://instagram.com'
+            ) {
+                return;
+            }
+            let msg = event.data;
+            if (typeof msg === 'string') {
+                try {
+                    msg = JSON.parse(msg);
+                } catch (_) {
+                    return;
+                }
+            }
+            if (!msg || msg.type !== 'MEASURE' || !msg.details) return;
+            const height = Number(msg.details.height);
+            if (!Number.isFinite(height) || height < 200 || height > 2000) return;
+
+            const iframes = document.querySelectorAll('.social-embed--instagram iframe');
+            for (const ifr of iframes) {
+                if (ifr.contentWindow === event.source) {
+                    ifr.setAttribute('scrolling', 'no');
+                    ifr.style.height = `${Math.ceil(height)}px`;
+                    const wrap = ifr.closest('.social-embed--instagram');
+                    if (wrap) wrap.classList.add('is-sized');
+                    if (window.SiteScrollbar && typeof window.SiteScrollbar.refresh === 'function') {
+                        window.SiteScrollbar.refresh();
+                    }
+                    refreshReadingProgress();
+                    break;
+                }
+            }
+        });
+    }
+
+    initInstagramEmbedResize(null);
+
+    function getCurrentPageTheme(explicit) {
+        if (explicit === 'light' || explicit === 'dark') return explicit;
+        if (window.SiteTheme && typeof window.SiteTheme.get === 'function') {
+            return window.SiteTheme.get() === 'light' ? 'light' : 'dark';
+        }
+        const attr = document.documentElement.getAttribute('data-theme');
+        return attr === 'light' ? 'light' : 'dark';
+    }
+
+    function applyThemeToEmbedUrl(rawSrc, theme) {
+        if (!rawSrc) return null;
+        try {
+            const u = new URL(String(rawSrc).trim());
+            if (u.protocol !== 'https:') return null;
+            const host = u.hostname.replace(/^www\./, '').toLowerCase();
+            const pathname = (u.pathname || '').toLowerCase();
+            if (
+                (host === 'platform.twitter.com' && pathname.includes('/embed/tweet.html')) ||
+                host === 'embed.reddit.com' ||
+                host === 'redditmedia.com'
+            ) {
+                u.searchParams.set('theme', theme === 'light' ? 'light' : 'dark');
+                return u.href;
+            }
+            return null;
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function applyThemeToEmbedsHtml(html, theme) {
+        if (!html || !/<iframe\b/i.test(String(html))) return html;
+        try {
+            const doc = new DOMParser().parseFromString(String(html), 'text/html');
+            let changed = false;
+            doc.body.querySelectorAll('iframe[src]').forEach((ifr) => {
+                const cur = ifr.getAttribute('src') || '';
+                const next = applyThemeToEmbedUrl(cur, theme);
+                if (next && next !== cur) {
+                    ifr.setAttribute('src', next);
+                    changed = true;
+                }
+            });
+            return changed ? doc.body.innerHTML : html;
+        } catch (_) {
+            return html;
+        }
+    }
+
+    function syncThemedSocialEmbeds(root, explicitTheme) {
+        const theme = getCurrentPageTheme(explicitTheme);
+        const scope = root || document;
+        scope.querySelectorAll('.social-embed iframe[src], .article-content iframe[src]').forEach((ifr) => {
+            const cur = ifr.getAttribute('src') || '';
+            const next = applyThemeToEmbedUrl(cur, theme);
+            if (next && next !== cur) {
+                ifr.setAttribute('src', next);
+            }
+        });
+    }
+
+    function initSocialEmbedThemeSync() {
+        if (window.__qtSocialEmbedThemeBound) return;
+        window.__qtSocialEmbedThemeBound = true;
+        window.addEventListener('qualquer-tecla:themechange', (event) => {
+            const next = event && event.detail && event.detail.theme;
+            syncThemedSocialEmbeds(document, next);
+        });
+    }
+
+    initSocialEmbedThemeSync();
+
     function articleUrl(slug) {
         const base = window.SITE_BASE || '';
         return `${base}noticia.html?slug=${encodeURIComponent(slug)}`;
@@ -1960,6 +2084,7 @@ function initHeaderScroll() {
             const authorObj = article.authors || { name: 'Autor' };
             const authorName = authorObj.name || 'Autor';
             const safeContent = sanitizeHtml(article.content || '');
+            const themedContent = applyThemeToEmbedsHtml(safeContent, getCurrentPageTheme());
             const searchBase = (window.SITE_BASE || '') + 'busca.html';
             const tags = (article.tags || [])
                 .map((tag) => {
@@ -2151,6 +2276,17 @@ function initHeaderScroll() {
                 ? 'article-header article-header--with-image'
                 : 'article-header';
             const publishedLabel = formatArticleDateTime(article.published_at);
+            const publishedMs = article.published_at ? new Date(article.published_at).getTime() : NaN;
+            const updatedMs = article.updated_at ? new Date(article.updated_at).getTime() : NaN;
+            const isUpdated =
+                Number.isFinite(publishedMs) &&
+                Number.isFinite(updatedMs) &&
+                updatedMs - publishedMs >= 60 * 1000;
+            const updatedLabel = isUpdated ? formatArticleDateTime(article.updated_at) : '';
+            const authorDatetimeLabel =
+                isUpdated && updatedLabel
+                    ? `${publishedLabel.replace(/\.$/, '')} · Atualizado em ${updatedLabel}`
+                    : publishedLabel;
             const readingMins = String(article.reading_time || 5);
 
             const featuredHtml = hasImage
@@ -2191,7 +2327,7 @@ function initHeaderScroll() {
                 .join('');
 
             const aiSummaryText = String(article.ai_summary || '').trim();
-            const bodyLayout = buildProgressiveArticleContentHtml(safeContent);
+            const bodyLayout = buildProgressiveArticleContentHtml(themedContent);
 
             if (window.PublicSkeleton && typeof window.PublicSkeleton.waitTextShell === 'function') {
                 await window.PublicSkeleton.waitTextShell(shellStartedAt);
@@ -2227,7 +2363,7 @@ function initHeaderScroll() {
           <div class="author-avatar">${authorAvatarImgHtml(authorObj)}</div>
           <div class="author-meta-text">
             <div class="author-name">${escapeHtml(authorName)}</div>
-            <time class="author-datetime" datetime="${escapeAttr(article.published_at || '')}" data-full="${escapeAttr(publishedLabel)}" title="${escapeAttr(publishedLabel)}">${escapeHtml(publishedLabel)}</time>
+            <time class="author-datetime" datetime="${escapeAttr((isUpdated ? article.updated_at : article.published_at) || '')}" data-full="${escapeAttr(authorDatetimeLabel)}" title="${escapeAttr(authorDatetimeLabel)}">${escapeHtml(authorDatetimeLabel)}</time>
           </div>
         </div>
         <div class="article-meta-actions">
@@ -2279,6 +2415,7 @@ function initHeaderScroll() {
             if (window.PublicSkeleton && typeof window.PublicSkeleton.enter === 'function') {
                 window.PublicSkeleton.enter(container);
             }
+            initInstagramEmbedResize(container);
             mountCommentsPanel(article);
             initAuthorDatetimeReveal();
             initArticleExpansion(article, bodyLayout.collapsible);

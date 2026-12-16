@@ -451,6 +451,7 @@
         d.setDate(d.getDate() - n);
         return d.toISOString();
     };
+    const hoursAgo = (h) => new Date(seedNow - h * 60 * 60 * 1000).toISOString();
 
     const articles = [
         {
@@ -465,11 +466,11 @@
                 'https://imagens.imirante.com.br/imagens/noticias/2026/10/02/9WsxahCox8c3rW02WU96IdWgwQwpRUSEu8dmYxfa.jpg?fm=webp&s=fdbe9282031b5125f0acadba5e6c56b3',
             image_caption:
                 'Arte promocional de Vingadores: Doutor Destino, novo capítulo do Universo Cinematográfico da Marvel. (Foto: Divulgação / Marvel Studios)',
-            published_at: daysAgo(0),
+            published_at: hoursAgo(16),
             updated_at: daysAgo(0),
             reading_time: 5,
             category_slug: 'marvel-dc',
-            author_id: 'a3',
+            author_id: 'a2',
             featured: true,
             status: 'published',
             ai_summary:
@@ -532,6 +533,7 @@
                 '<li><strong>Projeção</strong> — sessões em 2D e 3D, além de salas especiais e formatos premium nas grandes redes.</li>',
                 '<li><strong>Ingressos remanescentes</strong> — quem ainda busca lugar para a estreia ou para os dias seguintes pode acompanhar novas liberações diretamente nas bilheterias físicas, nos aplicativos das redes exibidoras e nas plataformas oficiais de venda online.</li>',
                 '</ul>',
+                '<div class="social-embed social-embed--instagram"><iframe src="https://www.instagram.com/p/Dg_iqRkoSpO/embed/" title="Publicação no Instagram — Vingadores: Doutor Destino" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>',
                 '<h2>De Homem de Ferro a Doutor Destino</h2>',
                 '<p>Dirigido pelos irmãos <strong>Anthony e Joe Russo</strong> — que retornam à franquia após comandarem <em>Vingadores: Ultimato</em> —, <em>Vingadores: Doutor Destino</em> (<em>Avengers: Doomsday</em>) tem como grande chamariz a volta de <strong>Robert Downey Jr.</strong> ao universo da Marvel. Desta vez, porém, o ator deixa para trás o legado heroico do Homem de Ferro para assumir o papel do antagonista <strong>Victor von Doom</strong>, o Doutor Destino.</p>',
                 '<p>O impacto do retorno não para nele. O filme também traz <strong>Chris Evans</strong> de volta como <strong>Steve Rogers</strong>, alimentando a expectativa de quem acompanha a saga desde a primeira fase e reacendendo o apelo de evento cinematográfico coletivo.</p>',
@@ -552,8 +554,8 @@
             featured_image: 'assets/img/pantheon-serie.jpg',
             image_caption:
                 'Arte promocional de Pantheon — Maddie em estética de glitch digital. (Foto: Divulgação / Netflix)',
-            published_at: daysAgo(0),
-            updated_at: daysAgo(0),
+            published_at: daysAgo(1),
+            updated_at: daysAgo(1),
             reading_time: 7,
             category_slug: 'ficcao-cientifica',
             author_id: 'a3',
@@ -643,8 +645,8 @@
             featured_image: 'assets/img/rock-in-rio-2026.jpg',
             image_caption:
                 'Avenged Sevenfold no Rock in Rio. (Foto: Divulgação / Rock in Rio — Padilha / Woo! Magazine)',
-            published_at: daysAgo(0),
-            updated_at: daysAgo(0),
+            published_at: daysAgo(1),
+            updated_at: daysAgo(1),
             reading_time: 8,
             category_slug: 'musica',
             author_id: 'a3',
@@ -735,8 +737,8 @@
             featured_image: 'assets/img/gta6-olhar-estendido.jpg',
             image_caption:
                 'Arte promocional de Grand Theft Auto VI — Lucia e Jason em Vice City. (Foto: Divulgação / Rockstar Games)',
-            published_at: daysAgo(0),
-            updated_at: daysAgo(0),
+            published_at: daysAgo(1),
+            updated_at: daysAgo(1),
             reading_time: 5,
             category_slug: 'games',
             author_id: 'a3',
@@ -858,8 +860,8 @@
             featured_image: 'assets/img/homem-aranha-um-novo-dia.jpg',
             image_caption:
                 'Homem-Aranha agachado em superfície escura e frondosa — referência visual para o universo Marvel. (Foto: Unsplash / Niccolo Candelise)',
-            published_at: daysAgo(0),
-            updated_at: daysAgo(0),
+            published_at: daysAgo(1),
+            updated_at: daysAgo(1),
             reading_time: 5,
             category_slug: 'marvel-dc',
             author_id: 'a2',

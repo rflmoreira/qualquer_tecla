@@ -1070,7 +1070,7 @@ async function runTests() {
             'layout.js': '20261215fix1',
             'public-skeleton.js': '20261204pjax1',
             'article-listen.js': '20261206mustard1',
-            'main.js': '20261215fix1',
+            'main.js': '20261216upd1',
             'simple-scrollbar-init.js': '20261205loader2'
         };
         for (const file of htmlFiles) {

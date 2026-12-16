@@ -6917,8 +6917,22 @@ body.iara-is-expanded .iara-launcher-row {
     min-height: 480px;
 }
 
+.article-content .social-embed--instagram {
+    max-width: 380px;
+    background: #ffffff;
+}
+
 .article-content .social-embed--instagram iframe {
-    min-height: 720px;
+    min-height: 0;
+    height: 600px;
+    overflow: hidden;
+    transition: height 0.2s ease;
+}
+
+@media (max-width: 575.98px) {
+    .article-content .social-embed--instagram {
+        max-width: 100%;
+    }
 }
 
 .article-content .social-embed--facebook iframe {

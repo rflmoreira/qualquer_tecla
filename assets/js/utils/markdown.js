@@ -23,6 +23,17 @@
         return /^https:\/\/(www\.)?youtube(-nocookie)?\.com\/embed\//i.test(url);
     }
 
+    function getCurrentTheme() {
+        if (global.SiteTheme && typeof global.SiteTheme.get === 'function') {
+            return global.SiteTheme.get() === 'light' ? 'light' : 'dark';
+        }
+        const attr =
+            global.document &&
+            global.document.documentElement &&
+            global.document.documentElement.getAttribute('data-theme');
+        return attr === 'light' ? 'light' : 'dark';
+    }
+
     /**
      * Resolve URL pública → iframe seguro de rede/plataforma.
      * Suporta: YouTube, X, Instagram, Facebook, TikTok, Vimeo, Spotify, Reddit.
@@ -46,6 +57,7 @@
                 return { provider: 'youtube', src: u.href, className: 'video-embed', title: 'YouTube' };
             }
             if (host === 'platform.twitter.com') {
+                u.searchParams.set('theme', getCurrentTheme());
                 return { provider: 'x', src: u.href, className: 'social-embed social-embed--x', title: 'Post do X' };
             }
             if (host === 'instagram.com') {
@@ -84,6 +96,7 @@
                 };
             }
             if (host === 'embed.reddit.com' || host === 'redditmedia.com') {
+                u.searchParams.set('theme', getCurrentTheme());
                 return {
                     provider: 'reddit',
                     src: u.href,
@@ -127,7 +140,7 @@
             if (!m) return null;
             return {
                 provider: 'x',
-                src: `https://platform.twitter.com/embed/Tweet.html?id=${m[1]}`,
+                src: `https://platform.twitter.com/embed/Tweet.html?id=${m[1]}&theme=${getCurrentTheme()}`,
                 className: 'social-embed social-embed--x',
                 title: 'Post do X'
             };
@@ -216,7 +229,7 @@
             if (!m) return null;
             return {
                 provider: 'reddit',
-                src: `https://embed.reddit.com${m[0]}?embed=true&theme=dark`,
+                src: `https://embed.reddit.com${m[0]}?embed=true&theme=${getCurrentTheme()}`,
                 className: 'social-embed social-embed--reddit',
                 title: 'Reddit'
             };
