@@ -73,7 +73,10 @@ function assertNetlifySecurityHeaders() {
         'CSP font-src deve liberar o CDN da fonte de icones'
     );
     assert.match(toml, /Strict-Transport-Security/);
-    assert.match(toml, /Cache-Control\s*=\s*"public, max-age=31536000, immutable"/);
+    const assetsCache = toml.match(
+        /\[\[headers\]\]\s*for = "\/assets\/\*"\s*\[headers\.values\]\s*Cache-Control\s*=\s*"([^"]+)"/
+    );
+    assert.equal(assetsCache?.[1], 'public, max-age=0, must-revalidate');
     assert.match(toml, /\[functions\."categoria-seo"\]/);
     assert.match(
         toml,
