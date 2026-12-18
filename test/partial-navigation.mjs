@@ -1131,12 +1131,12 @@ async function runTests() {
         const expectedScriptVersions = {
             'page-loader.js': '20261205pjax7',
             'keycap-logo.js': '20261204pjax1',
-            'page-transition.js': '20261218searchfocus1',
-            'layout.js': '20261215fix1',
+            'page-transition.js': '20261218refine1',
+            'layout.js': '20261218refine1',
             'public-skeleton.js': '20261204pjax1',
             'article-listen.js': '20261206mustard1',
-            'main.js': '20261218lazythree1',
-            'pwa-install.js': '20261218webappmeta1',
+            'main.js': '20261218refine1',
+            'pwa-install.js': '20261218refine1',
             'simple-scrollbar-init.js': '20261205loader2'
         };
         for (const file of htmlFiles) {
