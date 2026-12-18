@@ -2343,6 +2343,12 @@ function initHeaderScroll() {
                 .join('');
 
             const aiSummaryText = String(article.ai_summary || '').trim();
+            const articleSources = Array.isArray(article.sources)
+                ? article.sources.filter((source) => source && (source.name || source.url))
+                : [];
+            if (!articleSources.length && (article.source_name || article.source_url)) {
+                articleSources.push({ name: article.source_name, url: article.source_url });
+            }
             const bodyLayout = buildProgressiveArticleContentHtml(themedContent);
 
             if (window.PublicSkeleton && typeof window.PublicSkeleton.waitTextShell === 'function') {
@@ -2441,6 +2447,11 @@ function initHeaderScroll() {
                     summary: aiSummaryText,
                     title: article.title || '',
                     slug: article.slug || '',
+                    category: cat.name || '',
+                    author: authorName,
+                    publishedAt: authorDatetimeLabel,
+                    readingTime: readingMins,
+                    sources: articleSources,
                     articleId: article.id || '',
                     audioSummaryUrl: resolveArticleAudioUrl(
                         article.audio_summary_url,

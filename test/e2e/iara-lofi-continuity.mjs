@@ -120,6 +120,109 @@ async function run() {
             await sleep(150);
         }
 
+        await ev(`document.querySelector('.iara-launcher')?.click()`);
+        for (let i = 0; i < 30; i++) {
+            if (await ev(`Boolean(document.querySelector('[data-iara-send]:not(:disabled)'))`)) break;
+            await sleep(100);
+        }
+        await ev(`document.querySelector('[data-iara-send]')?.click()`);
+        for (let i = 0; i < 40; i++) {
+            if (await ev(`Boolean(document.querySelector('.iara-chip[data-action-id="details"]'))`)) break;
+            await sleep(150);
+        }
+        const detailsActionLabel = await ev(
+            `document.querySelector('.iara-chip[data-action-id="details"]')?.textContent || ''`
+        );
+        const exitButtonInMenu = await ev(
+            `Array.from(document.querySelectorAll('.iara-chip')).some((button) => button.textContent.trim() === 'Sair' && !button.disabled)`
+        );
+        assert.equal(detailsActionLabel, 'Saiba mais', 'Menu do chat deve exibir Saiba mais');
+        assert.equal(exitButtonInMenu, false, 'Menu do chat não deve oferecer Sair');
+
+        await ev(`document.querySelector('.iara-chip[data-action-id="details"]')?.click()`);
+        for (let i = 0; i < 40; i++) {
+            if (await ev(`(() => {
+                const firstField = document.querySelector('.iara-details__item');
+                const messages = document.querySelector('.iara-panel__messages');
+                const firstFieldRect = firstField?.getBoundingClientRect();
+                const messagesRect = messages?.getBoundingClientRect();
+                return Boolean(
+                    document.querySelector('.iara-details__sources a') &&
+                    firstFieldRect &&
+                    messagesRect &&
+                    firstFieldRect.top >= messagesRect.top &&
+                    firstFieldRect.bottom <= messagesRect.bottom
+                );
+            })()`)) break;
+            await sleep(150);
+        }
+        const articleDetails = await ev(`(() => {
+            const details = document.querySelector('.iara-details');
+            const source = details?.querySelector('.iara-details__sources a');
+            const firstField = details?.querySelector('.iara-details__item');
+            const messages = document.querySelector('.iara-panel__messages');
+            const firstFieldRect = firstField?.getBoundingClientRect();
+            const messagesRect = messages?.getBoundingClientRect();
+            return {
+                text: details?.textContent || '',
+                sourceHref: source?.href || '',
+                sourceTarget: source?.target || '',
+                sourceRel: source?.rel || '',
+                firstFieldVisible: Boolean(
+                    firstFieldRect &&
+                    messagesRect &&
+                    firstFieldRect.top >= messagesRect.top &&
+                    firstFieldRect.bottom <= messagesRect.bottom
+                )
+            };
+        })()`);
+        assert.match(articleDetails.text, /Editoria/);
+        assert.match(articleDetails.text, /Autor/);
+        assert.match(articleDetails.text, /Publicado/);
+        assert.match(articleDetails.text, /Leitura/);
+        assert.match(articleDetails.text, /AdoroCinema/);
+        assert.match(articleDetails.sourceHref, /^https:\/\/www\.adorocinema\.com\//);
+        assert.equal(articleDetails.sourceTarget, '_blank');
+        assert.match(articleDetails.sourceRel, /noopener/);
+        assert.equal(
+            articleDetails.firstFieldVisible,
+            true,
+            'Primeiro dado da ficha deve ficar visível no chat'
+        );
+
+        await ev(`document.querySelector('.iara-chip[data-action-id="back"]:not(:disabled)')?.click()`);
+        for (let i = 0; i < 30; i++) {
+            if (await ev(`Boolean(document.querySelector('.iara-chip[data-action-id="summarize"]:not(:disabled)'))`)) break;
+            await sleep(100);
+        }
+        await ev(`document.querySelector('.iara-chip[data-action-id="summarize"]:not(:disabled)')?.click()`);
+        for (let i = 0; i < 100; i++) {
+            if (await ev(`Boolean(document.querySelector('.iara-chip[data-action-id="listen-offer"]:not(:disabled)'))`)) break;
+            await sleep(150);
+        }
+        const listenSummaryLabel = await ev(
+            `document.querySelector('.iara-chip[data-action-id="listen-offer"]:not(:disabled)')?.textContent || ''`
+        );
+        assert.equal(listenSummaryLabel, 'Ouvir resumo', 'Resumo deve oferecer a opção de áudio');
+        await ev(`document.querySelector('.iara-chip[data-action-id="listen-offer"]:not(:disabled)')?.click()`);
+        for (let i = 0; i < 100; i++) {
+            if (await ev(`Boolean(document.querySelector('.iara-chip[data-action-id="back"]:not(:disabled)'))`)) break;
+            await sleep(150);
+        }
+        const summaryBackLabel = await ev(
+            `document.querySelector('.iara-chip[data-action-id="back"]:not(:disabled)')?.textContent || ''`
+        );
+        const restartButtonVisible = await ev(
+            `Array.from(document.querySelectorAll('.iara-chip')).some((button) => button.textContent.trim() === 'Recomeçar' && !button.disabled)`
+        );
+        const exitButtonVisible = await ev(
+            `Array.from(document.querySelectorAll('.iara-chip')).some((button) => button.textContent.trim() === 'Sair' && !button.disabled)`
+        );
+        assert.equal(summaryBackLabel, 'Voltar', 'Após o áudio do resumo, o chat deve oferecer Voltar');
+        assert.equal(restartButtonVisible, false, 'Após o áudio do resumo, Recomeçar não deve aparecer');
+        assert.equal(exitButtonVisible, false, 'Após o áudio do resumo, Sair não deve aparecer');
+        await ev(`document.querySelector('.iara-panel__close')?.click()`);
+
         // Acionar ouvir artigo
         await ev(`document.getElementById('articleListenBtn').click()`);
         for (let i = 0; i < 30; i++) {

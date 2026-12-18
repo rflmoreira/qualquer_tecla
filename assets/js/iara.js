@@ -320,6 +320,12 @@
                 label: 'Artigos relacionados',
                 available: () => Boolean(ctx.slug),
                 run: null /* bound per instance */
+            },
+            details: {
+                id: 'details',
+                label: 'Saiba mais',
+                available: () => Boolean(ctx.title),
+                run: null /* bound per instance */
             }
         };
     }
@@ -395,6 +401,16 @@
             summary: String(options.summary || '').trim(),
             title: String(options.title || '').trim(),
             slug: String(options.slug || '').trim(),
+            category: String(options.category || '').trim(),
+            author: String(options.author || '').trim(),
+            publishedAt: String(options.publishedAt || '').trim(),
+            readingTime: String(options.readingTime || '').trim(),
+            sources: (Array.isArray(options.sources) ? options.sources : [])
+                .map((source) => ({
+                    name: String((source && source.name) || '').trim(),
+                    url: String((source && source.url) || '').trim()
+                }))
+                .filter((source) => source.name || source.url),
             articleId: options.articleId || options.slug || '',
             audioSummaryUrl: String(options.audioSummaryUrl || '').trim(),
             audioStatus: String(options.audioStatus || '').trim()
@@ -1197,10 +1213,85 @@
             return row;
         };
 
+        const mountArticleDetails = () => {
+            const row = appendRow('iara-msg--details');
+            const details = document.createElement('div');
+            details.className = 'iara-details';
+
+            const fields = [
+                ['Editoria', ctx.category],
+                ['Autor', ctx.author],
+                ['Publicado', ctx.publishedAt],
+                ['Leitura', ctx.readingTime ? `${ctx.readingTime} min` : '']
+            ].filter(([, value]) => value);
+
+            if (fields.length) {
+                const list = document.createElement('dl');
+                list.className = 'iara-details__list';
+                fields.forEach(([label, value]) => {
+                    const item = document.createElement('div');
+                    item.className = 'iara-details__item';
+
+                    const term = document.createElement('dt');
+                    term.textContent = label;
+                    const description = document.createElement('dd');
+                    description.textContent = value;
+
+                    item.append(term, description);
+                    list.appendChild(item);
+                });
+                details.appendChild(list);
+            }
+
+            if (ctx.sources.length) {
+                const heading = document.createElement('h4');
+                heading.className = 'iara-details__sources-heading';
+                heading.textContent = ctx.sources.length === 1 ? 'Fonte' : 'Fontes';
+                details.appendChild(heading);
+
+                const sources = document.createElement('ul');
+                sources.className = 'iara-details__sources';
+                ctx.sources.forEach((source) => {
+                    const item = document.createElement('li');
+                    const label = source.name || 'Fonte original';
+                    let href = '';
+
+                    if (source.url) {
+                        try {
+                            const parsed = new URL(source.url);
+                            if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                                href = parsed.href;
+                            }
+                        } catch (_) {
+                            href = '';
+                        }
+                    }
+
+                    if (href) {
+                        const link = document.createElement('a');
+                        link.href = href;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                        link.textContent = label;
+                        item.appendChild(link);
+                    } else {
+                        item.textContent = label;
+                    }
+
+                    sources.appendChild(item);
+                });
+                details.appendChild(sources);
+            }
+
+            row.appendChild(details);
+            scrollToLatest(true);
+            return row;
+        };
+
         const offerBackToMenu = () => {
             addActions([{ id: 'back', label: 'Voltar' }], {
                 onPick: () => {
-                    presentMenu({ includeExit: true });
+                    presentMenu();
                 }
             });
         };
@@ -1305,7 +1396,7 @@
                                         setPresence('Online', { recording: false });
                                     } else if (item.id === 'listen-skip') {
                                         await say(
-                                            'Sem problemas! Se quiser ouvir depois, é só pedir.'
+                                            'Sem problemas! Se quiser ouvir depois, é só pedir. 😉'
                                         );
                                     }
                                 } finally {
@@ -1320,12 +1411,24 @@
                 flowBusy = false;
             }
 
-            presentMenu({ exitOnly: true });
+            offerBackToMenu();
         };
 
         const ACTIONS = buildActions(ctx);
         ACTIONS.summarize.run = runSummarizeFlow;
         ACTIONS.related.run = runRelatedFlow;
+        ACTIONS.details.run = async () => {
+            if (flowBusy) return;
+            flowBusy = true;
+
+            try {
+                await say('Aqui estão os detalhes desta matéria:');
+                mountArticleDetails();
+                offerBackToMenu();
+            } finally {
+                flowBusy = false;
+            }
+        };
 
         const availableActions = () =>
             Object.values(ACTIONS).filter((a) => a.available());
@@ -1336,7 +1439,7 @@
             if (greeted) return;
             greeted = true;
             await say(GREETING);
-            presentMenu({ includeExit: true });
+            presentMenu();
         };
 
         const hasActiveActions = () =>
@@ -1383,8 +1486,8 @@
                     /* Abertura vazia: seed “Oi” no composer; conversa só após o envio. */
                     playComposerSeed();
                 } else if (!flowBusy && !hasActiveActions()) {
-                    /* Após Sair (ou chips todos desabilitados), reoferece o menu. */
-                    presentMenu({ includeExit: true });
+                    /* Após os chips serem usados, reoferece o menu de opções. */
+                    presentMenu();
                     (closeBtn || panel).focus({ preventScroll: true });
                 } else {
                     (closeBtn || panel).focus({ preventScroll: true });
@@ -1413,31 +1516,11 @@
             }
         };
 
-        presentMenu = ({ includeExit = false, exitOnly = false } = {}) => {
-            const items = exitOnly
-                ? [
-                      { id: 'restart', label: 'Recomeçar' },
-                      { id: 'exit', label: 'Sair' }
-                  ]
-                : availableActions().map((a) => ({ id: a.id, label: a.label }));
-            if (!exitOnly && includeExit) {
-                items.push({ id: 'exit', label: 'Sair' });
-            }
+        presentMenu = () => {
+            const items = availableActions().map((a) => ({ id: a.id, label: a.label }));
             if (!items.length) return;
             addActions(items, {
-                onPick: async (item) => {
-                    if (item.id === 'restart') {
-                        clearChat();
-                        resetComposerSurface();
-                        setComposerSessionLocked(true);
-                        await startGreeting();
-                        return;
-                    }
-                    if (item.id === 'exit') {
-                        await say('Até logo! Qualquer coisa, estou por aqui. 😊');
-                        setOpen(false);
-                        return;
-                    }
+                onPick: (item) => {
                     const action = ACTIONS[item.id];
                     if (action && typeof action.run === 'function') action.run();
                 }
