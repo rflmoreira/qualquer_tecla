@@ -1135,7 +1135,7 @@ async function runTests() {
             'layout.js': '20261218refine1',
             'public-skeleton.js': '20261204pjax1',
             'article-listen.js': '20261206mustard1',
-            'main.js': '20261218refine1',
+            'main.js': '20261218cache1',
             'pwa-install.js': '20261218refine1',
             'simple-scrollbar-init.js': '20261205loader2'
         };
