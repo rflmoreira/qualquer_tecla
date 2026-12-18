@@ -242,6 +242,12 @@ function createFakeNode(tagName, ownerDocument, opts = {}) {
         },
         remove() {
             if (this.parentNode) this.parentNode.removeChild(this);
+        },
+        contains(target) {
+            return this === target || this.childNodes.some((child) => child.contains(target));
+        },
+        focus() {
+            ownerDocument.activeElement = this;
         }
     };
     return node;
@@ -268,6 +274,7 @@ function matchesSelector(node, selector) {
         if (sel === '.category-title--end') return node.classList.contains('category-title--end');
         if (sel === '.page-empty-title') return node.classList.contains('page-empty-title');
         if (sel === '.page-empty-text') return node.classList.contains('page-empty-text');
+        if (sel === '.search-container') return node.classList.contains('search-container');
         if (sel === '.main-header .dropdown-toggle.show') {
             return (
                 node.classList.contains('dropdown-toggle') &&
@@ -312,6 +319,7 @@ function createFakeDocument(initialHref, initialConfig = {}) {
     doc.documentElement = createFakeNode('HTML', doc);
     doc.head = createFakeNode('HEAD', doc);
     doc.body = createFakeNode('BODY', doc, { className: initialConfig.bodyClass || '' });
+    doc.activeElement = doc.body;
     doc.documentElement.appendChild(doc.head);
     doc.documentElement.appendChild(doc.body);
 
@@ -379,6 +387,38 @@ function createFakeDocument(initialHref, initialConfig = {}) {
 function createTransitionHarness(opts = {}) {
     const startHref = opts.startHref || 'https://qualquertecla.com.br/index.html';
     const doc = createFakeDocument(startHref, opts.initialDoc || {});
+    let searchOverlay = null;
+    let searchOpener = null;
+    let searchInput = null;
+
+    if (opts.searchOpen) {
+        searchOpener = doc.createElement('button');
+        searchOpener.id = 'searchOpenBtn';
+        searchOpener.setAttribute('aria-expanded', 'true');
+        doc.body.appendChild(searchOpener);
+
+        searchOverlay = doc.createElement('div');
+        searchOverlay.id = 'searchOverlay';
+        searchOverlay.className = 'search-overlay active is-closing';
+        searchOverlay.setAttribute('aria-hidden', 'false');
+        searchOverlay.dataset.animating = '1';
+
+        const panel = doc.createElement('div');
+        panel.className = 'search-container';
+        panel.addEventListener('transitionend', () => {});
+        searchOverlay._searchTransitionEndHandler = () => {};
+        searchOverlay._searchOpenTimer = 1;
+        searchOverlay._searchCloseTimer = 1;
+        searchOverlay._searchEscHandler = () => {};
+
+        searchInput = doc.createElement('input');
+        searchInput.id = 'searchInput';
+        panel.appendChild(searchInput);
+        searchOverlay.appendChild(panel);
+        doc.body.appendChild(searchOverlay);
+        doc.documentElement.classList.add('search-open');
+        searchInput.focus();
+    }
 
     const initialStyles = opts.initialStyles || ['assets/css/style.css?v=20261204loader3'];
     initialStyles.forEach((href) => {
@@ -660,6 +700,9 @@ function createTransitionHarness(opts = {}) {
     return {
         windowObj,
         doc,
+        searchOverlay,
+        searchOpener,
+        searchInput,
         calls,
         assignedUrls,
         fetchCalls,
@@ -682,6 +725,28 @@ function createTransitionHarness(opts = {}) {
 // =========================================================================
 async function runTests() {
     console.log('--- Iniciando testes unitários da navegação parcial ---');
+
+    // 0. Navegação fecha a busca sem manter foco dentro do conteúdo oculto
+    {
+        const env = createTransitionHarness({
+            searchOpen: true,
+            docs: {
+                '/destino-busca.html': {
+                    url: 'https://qualquertecla.com.br/destino-busca.html',
+                    mainText: 'Destino'
+                }
+            }
+        });
+        await env.windowObj.SitePageTransition.go('https://qualquertecla.com.br/destino-busca.html');
+        assert.equal(env.doc.activeElement, env.searchOpener, 'Foco deve retornar ao botão antes de ocultar a busca');
+        assert.equal(env.searchOverlay.hidden, true, 'Overlay fechado deve ser removido da árvore visual');
+        assert.equal(env.searchOverlay.getAttribute('aria-hidden'), 'true');
+        assert.equal(env.searchOverlay.classList.contains('active'), false);
+        assert.equal(env.searchOverlay.classList.contains('is-closing'), false);
+        assert.equal(env.searchOverlay.dataset.animating, '0');
+        assert.equal(env.searchOpener.getAttribute('aria-expanded'), 'false');
+        assert.equal(env.doc.documentElement.classList.contains('search-open'), false);
+    }
 
     // 1. Elegibilidade de URLs e links
     {
@@ -1066,11 +1131,12 @@ async function runTests() {
         const expectedScriptVersions = {
             'page-loader.js': '20261205pjax7',
             'keycap-logo.js': '20261204pjax1',
-            'page-transition.js': '20261205pjax2',
+            'page-transition.js': '20261218searchfocus1',
             'layout.js': '20261215fix1',
             'public-skeleton.js': '20261204pjax1',
             'article-listen.js': '20261206mustard1',
-            'main.js': '20261216upd1',
+            'main.js': '20261218lazythree1',
+            'pwa-install.js': '20261218webappmeta1',
             'simple-scrollbar-init.js': '20261205loader2'
         };
         for (const file of htmlFiles) {

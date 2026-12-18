@@ -285,9 +285,39 @@
             } else {
                 const overlay = document.getElementById('searchOverlay');
                 if (overlay) {
-                    overlay.classList.remove('active');
+                    const opener = document.getElementById('searchOpenBtn');
+                    if (
+                        opener &&
+                        typeof opener.focus === 'function' &&
+                        overlay.contains(document.activeElement)
+                    ) {
+                        opener.focus();
+                    }
+                    if (overlay._searchOpenTimer) {
+                        clearTimeout(overlay._searchOpenTimer);
+                        overlay._searchOpenTimer = null;
+                    }
+                    if (overlay._searchEscHandler) {
+                        document.removeEventListener('keydown', overlay._searchEscHandler);
+                        overlay._searchEscHandler = null;
+                    }
+                    const panel = overlay.querySelector('.search-container');
+                    if (panel && overlay._searchTransitionEndHandler) {
+                        panel.removeEventListener('transitionend', overlay._searchTransitionEndHandler);
+                        overlay._searchTransitionEndHandler = null;
+                    }
+                    if (overlay._searchCloseTimer) {
+                        clearTimeout(overlay._searchCloseTimer);
+                        overlay._searchCloseTimer = null;
+                    }
+                    overlay.classList.remove('active', 'is-closing');
+                    overlay.hidden = true;
                     overlay.setAttribute('aria-hidden', 'true');
+                    overlay.dataset.animating = '0';
+                    overlay._searchOpener = null;
+                    if (opener) opener.setAttribute('aria-expanded', 'false');
                 }
+                document.documentElement && document.documentElement.classList.remove('search-open');
                 document.body && document.body.classList.remove('search-open');
             }
         } catch (_) {

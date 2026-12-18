@@ -23,8 +23,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noticia+Text:ital,wght@0,400;0,700;1,400;1,700&family=Bricolage+Grotesque:wght@700;800&family=Genos:wght@700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../assets/css/style.css?v=20261216ig2">
-    <link rel="stylesheet" href="../assets/css/admin.css?v=20261215wcag1">
+    <link rel="stylesheet" href="../assets/css/style.css?v=20261218wordmarkoutline7">
+    <link rel="stylesheet" href="../assets/css/admin.css?v=20261218wordmarkoutline7">
 </head>
 <body class="admin-page dashboard-page">
     <script src="../assets/js/page-loader.js?v=20261205loader9"></script>
@@ -35,7 +35,6 @@
 
                 <header class="dashboard-hero">
                     <div class="dashboard-hero-copy">
-                        <p class="dashboard-kicker">Painel editorial · <span data-site-brand-name>Qualquer Tecla</span></p>
                         <h1 class="dashboard-title">Dashboard</h1>
                         <p class="dashboard-lede" id="dashboard-subtitle">Visão geral da redação</p>
                     </div>
@@ -105,7 +104,8 @@
                     </div>
                 </section>
 
-                <section class="dashboard-panel" aria-labelledby="reactions-heading">
+                <section class="dashboard-panel" aria-labelledby="reactions-heading" aria-busy="true">
+                    <span class="visually-hidden" data-panel-loading>Carregando métricas de engajamento…</span>
                     <header class="dashboard-panel-head">
                         <div>
                             <h2 id="reactions-heading" class="dashboard-panel-title">Engajamento</h2>
@@ -120,7 +120,7 @@
                             <div class="dashboard-metric-icon" aria-hidden="true"><i class="ph ph-smiley"></i></div>
                             <div class="dashboard-metric-body">
                                 <p class="dashboard-metric-label">Total de reações</p>
-                                <p class="dashboard-metric-value" id="stat-reactions-total"><span class="admin-skeleton admin-skeleton--value admin-skeleton--pulse" aria-hidden="true"></span><span class="visually-hidden">Carregando</span></p>
+                                <p class="dashboard-metric-value" id="stat-reactions-total"><span class="admin-skeleton admin-skeleton--value admin-skeleton--pulse" aria-hidden="true"></span></p>
                                 <p class="dashboard-metric-hint" id="stat-reactions-total-hint">carregando…</p>
                             </div>
                         </article>
@@ -128,7 +128,7 @@
                             <div class="dashboard-metric-icon" aria-hidden="true"><i class="ph ph-trophy"></i></div>
                             <div class="dashboard-metric-body">
                                 <p class="dashboard-metric-label">Mais escolhida</p>
-                                <p class="dashboard-metric-value dashboard-metric-value--sm" id="stat-reactions-top"><span class="admin-skeleton admin-skeleton--md admin-skeleton--pulse" aria-hidden="true"></span><span class="visually-hidden">Carregando</span></p>
+                                <p class="dashboard-metric-value dashboard-metric-value--sm" id="stat-reactions-top"><span class="admin-skeleton admin-skeleton--md admin-skeleton--pulse" aria-hidden="true"></span></p>
                                 <p class="dashboard-metric-hint">reação líder</p>
                             </div>
                         </article>
@@ -138,7 +138,6 @@
                                 <p class="dashboard-metric-label">Status</p>
                                 <div class="dashboard-metric-value dashboard-metric-value--sm" id="stat-reactions-status">
                                     <span class="admin-skeleton admin-skeleton--sm admin-skeleton--pulse" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Carregando</span>
                                 </div>
                                 <p class="dashboard-metric-hint">fonte Supabase</p>
                             </div>
@@ -146,7 +145,8 @@
                     </div>
                 </section>
 
-                <section class="dashboard-panel" aria-labelledby="favorites-heading">
+                <section class="dashboard-panel" aria-labelledby="favorites-heading" aria-busy="true">
+                    <span class="visually-hidden" data-panel-loading>Carregando métricas de favoritos…</span>
                     <header class="dashboard-panel-head">
                         <div>
                             <h2 id="favorites-heading" class="dashboard-panel-title">Favoritos do Player</h2>
@@ -158,7 +158,7 @@
                             <div class="dashboard-metric-icon" aria-hidden="true"><i class="ph ph-heart"></i></div>
                             <div class="dashboard-metric-body">
                                 <p class="dashboard-metric-label">Total de favoritos</p>
-                                <p class="dashboard-metric-value" id="stat-favorites-total"><span class="admin-skeleton admin-skeleton--value admin-skeleton--pulse" aria-hidden="true"></span><span class="visually-hidden">Carregando</span></p>
+                                <p class="dashboard-metric-value" id="stat-favorites-total"><span class="admin-skeleton admin-skeleton--value admin-skeleton--pulse" aria-hidden="true"></span></p>
                                 <p class="dashboard-metric-hint" id="stat-favorites-total-hint">em todas as matérias</p>
                             </div>
                         </article>
@@ -166,7 +166,7 @@
                             <div class="dashboard-metric-icon" aria-hidden="true"><i class="ph ph-star"></i></div>
                             <div class="dashboard-metric-body">
                                 <p class="dashboard-metric-label">Mais favoritada</p>
-                                <p class="dashboard-metric-value dashboard-metric-value--sm" id="stat-favorites-top" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px;"><span class="admin-skeleton admin-skeleton--md admin-skeleton--pulse" aria-hidden="true"></span><span class="visually-hidden">Carregando</span></p>
+                                <p class="dashboard-metric-value dashboard-metric-value--sm" id="stat-favorites-top" style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;"><span class="admin-skeleton admin-skeleton--md admin-skeleton--pulse" aria-hidden="true"></span></p>
                                 <p class="dashboard-metric-hint" id="stat-favorites-top-hint">matéria líder</p>
                             </div>
                         </article>
@@ -176,7 +176,6 @@
                                 <p class="dashboard-metric-label">Status</p>
                                 <div class="dashboard-metric-value dashboard-metric-value--sm" id="stat-favorites-status">
                                     <span class="admin-skeleton admin-skeleton--sm admin-skeleton--pulse" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Carregando</span>
                                 </div>
                                 <p class="dashboard-metric-hint">fonte MockData</p>
                             </div>
@@ -198,7 +197,6 @@
                     <div id="recent-list" class="dashboard-feed" hidden></div>
 
                     <div id="recent-empty" class="dashboard-empty" hidden>
-                        <p class="dashboard-kicker">Redação</p>
                         <p class="dashboard-empty-title">Nenhuma matéria ainda</p>
                         <p class="dashboard-empty-text">Quando houver conteúdo no acervo, a atividade recente aparece aqui.</p>
                         <a href="nova-noticia.html" class="admin-action admin-action--primary">
@@ -277,66 +275,82 @@
             published.reduce((s, a) => s + (a.views || 0), 0)
         );
 
+        function finishPanelLoading(panel) {
+            if (!panel) return;
+            panel.removeAttribute('aria-busy');
+            const notice = panel.querySelector('[data-panel-loading]');
+            if (notice) notice.remove();
+        }
+
         const reactionPreviewPromise = (async function loadReactionPreview() {
+            const reactionsPanel = document.querySelector('[aria-labelledby="reactions-heading"]');
             const totalEl = document.getElementById('stat-reactions-total');
             const topEl = document.getElementById('stat-reactions-top');
             const statusEl = document.getElementById('stat-reactions-status');
             const hintEl = document.getElementById('stat-reactions-total-hint');
             const store = window.ReactionsStore;
 
-            if (!store || !store.isRemoteEnabled()) {
-                totalEl.textContent = '0';
-                topEl.textContent = '—';
-                hintEl.textContent = 'sem conexão remota';
-                statusEl.innerHTML = '<span class="admin-badge admin-badge--offline">Supabase off</span>';
-                return;
-            }
+            try {
+                if (!store || !store.isRemoteEnabled()) {
+                    totalEl.textContent = '0';
+                    topEl.textContent = '—';
+                    hintEl.textContent = 'sem conexão remota';
+                    statusEl.innerHTML = '<span class="admin-badge admin-badge--offline">Supabase off</span>';
+                    return;
+                }
 
-            const metrics = await store.getMetrics({});
-            const reactionsPanel = document.querySelector('[aria-labelledby="reactions-heading"]');
-            if (metrics.error) {
-                totalEl.textContent = '—';
-                topEl.textContent = '—';
-                hintEl.textContent = 'falha ao carregar';
-                statusEl.innerHTML = '<span class="admin-badge admin-badge--offline">Erro</span>';
-                return;
-            }
+                const metrics = await store.getMetrics({});
+                if (metrics.error) {
+                    totalEl.textContent = '—';
+                    topEl.textContent = '—';
+                    hintEl.textContent = 'falha ao carregar';
+                    statusEl.innerHTML = '<span class="admin-badge admin-badge--offline">Erro</span>';
+                    return;
+                }
 
-            totalEl.textContent = String(metrics.total || 0);
-            topEl.textContent = metrics.top_reaction ? store.labelFor(metrics.top_reaction) : '—';
-            hintEl.textContent = 'avaliações no período';
-            statusEl.innerHTML = '<span class="admin-badge admin-badge--online">Online</span>';
-            if (reactionsPanel) {
-                reactionsPanel.classList.remove('admin-animate-highlight');
-                void reactionsPanel.offsetWidth;
-                reactionsPanel.classList.add('admin-animate-highlight');
+                totalEl.textContent = String(metrics.total || 0);
+                topEl.textContent = metrics.top_reaction ? store.labelFor(metrics.top_reaction) : '—';
+                hintEl.textContent = 'avaliações no período';
+                statusEl.innerHTML = '<span class="admin-badge admin-badge--online">Online</span>';
+                if (reactionsPanel) {
+                    reactionsPanel.classList.remove('admin-animate-highlight');
+                    void reactionsPanel.offsetWidth;
+                    reactionsPanel.classList.add('admin-animate-highlight');
+                }
+            } finally {
+                finishPanelLoading(reactionsPanel);
             }
         })();
 
         const favoritesPreviewPromise = (async function loadFavoritesPreview() {
+            const favoritesPanel = document.querySelector('[aria-labelledby="favorites-heading"]');
             const totalEl = document.getElementById('stat-favorites-total');
             const topEl = document.getElementById('stat-favorites-top');
             const statusEl = document.getElementById('stat-favorites-status');
             const store = window.FavoritesStore;
 
-            if (!store) {
-                totalEl.textContent = '—';
-                topEl.textContent = '—';
-                statusEl.innerHTML = '<span class="admin-badge admin-badge--offline">Indisponível</span>';
-                return;
-            }
+            try {
+                if (!store) {
+                    totalEl.textContent = '—';
+                    topEl.textContent = '—';
+                    statusEl.innerHTML = '<span class="admin-badge admin-badge--offline">Indisponível</span>';
+                    return;
+                }
 
-            const metrics = await store.getMetrics();
-            
-            totalEl.textContent = String(metrics.total || 0);
-            if (metrics.topArticle) {
-                const article = articles.find(a => a.slug === metrics.topArticle);
-                topEl.textContent = article ? article.title : metrics.topArticle;
-            } else {
-                topEl.textContent = '—';
+                const metrics = await store.getMetrics();
+                
+                totalEl.textContent = String(metrics.total || 0);
+                if (metrics.topArticle) {
+                    const article = articles.find(a => a.slug === metrics.topArticle);
+                    topEl.textContent = article ? article.title : metrics.topArticle;
+                } else {
+                    topEl.textContent = '—';
+                }
+                
+                statusEl.innerHTML = '<span class="admin-badge admin-badge--offline">Apenas Local</span>';
+            } finally {
+                finishPanelLoading(favoritesPanel);
             }
-            
-            statusEl.innerHTML = '<span class="admin-badge admin-badge--offline">Apenas Local</span>';
         })();
 
         function renderRecent() {

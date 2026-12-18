@@ -941,7 +941,10 @@
       <div class="iara-player-mini__controls mobile-lofi-player__controls">
         <span class="mobile-lofi-player__live-label" id="mobileLofiLiveLabel" hidden>Ao vivo</span>
         <button type="button" class="iara-player-mini__play-circle mobile-lofi-player__play" id="mobileLofiPlay" aria-label="Reproduzir Canal Lo-Fi" aria-pressed="false">
-          <i class="ph-fill ph-play-circle" aria-hidden="true"></i>
+          <span class="mobile-lofi-player__icon-circle" aria-hidden="true">
+            <i class="ph-fill ph-circle"></i>
+            <i class="ph-fill ph-speaker-slash" data-lofi-audio-icon></i>
+          </span>
         </button>
       </div>
     </div>
@@ -1477,9 +1480,9 @@
             liveLabel.hidden = !isPlaying;
         }
 
-        const playIcon = playBtn.querySelector('i');
+        const playIcon = playBtn.querySelector('[data-lofi-audio-icon]');
         if (playIcon) {
-            playIcon.className = active ? 'ph-fill ph-stop-circle' : 'ph-fill ph-play-circle';
+            playIcon.className = active ? 'ph-fill ph-speaker-high' : 'ph-fill ph-speaker-slash';
         }
 
         const trackTitle = lofiMeta.trackTitle || 'Canal Lo-Fi';

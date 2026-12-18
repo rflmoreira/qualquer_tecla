@@ -368,11 +368,12 @@
         );
     }
 
-    function newsCardHtml(item, colClass, variant) {
+    function newsCardHtml(item, colClass, variant, headingTag) {
         const cat = item.categories || {};
         const isCompact = variant === 'compact';
         const isFeatured = variant === 'featured';
         const cardSubtitle = item.subtitle || item.excerpt || '';
+        const tag = headingTag === 'h2' ? 'h2' : 'h3';
 
         let itemClass = 'latest-news-item';
         if (colClass) itemClass += ` ${colClass}`;
@@ -400,7 +401,7 @@
       ${imageHtml}
       <div class="editorial-card-body">
         ${categoryHtml}
-        <h3 class="editorial-card-title"><span class="title-ink">${escapeHtml(item.title)}</span></h3>
+        <${tag} class="editorial-card-title"><span class="title-ink">${escapeHtml(item.title)}</span></${tag}>
         <p class="editorial-card-excerpt">${escapeHtml(cardSubtitle)}</p>
         <div class="editorial-card-meta">
           <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> ${escapeHtml(formatDate(item.published_at))}</span>
@@ -474,7 +475,7 @@
   })}
   <div class="hero-rail-body">
     <span class="category-badge">${escapeHtml(cat.name || '')}</span>
-    <h3 class="hero-rail-title font-editorial"><span class="title-ink">${escapeHtml(item.title)}</span></h3>
+    <h2 class="hero-rail-title font-editorial"><span class="title-ink">${escapeHtml(item.title)}</span></h2>
   </div>
 </a>`;
     }
@@ -1041,8 +1042,10 @@ async function renderMostRead() {
             document.documentElement.classList.add('search-open');
             if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
 
-            setTimeout(
+            overlay._searchOpenTimer = setTimeout(
                 () => {
+                    overlay._searchOpenTimer = null;
+                    if (!overlay.classList.contains('active') || overlay.hidden) return;
                     const input = document.getElementById('searchInput');
                     if (input) input.focus();
                 },
@@ -1086,23 +1089,30 @@ async function renderMostRead() {
 
         const opener = overlay._searchOpener;
         overlay._searchOpener = null;
+        if (overlay._searchOpenTimer) {
+            clearTimeout(overlay._searchOpenTimer);
+            overlay._searchOpenTimer = null;
+        }
 
         const finishClose = () => {
-            overlay.classList.remove('active', 'is-closing');
-            overlay.hidden = true;
-            overlay.setAttribute('aria-hidden', 'true');
-            overlay.dataset.animating = '0';
-            if (panel) panel.removeEventListener('transitionend', onTransitionEnd);
-            if (overlay._searchCloseTimer) {
-                clearTimeout(overlay._searchCloseTimer);
-                overlay._searchCloseTimer = null;
-            }
             if (opener && typeof opener.focus === 'function') {
                 try {
                     opener.focus();
                 } catch (_) {
                     /* ignore */
                 }
+            }
+            overlay.classList.remove('active', 'is-closing');
+            overlay.hidden = true;
+            overlay.setAttribute('aria-hidden', 'true');
+            overlay.dataset.animating = '0';
+            if (panel && overlay._searchTransitionEndHandler) {
+                panel.removeEventListener('transitionend', overlay._searchTransitionEndHandler);
+                overlay._searchTransitionEndHandler = null;
+            }
+            if (overlay._searchCloseTimer) {
+                clearTimeout(overlay._searchCloseTimer);
+                overlay._searchCloseTimer = null;
             }
         };
 
@@ -1120,6 +1130,7 @@ async function renderMostRead() {
         overlay.classList.add('is-closing');
         overlay.classList.remove('active');
         void panel.offsetWidth;
+        overlay._searchTransitionEndHandler = onTransitionEnd;
         panel.addEventListener('transitionend', onTransitionEnd);
         overlay._searchCloseTimer = setTimeout(finishClose, 450);
     };
@@ -1153,19 +1164,43 @@ function initHeaderScroll() {
     const SCROLL_UP_DELTA = 30; // Maior intenção necessária para revelar
     const ANIMATION_DURATION = 300; // Tempo de trava da transição CSS para evitar loop
 
+    const appHeader = document.getElementById('app-header');
+    const reducedMotionQuery = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+    const syncWatermarkParallax = (scrollTop) => {
+        if (reducedMotionQuery && reducedMotionQuery.matches) {
+            document.documentElement.style.setProperty('--wm-parallax', '0px');
+            return;
+        }
+        const offset = Math.round(Math.max(0, scrollTop) * 0.025 * 10) / 10;
+        document.documentElement.style.setProperty('--wm-parallax', `${offset}px`);
+    };
+    const syncSidebarStickyTop = () => {
+        if (!appHeader) return;
+        const rect = appHeader.getBoundingClientRect();
+        const bottom = Math.max(0, Math.round(rect.bottom));
+        document.documentElement.style.setProperty('--sidebar-sticky-top', `${bottom + 24}px`);
+    };
+
     const sync = () => {
         const currentScrollY = readScrollY();
         const isCompact = header.classList.contains('compact');
+        syncWatermarkParallax(currentScrollY);
 
         // Sempre expandir se estiver muito perto do topo
         if (currentScrollY <= HIDE_MIN_THRESHOLD) {
             if (isCompact && !isAnimating) toggleState(false);
             lastScrollY = currentScrollY;
+            syncSidebarStickyTop();
             return;
         }
 
         // Bloqueia a leitura de deltas enquanto o layout está sofrendo resize da animação
-        if (isAnimating) return;
+        if (isAnimating) {
+            syncSidebarStickyTop();
+            return;
+        }
 
         const delta = currentScrollY - lastScrollY;
 
@@ -1179,6 +1214,7 @@ function initHeaderScroll() {
             if (isCompact) toggleState(false);
             else lastScrollY = currentScrollY; // Atualiza base se já estiver expandido
         }
+        syncSidebarStickyTop();
     };
 
     const toggleState = (shouldCompact) => {
@@ -1203,6 +1239,7 @@ function initHeaderScroll() {
         setTimeout(() => {
             lastScrollY = readScrollY();
             isAnimating = false;
+            syncSidebarStickyTop();
         }, ANIMATION_DURATION);
     };
 
@@ -1210,6 +1247,7 @@ function initHeaderScroll() {
         const currentScrollY = readScrollY();
         lastScrollY = currentScrollY;
         isAnimating = false;
+        syncWatermarkParallax(currentScrollY);
         if (currentScrollY <= HIDE_MIN_THRESHOLD) {
             header.classList.remove('compact');
         } else {
@@ -1231,6 +1269,19 @@ function initHeaderScroll() {
         },
         { passive: true }
     );
+
+    window.addEventListener('resize', syncSidebarStickyTop, { passive: true });
+    if (appHeader) {
+        if (typeof ResizeObserver === 'function') {
+            new ResizeObserver(syncSidebarStickyTop).observe(appHeader);
+        }
+        if (typeof MutationObserver === 'function') {
+            new MutationObserver(syncSidebarStickyTop).observe(appHeader, {
+                attributes: true,
+                attributeFilter: ['style']
+            });
+        }
+    }
 }
 
     /**
@@ -1519,9 +1570,8 @@ function initHeaderScroll() {
         window.LiquidDistortion.boot(container, activateMassiveBrandStatic);
     }
 
-    /* Mesmo host já usado pelo keycap-3d e permitido em script-src/connect-src.
-     * cdnjs falha em vários clientes (onerror) e gravava fallback estático na sessão. */
-    const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
+    const THREE_MODULE_CDN =
+        'https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js';
 
     function loadLiquidScripts(container) {
         if (!container || window.__liquidLoadStarted) return;
@@ -1562,34 +1612,16 @@ function initHeaderScroll() {
             return;
         }
 
-        const three = document.createElement('script');
-        three.src = THREE_CDN;
-        three.onload = loadFx;
-        three.onerror = () => finishWithFallback('three-load-failed');
-        document.body.appendChild(three);
+        import(THREE_MODULE_CDN)
+            .then((threeModule) => {
+                if (settled) return;
+                window.THREE = threeModule;
+                loadFx();
+            })
+            .catch(() => finishWithFallback('three-load-failed'));
     }
 
-    function ensureHeadPreload(as, href, attrs) {
-        if (!href || typeof document === 'undefined' || !document.head) return;
-        const already = [...document.head.querySelectorAll('link[rel="preload"]')].some(
-            (el) => el.getAttribute('as') === as && el.getAttribute('href') === href
-        );
-        if (already) return;
-        const link = document.createElement('link');
-        link.rel = 'preload';
-        link.as = as;
-        link.href = href;
-        if (attrs && typeof attrs === 'object') {
-            Object.keys(attrs).forEach((key) => {
-                link.setAttribute(key, attrs[key]);
-            });
-        }
-        document.head.appendChild(link);
-    }
-
-    /**
-     * Antecipa Genos (textura/estático). Scripts WebGL: ver preloadLiquidScripts no boot.
-     */
+    /** Antecipa Genos (textura/estático). */
     function preloadMassiveBrandVisuals() {
         if (window.__massiveBrandPreloadStarted) return;
         window.__massiveBrandPreloadStarted = true;
@@ -1603,28 +1635,13 @@ function initHeaderScroll() {
         }
     }
 
-    function preloadLiquidScripts() {
-        if (window.__liquidPreloadStarted) return;
-        window.__liquidPreloadStarted = true;
-        const base = window.SITE_BASE || '';
-        ensureHeadPreload('script', THREE_CDN);
-        ensureHeadPreload(
-            'script',
-            `${base}assets/js/liquid-distortion.js?v=${LIQUID_ASSET_VERSION}`
-        );
-    }
-
-    /** Preload completo no boot; inicia WebGL só quando o brand se aproxima da viewport. */
+    /** Carrega os scripts WebGL somente quando o brand se aproxima da viewport. */
     function initLiquidLazy() {
         const target = document.querySelector('.massive-brand-text[data-liquid="true"]');
         if (!target) return;
 
-        preloadMassiveBrandVisuals();
-        if (!prefersReducedLiquidMotion() && !hasLiquidSessionFallback()) {
-            preloadLiquidScripts();
-        }
-
         const start = () => {
+            preloadMassiveBrandVisuals();
             if (prefersReducedLiquidMotion()) {
                 activateMassiveBrandStatic(target, 'reduced-motion', { persistSession: false });
                 return;
@@ -1635,7 +1652,6 @@ function initHeaderScroll() {
                 return;
             }
             liquidDebug('attempting WebGL');
-            preloadLiquidScripts();
             loadLiquidScripts(target);
         };
 
@@ -1872,7 +1888,7 @@ function initHeaderScroll() {
                 await window.PublicSkeleton.waitTextShell(shellStartedAt);
             }
             if (!isCurrentPageCycle(cycleToken)) return;
-            feed.innerHTML = news.map((item) => newsCardHtml(item, 'col-md-6 col-lg-4')).join('');
+            feed.innerHTML = news.map((item) => newsCardHtml(item, 'col-md-6 col-lg-4', '', 'h2')).join('');
             feed.removeAttribute('aria-busy');
             if (window.PublicSkeleton && typeof window.PublicSkeleton.enter === 'function') {
                 window.PublicSkeleton.enter(feed);
@@ -2004,7 +2020,7 @@ function initHeaderScroll() {
                     span.textContent = `"${q}"`;
                     resText.appendChild(span);
                 }
-                results.innerHTML = news.map((item) => newsCardHtml(item, 'col-md-6 col-lg-4')).join('');
+                results.innerHTML = news.map((item) => newsCardHtml(item, 'col-md-6 col-lg-4', '', 'h2')).join('');
                 results.removeAttribute('aria-busy');
                 if (window.PublicSkeleton && typeof window.PublicSkeleton.enter === 'function') {
                     window.PublicSkeleton.enter(results);

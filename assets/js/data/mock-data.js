@@ -390,25 +390,25 @@
             name: 'Rafael M.',
             slug: 'rafael-l',
             avatar: 'assets/img/authors/rafael-l-128w.jpg',
-            bio: 'Fundador da alt42 e autor e editor do Qualquer Tecla. Escreve sobre tecnologia, inteligência artificial, inovação, software e produtos, com olhar crítico sobre as transformações que redefinem a relação entre tecnologia, sociedade e cotidiano.',
+            bio: 'Fundador da ALT42, autor e mantenedor do Qualquer Tecla. Graduado em Análise e Desenvolvimento de Sistemas (Cruzeiro do Sul) e pós-graduando em Engenharia de Software (PUC Minas), escreve sobre tecnologia, IA, software e inovação, explorando o universo digital e seu impacto no nosso dia a dia.',
             socialLinks: [
                 {
-                    id: 'x',
-                    label: 'X',
-                    icon: 'ph-x-logo',
-                    url: 'https://x.com/rafaelldev'
+                    id: 'instagram',
+                    label: 'Instagram',
+                    icon: 'ph-instagram-logo',
+                    url: 'https://www.instagram.com/rfamoreira_/'
                 },
                 {
                     id: 'linkedin',
                     label: 'LinkedIn',
                     icon: 'ph-linkedin-logo',
-                    url: 'https://www.linkedin.com/in/rafaelldev'
+                    url: 'https://www.linkedin.com/in/rafaelmoreiralimati/'
                 },
                 {
                     id: 'github',
                     label: 'GitHub',
                     icon: 'ph-github-logo',
-                    url: 'https://github.com/rafaelldev'
+                    url: 'https://github.com/rflmoreira'
                 }
             ]
         },

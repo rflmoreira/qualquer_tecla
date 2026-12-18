@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T14:50:00Z",
+  "title": "Design System: Qualquer Tecla",
+  "extensions": {
+    "colorMeta": {
+      "mustard-primary": {
+        "role": "primary",
+        "displayName": "Mostarda Editorial",
+        "canonical": "#d4af37",
+        "tonalRamp": ["#2d2409", "#4f4012", "#755e1c", "#9c7e26", "#b8962e", "#d4af37", "#e6cb6e", "#f7ecc4"]
+      },
+      "mustard-hover": {
+        "role": "primary",
+        "displayName": "Mostarda Interação",
+        "canonical": "#b8962e",
+        "tonalRamp": ["#261f08", "#443710", "#665218", "#896e21", "#b8962e", "#cca93f", "#e1c774", "#f5ebd0"]
+      },
+      "mustard-ink-aa": {
+        "role": "primary",
+        "displayName": "Mostarda Tinta AA",
+        "canonical": "#7c6216",
+        "tonalRamp": ["#221a05", "#3a2d0a", "#5e490e", "#7c6216", "#9c7e26", "#b8962e", "#d4af37", "#f5ebd0"]
+      },
+      "obsidian-chrome": {
+        "role": "neutral",
+        "displayName": "Obsidiana Chrome",
+        "canonical": "#0c0c0c",
+        "tonalRamp": ["#0c0c0c", "#141414", "#1c1c1c", "#262626", "#333333", "#5a6268", "#adb5bd", "#f2f2f3"]
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Canvas Escuro",
+        "canonical": "#141414",
+        "tonalRamp": ["#0c0c0c", "#141414", "#181818", "#1c1c1c", "#262626", "#343a40", "#6c757d", "#f2f2f2"]
+      },
+      "light-canvas": {
+        "role": "neutral",
+        "displayName": "Canvas Gelo",
+        "canonical": "#f2f2f3",
+        "tonalRamp": ["#0c0c0c", "#343a40", "#5a6268", "#8d949b", "#dfdfe1", "#e7e7e9", "#f2f2f3", "#fbfbfc"]
+      }
+    },
+    "typographyMeta": {
+      "article-title": { "displayName": "Título de Matéria", "purpose": "Manchete principal em noticia.html." },
+      "hero-title": { "displayName": "Manchete Hero", "purpose": "Destaque principal da home." },
+      "section-heading": { "displayName": "Título de Seção", "purpose": "Divisores editoriais como Últimas Notícias." },
+      "card-title": { "displayName": "Título de Card", "purpose": "Chamadas no feed, categoria e busca." },
+      "editorial-body": { "displayName": "Corpo Editorial", "purpose": "Leitura longa de matérias em Noticia Text." },
+      "ui-body": { "displayName": "Texto de Interface", "purpose": "Controles, navegação, formulários e admin." },
+      "meta-label": { "displayName": "Metadados e Badges", "purpose": "Etiquetas de editoria, datas e tempo de leitura (piso 11px)." },
+      "brand-lockup": { "displayName": "Lockup & Watermark", "purpose": "Bricolage Grotesque exclusivo para marca e marcas d'água." },
+      "brand-tech": { "displayName": "Display Técnico", "purpose": "Genos exclusivo para rodapé técnico e faixa massiva." }
+    },
+    "shadows": [
+      { "name": "shadow-sm", "value": "0 1px 4px rgba(0, 0, 0, 0.10), 0 0 1px rgba(0, 0, 0, 0.06)", "purpose": "Dropdowns e superfícies flutuantes discretas (light)." },
+      { "name": "shadow-sm-dark", "value": "0 1px 6px rgba(0, 0, 0, 0.28), 0 0 1px rgba(0, 0, 0, 0.18)", "purpose": "Dropdowns e tooltips no dark mode." },
+      { "name": "shadow-md", "value": "0 4px 20px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.08)", "purpose": "Banner de consentimento e painéis suspensos (light)." },
+      { "name": "shadow-md-dark", "value": "0 4px 24px rgba(0, 0, 0, 0.35), 0 1px 4px rgba(0, 0, 0, 0.2)", "purpose": "Banner de consentimento e painéis da Iara no dark mode." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Entradas de painéis e transições editoriais." },
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Estados hover, foco e microinterações de controles." },
+      { "name": "duration-fast", "value": "0.15s", "purpose": "Feedback imediato de links e badges." },
+      { "name": "duration-normal", "value": "0.2s", "purpose": "Transição padrão de botões e menus." },
+      { "name": "duration-emphasized", "value": "0.28s", "purpose": "Abertura de drawers e painéis." }
+    ],
+    "breakpoints": [
+      { "name": "xs-mobile", "value": "575.98px" },
+      { "name": "sm-tablet", "value": "767.98px" },
+      { "name": "md-desktop", "value": "991.98px" },
+      { "name": "lg-wide", "value": "1200px" },
+      { "name": "chrome-max", "value": "1320px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Editorial Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA principal em caixa alta sobre superfícies claras ou escuras.",
+      "html": "<button class=\"ds-btn-gold\" type=\"button\">Voltar ao início</button>",
+      "css": ".ds-btn-gold{background:var(--brand-mustard,#d4af37);color:var(--qualquer-tecla-black,#0c0c0c);border:1px solid var(--brand-mustard,#d4af37);border-radius:var(--radius-sm,0.3125rem);padding:0.6rem 1.2rem;font:600 0.8rem/1.25 var(--font-ui,system-ui,sans-serif);text-transform:uppercase;letter-spacing:0.05em;cursor:pointer;transition:background-color 0.2s cubic-bezier(0.4,0,0.2,1),border-color 0.2s cubic-bezier(0.4,0,0.2,1)}.ds-btn-gold:hover,.ds-btn-gold:active{background:var(--brand-mustard-hover,#b8962e);border-color:var(--brand-mustard-hover,#b8962e)}.ds-btn-gold:focus-visible{outline:2px solid var(--brand-mustard,#d4af37);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Outline Button",
+      "kind": "button",
+      "description": "Ação secundária editorial adaptada ao contraste de cada tema.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\">Carregar mais notícias</button>",
+      "css": ".ds-btn-outline{background:transparent;color:var(--brand-mustard,#d4af37);border:1px solid var(--brand-mustard,#d4af37);border-radius:var(--radius-sm,0.3125rem);padding:0.6rem 1.2rem;font:600 0.8rem/1.25 var(--font-ui,system-ui,sans-serif);text-transform:uppercase;letter-spacing:0.05em;cursor:pointer;transition:background-color 0.2s,color 0.2s,border-color 0.2s}.ds-btn-outline:hover,.ds-btn-outline:active{background:var(--brand-mustard,#d4af37);color:var(--qualquer-tecla-black,#0c0c0c)}.ds-btn-outline:focus-visible{outline:2px solid var(--brand-mustard,#d4af37);outline-offset:2px}"
+    },
+    {
+      "name": "Category Badge",
+      "kind": "chip",
+      "refersTo": "category-badge",
+      "description": "Etiqueta de editoria em mostarda nos cards e no hero.",
+      "html": "<span class=\"ds-category-badge\">Ficção Científica</span>",
+      "css": ".ds-category-badge{display:inline-block;padding:0.18rem 0.5rem;border-radius:var(--radius-xs,0.2rem);background:var(--brand-mustard,#d4af37);color:var(--qualquer-tecla-black,#0c0c0c);font:600 0.6875rem/1.25 var(--font-meta,system-ui,sans-serif);letter-spacing:0.08em;text-transform:uppercase}"
+    },
+    {
+      "name": "Editorial Card",
+      "kind": "card",
+      "refersTo": "editorial-card",
+      "description": "Card jornalístico plano com mídia 16:10, badge, manchete em Noticia Text e metadados tabulares.",
+      "html": "<article class=\"ds-editorial-card\"><div class=\"ds-editorial-media\"></div><span class=\"ds-category-badge\">IA</span><h3 class=\"ds-editorial-title\">Warp Code amplia o fluxo do prompt à produção com agentes</h3><p class=\"ds-editorial-excerpt\">A suíte traz revisão de código, editor leve e maior controle para o desenvolvedor.</p><div class=\"ds-editorial-meta\"><span>15 dez. 2026</span><span>5 min</span></div></article>",
+      "css": ".ds-editorial-card{display:flex;flex-direction:column;gap:0.45rem;max-width:22rem;color:var(--text-primary,#f2f2f2);font-family:var(--font-ui,system-ui,sans-serif)}.ds-editorial-media{aspect-ratio:16/10;border-radius:var(--radius-sm,0.3125rem);background:var(--placeholder-bg,#2a2a2a);border:1px solid var(--border-subtle,#262626)}.ds-editorial-title{margin:0;font:700 1.15rem/1.3 var(--font-editorial,'Noticia Text',serif);letter-spacing:-0.014em;text-wrap:balance}.ds-editorial-excerpt{margin:0;font-size:0.92rem;line-height:1.45;color:var(--text-secondary,#adb5bd);text-wrap:pretty}.ds-editorial-meta{display:flex;gap:0.75rem;font-size:0.6875rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary,#adb5bd);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Subcategory Navigation Chip",
+      "kind": "nav",
+      "description": "Links táteis de subeditorias em categoria.html.",
+      "html": "<nav class=\"ds-subnav\"><a class=\"ds-subnav-link\" href=\"#\">Filmes &amp; Séries</a><a class=\"ds-subnav-link is-active\" href=\"#\">Ficção Científica</a></nav>",
+      "css": ".ds-subnav{display:flex;flex-wrap:wrap;gap:0.45rem}.ds-subnav-link{display:inline-flex;align-items:center;padding:0.35rem 0.72rem;border-radius:var(--radius-xs,0.2rem);border:1px solid var(--border-subtle,#262626);background:var(--surface,#1c1c1c);color:var(--text-secondary,#adb5bd);font:500 0.875rem/1.25 var(--font-ui,system-ui,sans-serif);text-decoration:none;transition:border-color 0.15s,color 0.15s,background-color 0.15s}.ds-subnav-link:hover,.ds-subnav-link:focus-visible,.ds-subnav-link.is-active{border-color:var(--brand-mustard,#d4af37);color:var(--brand-mustard,#d4af37);outline:none}"
+    },
+    {
+      "name": "Newsletter Input Row",
+      "kind": "input",
+      "description": "Campo editorial compacto da caixa de newsletter na sidebar.",
+      "html": "<form class=\"ds-newsletter\"><input class=\"ds-newsletter-input\" type=\"email\" placeholder=\"Seu melhor e-mail\" aria-label=\"E-mail\" /><button class=\"ds-btn-gold\" type=\"submit\">Assinar</button></form>",
+      "css": ".ds-newsletter{display:flex;gap:0.4rem;max-width:22rem}.ds-newsletter-input{flex:1;min-width:0;padding:0.55rem 0.75rem;border-radius:var(--radius-sm,0.3125rem);border:1px solid var(--border-muted,#333);background:var(--surface-muted,#181818);color:var(--text-primary,#f2f2f2);font:400 0.9rem/1.3 var(--font-ui,system-ui,sans-serif)}.ds-newsletter-input:focus-visible{border-color:var(--brand-mustard,#d4af37);outline:1px solid var(--brand-mustard,#d4af37);outline-offset:1px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Redação Tátil",
+    "overview": "O sistema visual do Qualquer Tecla combina a autoridade de uma publicação editorial independente com a materialidade discreta de hardware e cultura digital contemporânea — sintetizada no keycap 3D `QT`, nas marcas d'água verticais em escala monumental e no contraste cirúrgico entre superfícies neutras profundas e o mostarda editorial. A interface evita tanto o minimalismo estéril de SaaS genérico quanto o excesso decorativo: o protagonismo pertence à manchete em serifa, à fotografia editorial e ao ritmo da leitura.\n\nO chrome estrutural da marca (masthead e rodapé) permanece escuro e tátil nos dois temas, ancorando a identidade enquanto o canvas central alterna com precisão entre o modo escuro padrão (grafite profundo com pontilhado sutil) e o modo claro gelo (off-white neutro, nunca branco puro).",
+    "keyCharacteristics": [
+      "Hierarquia editorial ancorada em Noticia Text para títulos e leitura longa, separada com rigor de system-ui para metadados, navegação e controles.",
+      "Uso disciplinado de Bricolage Grotesque (lockup e marcas d'água) e Genos (rodapé técnico e faixa massiva), nunca espalhados pela UI operacional.",
+      "Mostarda #d4af37 / #b8962e reservado para identidade, badges de editoria, foco e ações-chave — nunca diluído em gradientes decorativos ou halos artificiais.",
+      "Superfícies editorialmente planas, com elevação reservada apenas a elementos flutuantes reais (menus, consentimento, painéis e players)."
+    ],
+    "rules": [
+      {
+        "name": "The Mustard Restraint Rule",
+        "body": "Use #d4af37 e #b8962e com propósito editorial — marca, badges de categoria, CTAs primários, foco e interações. Em textos pequenos sobre superfícies claras (#f2f2f3/#fbfbfc), priorize tinta escura de alto contraste (≥ 4,5:1) mantendo o mostarda em sublinhados, bordas ou preenchimentos com texto #0c0c0c.",
+        "section": "colors"
+      },
+      {
+        "name": "The Permanent Dark Chrome Rule",
+        "body": "O masthead público e o rodapé .qt-site-footer mantêm fundo escuro nos dois temas, garantindo estabilidade de marca na transição claro/escuro.",
+        "section": "colors"
+      },
+      {
+        "name": "The Strict Type-Role Rule",
+        "body": "Nunca espalhe Bricolage Grotesque ou Genos para controles, botões ou headings de conteúdo; nunca caia abaixo do piso de 11px em texto funcional.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do preservar #d4af37 (primário), #b8962e (interação) e os papéis exatos de Noticia Text, Bricolage Grotesque e Genos.",
+      "Do validar contraste WCAG 2.2 AA (4,5:1 texto normal, 3:1 texto grande e componentes) nos dois temas (dark e light) e em todos os estados (hover, focus-visible, active, disabled).",
+      "Do usar var(--border-subtle) e var(--border-muted) em vez de cores hexadecimais fixas como #1a1a1a em componentes sujeitos a troca de tema.",
+      "Do manter o piso de 11px (0.6875rem) para qualquer texto funcional e alvos táteis confortáveis em mobile.",
+      "Do usar text-wrap: balance em manchetes/títulos, text-wrap: pretty em parágrafos e tabular-nums em datas, tempos e contadores."
+    ],
+    "donts": [
+      "Don't aplicar gradientes decorativos, sombras pesadas ou cards aninhados em superfícies editoriais.",
+      "Don't inserir barras laterais decorativas (border-left / inset box-shadow de um lado) em caixas arredondadas.",
+      "Don't colocar kickers/eyebrows genéricos acima de <h1> em páginas institucionais, 404 ou cabeçalhos do painel administrativo (badges de editoria em matérias permanecem como taxonomia jornalística).",
+      "Don't pular níveis de heading (h1 direto para h3) nem permitir que h1 de página seja menor que títulos de cards subordinados.",
+      "Don't alterar a lógica funcional, a marca d'água vertical, o keycap 3D, a assinatura ALT42 ou o destaque de leitura da Iara."
+    ]
+  }
+}

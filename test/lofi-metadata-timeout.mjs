@@ -17,6 +17,7 @@ function createHarness(fetchImpl) {
         const listeners = {};
         const attrs = {};
         const classes = new Set();
+        const icon = id === 'mobileLofiPlay' ? { className: 'ph-fill ph-speaker-slash' } : null;
         const el = {
             id,
             tagName: tag.toUpperCase(),
@@ -40,6 +41,7 @@ function createHarness(fetchImpl) {
             removeEventListener: (ev, fn) => { if (listeners[ev]) listeners[ev] = listeners[ev].filter((x) => x !== fn); },
             dispatchEvent: (ev) => { for (const fn of listeners[ev.type] || []) fn(ev); },
             querySelector: (sel) => {
+                if (sel === 'i' || sel === '[data-lofi-audio-icon]') return icon;
                 if (sel === '#mobileLofiTitle') return els.get('mobileLofiTitle') || null;
                 if (sel === '#mobileLofiStatus') return els.get('mobileLofiStatus') || null;
                 if (sel === '#mobileLofiPlay') return els.get('mobileLofiPlay') || null;
@@ -48,6 +50,7 @@ function createHarness(fetchImpl) {
             querySelectorAll: () => [],
             closest: () => null,
             appendChild: (c) => { el.children.push(c); return c; },
+            insertAdjacentHTML: () => {},
             contains: () => false
         };
         if (id) els.set(id, el);
@@ -77,6 +80,7 @@ function createHarness(fetchImpl) {
         constructor() { this.paused = true; this.preload = 'none'; this.src = ''; }
         addEventListener() {}
         pause() { this.paused = true; }
+        play() { return Promise.resolve(); }
     }
 
     class MockDate extends Date {
@@ -324,4 +328,23 @@ const summary = {};
     summary.invalidJsonOk = true;
 }
 
-console.log('✓ F-04 Timeout de fetch + consumo de corpo HTTP (9 cenários): APROVADO');
+// 7. Ícone do controle acompanha o estado da reprodução
+{
+    const h = createHarness(async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({ name: 'Lo-Fi', live: { now: { name: 'Track', singers: ['Artist'] } } })
+    }));
+    h.sandbox.SiteLayout.mount();
+    const playBtn = h.els.get('mobileLofiPlay');
+    const icon = playBtn.querySelector('i');
+    assert.equal(icon.className, 'ph-fill ph-speaker-slash');
+    playBtn.dispatchEvent({ type: 'click', preventDefault() {} });
+    assert.equal(icon.className, 'ph-fill ph-speaker-high');
+    playBtn.dispatchEvent({ type: 'click', preventDefault() {} });
+    assert.equal(icon.className, 'ph-fill ph-speaker-slash');
+    h.cleanupTimers();
+    summary.lofiIconStateOk = true;
+}
+
+console.log('✓ F-04 Timeout de fetch, corpo HTTP e estados do ícone Lo-Fi: APROVADO');

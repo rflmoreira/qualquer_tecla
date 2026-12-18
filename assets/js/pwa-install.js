@@ -68,6 +68,13 @@
         if (appleMetasEnsured || !document.head) return;
         appleMetasEnsured = true;
 
+        if (!document.querySelector('meta[name="mobile-web-app-capable"]')) {
+            const capable = document.createElement('meta');
+            capable.setAttribute('name', 'mobile-web-app-capable');
+            capable.setAttribute('content', 'yes');
+            document.head.appendChild(capable);
+        }
+
         if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) {
             const capable = document.createElement('meta');
             capable.setAttribute('name', 'apple-mobile-web-app-capable');
