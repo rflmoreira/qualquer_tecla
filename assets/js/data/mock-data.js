@@ -1088,7 +1088,7 @@
     ];
 
     const DEFAULT_AUTHOR_BIO = 'Colaborador do Qualquer Tecla.';
-    const SEED_AUTHORS_REVISION = 5;
+    const SEED_AUTHORS_REVISION = 6;
     const AUTHORS_REV_KEY = 'qualquer-tecla_mock_authors_rev';
 
     function normalizeAuthorSocialLinks(raw) {
