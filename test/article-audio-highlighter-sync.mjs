@@ -1173,7 +1173,9 @@ await test('Cenário 17 — Monotonicidade e Contiguidade: 100% dos 9 artigos po
     for (const slug of slugs) {
         const t = allTimelines[slug];
         assert.ok(t.blocks && t.blocks.length > 0, `${slug} deve conter blocos`);
-        assert.equal(t.blocks[0].startRatio, 0.0, `${slug}: primeiro bloco deve iniciar em 0.0`);
+        const narrationOffsetSec = t.narrationOffsetSec || 0;
+        const expectedStartRatio = Number((narrationOffsetSec / t.durationSec).toFixed(6));
+        assert.equal(t.blocks[0].startRatio, expectedStartRatio, `${slug}: primeiro bloco deve começar no offset da narração`);
         assert.equal(t.blocks[t.blocks.length - 1].endRatio, 1.0, `${slug}: último bloco deve terminar em 1.0`);
 
         for (let i = 0; i < t.blocks.length; i++) {
@@ -1189,6 +1191,32 @@ await test('Cenário 17 — Monotonicidade e Contiguidade: 100% dos 9 artigos po
             }
         }
     }
+});
+
+// Teste adicional — Abertura sem fala não destaca o título antes da narração.
+await test('Abertura musical: o highlighter espera o início da narração', async () => {
+    const mockCtx = { window: {}, globalThis: {} };
+    mockCtx.window = mockCtx; mockCtx.globalThis = mockCtx;
+    vm.createContext(mockCtx);
+    vm.runInContext(mockDataCode, mockCtx);
+
+    const slug = 'vingadores-doutor-destino-esgota-sessoes-estreia-madrugada';
+    const article = mockCtx.window.MockData.articles.find(item => item.slug === slug);
+    const env = createDomEnvironment(createMockElementsFromArticle(article), {
+        withTimelines: true,
+        currentSlug: slug
+    });
+    const highlighter = env.win.ArticleListen.createHighlighter(slug);
+    highlighter.start();
+
+    const blocks = highlighter.getBlocks();
+    const duration = env.win.ArticleAudioTimelines.get(slug).durationSec;
+    assert.equal(blocks[0].displayStartSec, 7);
+    highlighter.highlight(6.99 / duration);
+    assert.ok(blocks.every(block => !block.el.classList.contains('iara-highlight-current')));
+
+    highlighter.highlight(7.01 / duration);
+    assert.ok(blocks[0].el.classList.contains('iara-highlight-current'));
 });
 
 // Cenário 18 — Retenção do Destaque Durante Pausas Inter-Blocos (Transição Acústica Exata em Rock in Rio)

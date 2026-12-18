@@ -41144,13 +41144,14 @@
     },
     "vingadores-doutor-destino-esgota-sessoes-estreia-madrugada": {
       "slug": "vingadores-doutor-destino-esgota-sessoes-estreia-madrugada",
-      "audioHash": "09438f213617757d18afd239b47bc031e1e3f8f99e6cbc33c276e57190d3f111",
-      "audioVersion": "09438f213617",
+      "audioHash": "ff47bfb6dc87c62a33b0e08292ce0ee51c6205ccceb85d8487b531bc3bacb023",
+      "audioVersion": "ff47bfb6dc87",
       "referenceTextHash": "3e6205386d259883eee0e66bad2e798c3aeb64fd94d14fed03c54d288af3024c",
       "alignerVersion": "stable-whisper-v2.19",
       "sampleRate": 24000,
-      "totalSamples": 5664240,
-      "durationSec": 236.01,
+      "totalSamples": 5832240,
+      "durationSec": 243.01,
+      "narrationOffsetSec": 7,
       "alignmentMethod": "measured-acoustic",
       "blockCount": 20,
       "totalWords": 561,
@@ -41164,8 +41165,8 @@
           "text": "“Vingadores: Doutor Destino” esgota sessões de estreia e ganha horários extras na madrugada",
           "charCount": 91,
           "wordCount": 13,
-          "speechStartSec": 0.6,
-          "speechEndSec": 6.46,
+          "speechStartSec": 7.6,
+          "speechEndSec": 13.46,
           "speechDurSec": 5.86,
           "rateChSec": 15.53,
           "confidence": 0.95,
@@ -41173,105 +41174,105 @@
             {
               "id": "article-title-w0",
               "word": "“Vingadores:",
-              "startSec": 0.6,
-              "endSec": 1.4,
+              "startSec": 7.6,
+              "endSec": 8.4,
               "score": 0.296
             },
             {
               "id": "article-title-w1",
               "word": "Doutor",
-              "startSec": 1.4,
-              "endSec": 1.7,
+              "startSec": 8.4,
+              "endSec": 8.7,
               "score": 0.658
             },
             {
               "id": "article-title-w2",
               "word": "Destino”",
-              "startSec": 1.7,
-              "endSec": 2.54,
+              "startSec": 8.7,
+              "endSec": 9.54,
               "score": 0.336
             },
             {
               "id": "article-title-w3",
               "word": "esgota",
-              "startSec": 2.56,
-              "endSec": 3,
+              "startSec": 9.56,
+              "endSec": 10,
               "score": 0.527
             },
             {
               "id": "article-title-w4",
               "word": "sessões",
-              "startSec": 3,
-              "endSec": 3.52,
+              "startSec": 10,
+              "endSec": 10.52,
               "score": 0.723
             },
             {
               "id": "article-title-w5",
               "word": "de",
-              "startSec": 3.52,
-              "endSec": 3.7,
+              "startSec": 10.52,
+              "endSec": 10.7,
               "score": 0.992
             },
             {
               "id": "article-title-w6",
               "word": "estreia",
-              "startSec": 3.7,
-              "endSec": 4.2,
+              "startSec": 10.7,
+              "endSec": 11.2,
               "score": 0.934
             },
             {
               "id": "article-title-w7",
               "word": "e",
-              "startSec": 4.2,
-              "endSec": 4.46,
+              "startSec": 11.2,
+              "endSec": 11.46,
               "score": 0.504
             },
             {
               "id": "article-title-w8",
               "word": "ganha",
-              "startSec": 4.46,
-              "endSec": 4.8,
+              "startSec": 11.46,
+              "endSec": 11.8,
               "score": 0.809
             },
             {
               "id": "article-title-w9",
               "word": "horários",
-              "startSec": 4.8,
-              "endSec": 5.2,
+              "startSec": 11.8,
+              "endSec": 12.2,
               "score": 0.985
             },
             {
               "id": "article-title-w10",
               "word": "extras",
-              "startSec": 5.2,
-              "endSec": 5.62,
+              "startSec": 12.2,
+              "endSec": 12.620000000000001,
               "score": 0.871
             },
             {
               "id": "article-title-w11",
               "word": "na",
-              "startSec": 5.62,
-              "endSec": 5.84,
+              "startSec": 12.620000000000001,
+              "endSec": 12.84,
               "score": 0.979
             },
             {
               "id": "article-title-w12",
               "word": "madrugada",
-              "startSec": 5.84,
-              "endSec": 6.46,
+              "startSec": 12.84,
+              "endSec": 13.46,
               "score": 0.973
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 0,
-          "displayEndSec": 6.79,
+          "displayStartSec": 7,
+          "displayEndSec": 13.79,
           "displayDurSec": 6.79,
-          "startSec": 0,
-          "endSec": 6.79,
-          "startRatio": 0,
-          "endRatio": 0.02877,
-          "startSample": 0,
-          "endSample": 162960
+          "startSec": 7,
+          "endSec": 13.79,
+          "startRatio": 0.028805,
+          "endRatio": 0.056747,
+          "startSample": 168000,
+          "endSample": 330960
         },
         {
           "id": "article-subtitle",
@@ -41282,8 +41283,8 @@
           "text": "Alta procura antecipada lota as primeiras exibições no Brasil e leva redes de cinema a ampliar a grade na virada de quarta-feira para receber o retorno de Robert Downey Jr. ao MCU.",
           "charCount": 180,
           "wordCount": 32,
-          "speechStartSec": 7.12,
-          "speechEndSec": 18.9,
+          "speechStartSec": 14.120000000000001,
+          "speechEndSec": 25.9,
           "speechDurSec": 11.78,
           "rateChSec": 15.28,
           "confidence": 0.96,
@@ -41291,238 +41292,238 @@
             {
               "id": "article-subtitle-w0",
               "word": "Alta",
-              "startSec": 7.12,
-              "endSec": 7.4,
+              "startSec": 14.120000000000001,
+              "endSec": 14.4,
               "score": 0.325
             },
             {
               "id": "article-subtitle-w1",
               "word": "procura",
-              "startSec": 7.4,
-              "endSec": 7.84,
+              "startSec": 14.4,
+              "endSec": 14.84,
               "score": 0.962
             },
             {
               "id": "article-subtitle-w2",
               "word": "antecipada",
-              "startSec": 7.84,
-              "endSec": 8.48,
+              "startSec": 14.84,
+              "endSec": 15.48,
               "score": 0.902
             },
             {
               "id": "article-subtitle-w3",
               "word": "lota",
-              "startSec": 8.48,
-              "endSec": 9.06,
+              "startSec": 15.48,
+              "endSec": 16.060000000000002,
               "score": 0.084
             },
             {
               "id": "article-subtitle-w4",
               "word": "as",
-              "startSec": 9.12,
-              "endSec": 9.22,
+              "startSec": 16.119999999999997,
+              "endSec": 16.22,
               "score": 0.922
             },
             {
               "id": "article-subtitle-w5",
               "word": "primeiras",
-              "startSec": 9.22,
-              "endSec": 9.66,
+              "startSec": 16.22,
+              "endSec": 16.66,
               "score": 0.991
             },
             {
               "id": "article-subtitle-w6",
               "word": "exibições",
-              "startSec": 9.66,
-              "endSec": 10.22,
+              "startSec": 16.66,
+              "endSec": 17.22,
               "score": 0.638
             },
             {
               "id": "article-subtitle-w7",
               "word": "no",
-              "startSec": 10.22,
-              "endSec": 10.38,
+              "startSec": 17.22,
+              "endSec": 17.380000000000003,
               "score": 0.977
             },
             {
               "id": "article-subtitle-w8",
               "word": "Brasil",
-              "startSec": 10.38,
-              "endSec": 10.76,
+              "startSec": 17.380000000000003,
+              "endSec": 17.759999999999998,
               "score": 0.969
             },
             {
               "id": "article-subtitle-w9",
               "word": "e",
-              "startSec": 10.76,
-              "endSec": 11.2,
+              "startSec": 17.759999999999998,
+              "endSec": 18.2,
               "score": 0.78
             },
             {
               "id": "article-subtitle-w10",
               "word": "leva",
-              "startSec": 11.2,
-              "endSec": 11.4,
+              "startSec": 18.2,
+              "endSec": 18.4,
               "score": 0.955
             },
             {
               "id": "article-subtitle-w11",
               "word": "redes",
-              "startSec": 11.4,
-              "endSec": 11.82,
+              "startSec": 18.4,
+              "endSec": 18.82,
               "score": 0.685
             },
             {
               "id": "article-subtitle-w12",
               "word": "de",
-              "startSec": 11.82,
-              "endSec": 12.06,
+              "startSec": 18.82,
+              "endSec": 19.060000000000002,
               "score": 0.996
             },
             {
               "id": "article-subtitle-w13",
               "word": "cinema",
-              "startSec": 12.06,
-              "endSec": 12.38,
+              "startSec": 19.060000000000002,
+              "endSec": 19.380000000000003,
               "score": 0.961
             },
             {
               "id": "article-subtitle-w14",
               "word": "a",
-              "startSec": 12.38,
-              "endSec": 12.7,
+              "startSec": 19.380000000000003,
+              "endSec": 19.7,
               "score": 0.008
             },
             {
               "id": "article-subtitle-w15",
               "word": "ampliar",
-              "startSec": 12.7,
-              "endSec": 13.1,
+              "startSec": 19.7,
+              "endSec": 20.1,
               "score": 0.99
             },
             {
               "id": "article-subtitle-w16",
               "word": "a",
-              "startSec": 13.1,
-              "endSec": 13.3,
+              "startSec": 20.1,
+              "endSec": 20.3,
               "score": 0.91
             },
             {
               "id": "article-subtitle-w17",
               "word": "grade",
-              "startSec": 13.3,
-              "endSec": 13.5,
+              "startSec": 20.3,
+              "endSec": 20.5,
               "score": 0.472
             },
             {
               "id": "article-subtitle-w18",
               "word": "na",
-              "startSec": 13.5,
-              "endSec": 13.76,
+              "startSec": 20.5,
+              "endSec": 20.759999999999998,
               "score": 0.907
             },
             {
               "id": "article-subtitle-w19",
               "word": "virada",
-              "startSec": 13.76,
-              "endSec": 14.06,
+              "startSec": 20.759999999999998,
+              "endSec": 21.060000000000002,
               "score": 0.979
             },
             {
               "id": "article-subtitle-w20",
               "word": "de",
-              "startSec": 14.06,
-              "endSec": 14.32,
+              "startSec": 21.060000000000002,
+              "endSec": 21.32,
               "score": 0.995
             },
             {
               "id": "article-subtitle-w21",
               "word": "quarta-feira",
-              "startSec": 14.32,
-              "endSec": 15.04,
+              "startSec": 21.32,
+              "endSec": 22.04,
               "score": 0.89
             },
             {
               "id": "article-subtitle-w22",
               "word": "para",
-              "startSec": 15.04,
-              "endSec": 15.44,
+              "startSec": 22.04,
+              "endSec": 22.439999999999998,
               "score": 0.795
             },
             {
               "id": "article-subtitle-w23",
               "word": "receber",
-              "startSec": 15.44,
-              "endSec": 15.8,
+              "startSec": 22.439999999999998,
+              "endSec": 22.8,
               "score": 0.994
             },
             {
               "id": "article-subtitle-w24",
               "word": "o",
-              "startSec": 15.8,
-              "endSec": 16.08,
+              "startSec": 22.8,
+              "endSec": 23.08,
               "score": 0.996
             },
             {
               "id": "article-subtitle-w25",
               "word": "retorno",
-              "startSec": 16.08,
-              "endSec": 16.5,
+              "startSec": 23.08,
+              "endSec": 23.5,
               "score": 0.984
             },
             {
               "id": "article-subtitle-w26",
               "word": "de",
-              "startSec": 16.5,
-              "endSec": 16.74,
+              "startSec": 23.5,
+              "endSec": 23.74,
               "score": 0.982
             },
             {
               "id": "article-subtitle-w27",
               "word": "Robert",
-              "startSec": 16.74,
-              "endSec": 17.1,
+              "startSec": 23.74,
+              "endSec": 24.1,
               "score": 0.981
             },
             {
               "id": "article-subtitle-w28",
               "word": "Downey",
-              "startSec": 17.1,
-              "endSec": 17.6,
+              "startSec": 24.1,
+              "endSec": 24.6,
               "score": 0.831
             },
             {
               "id": "article-subtitle-w29",
               "word": "Jr.",
-              "startSec": 17.6,
-              "endSec": 18.2,
+              "startSec": 24.6,
+              "endSec": 25.2,
               "score": 0.872
             },
             {
               "id": "article-subtitle-w30",
               "word": "ao",
-              "startSec": 18.3,
-              "endSec": 18.3,
+              "startSec": 25.3,
+              "endSec": 25.3,
               "score": 0
             },
             {
               "id": "article-subtitle-w31",
               "word": "MCU.",
-              "startSec": 18.3,
-              "endSec": 18.9,
+              "startSec": 25.3,
+              "endSec": 25.9,
               "score": 0.337
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 6.79,
-          "displayEndSec": 19.34,
+          "displayStartSec": 13.79,
+          "displayEndSec": 26.34,
           "displayDurSec": 12.55,
-          "startSec": 6.79,
-          "endSec": 19.34,
-          "startRatio": 0.02877,
-          "endRatio": 0.081946,
-          "startSample": 162960,
-          "endSample": 464160
+          "startSec": 13.79,
+          "endSec": 26.34,
+          "startRatio": 0.056747,
+          "endRatio": 0.108391,
+          "startSample": 330960,
+          "endSample": 632160
         },
         {
           "id": "block-1",
@@ -41533,8 +41534,8 @@
           "text": "A corrida pelos ingressos de “Vingadores: Doutor Destino” transformou a estreia do novo capítulo do Universo Cinematográfico da Marvel em um evento disputado antes mesmo da abertura das portas. Em diversas redes de cinema e complexos de shoppings pelo Brasil, as primeiras sessões esgotaram rapidamente durante a pré-venda, superando as projeções iniciais das exibidoras.",
           "charCount": 371,
           "wordCount": 54,
-          "speechStartSec": 19.78,
-          "speechEndSec": 42.42,
+          "speechStartSec": 26.78,
+          "speechEndSec": 49.42,
           "speechDurSec": 22.64,
           "rateChSec": 16.39,
           "confidence": 0.97,
@@ -41542,392 +41543,392 @@
             {
               "id": "block-1-w0",
               "word": "A",
-              "startSec": 19.78,
-              "endSec": 19.78,
+              "startSec": 26.78,
+              "endSec": 26.78,
               "score": 0.037
             },
             {
               "id": "block-1-w1",
               "word": "corrida",
-              "startSec": 19.78,
-              "endSec": 20.16,
+              "startSec": 26.78,
+              "endSec": 27.16,
               "score": 0.929
             },
             {
               "id": "block-1-w2",
               "word": "pelos",
-              "startSec": 20.16,
-              "endSec": 20.46,
+              "startSec": 27.16,
+              "endSec": 27.46,
               "score": 0.993
             },
             {
               "id": "block-1-w3",
               "word": "ingressos",
-              "startSec": 20.46,
-              "endSec": 21,
+              "startSec": 27.46,
+              "endSec": 28,
               "score": 0.978
             },
             {
               "id": "block-1-w4",
               "word": "de",
-              "startSec": 21,
-              "endSec": 21.2,
+              "startSec": 28,
+              "endSec": 28.2,
               "score": 0.989
             },
             {
               "id": "block-1-w5",
               "word": "“Vingadores:",
-              "startSec": 21.2,
-              "endSec": 22.2,
+              "startSec": 28.2,
+              "endSec": 29.2,
               "score": 0.233
             },
             {
               "id": "block-1-w6",
               "word": "Doutor",
-              "startSec": 22.2,
-              "endSec": 22.52,
+              "startSec": 29.2,
+              "endSec": 29.52,
               "score": 0.662
             },
             {
               "id": "block-1-w7",
               "word": "Destino”",
-              "startSec": 22.52,
-              "endSec": 23.04,
+              "startSec": 29.52,
+              "endSec": 30.04,
               "score": 0.302
             },
             {
               "id": "block-1-w8",
               "word": "transformou",
-              "startSec": 23.64,
-              "endSec": 23.94,
+              "startSec": 30.64,
+              "endSec": 30.94,
               "score": 0.622
             },
             {
               "id": "block-1-w9",
               "word": "a",
-              "startSec": 23.94,
-              "endSec": 24.08,
+              "startSec": 30.94,
+              "endSec": 31.08,
               "score": 0.977
             },
             {
               "id": "block-1-w10",
               "word": "estreia",
-              "startSec": 24.08,
-              "endSec": 24.54,
+              "startSec": 31.08,
+              "endSec": 31.54,
               "score": 0.969
             },
             {
               "id": "block-1-w11",
               "word": "do",
-              "startSec": 24.54,
-              "endSec": 24.68,
+              "startSec": 31.54,
+              "endSec": 31.68,
               "score": 0.959
             },
             {
               "id": "block-1-w12",
               "word": "novo",
-              "startSec": 24.68,
-              "endSec": 25,
+              "startSec": 31.68,
+              "endSec": 32,
               "score": 0.67
             },
             {
               "id": "block-1-w13",
               "word": "capítulo",
-              "startSec": 25,
-              "endSec": 25.56,
+              "startSec": 32,
+              "endSec": 32.56,
               "score": 0.865
             },
             {
               "id": "block-1-w14",
               "word": "do",
-              "startSec": 25.56,
-              "endSec": 25.74,
+              "startSec": 32.56,
+              "endSec": 32.739999999999995,
               "score": 0.821
             },
             {
               "id": "block-1-w15",
               "word": "Universo",
-              "startSec": 25.74,
-              "endSec": 26.08,
+              "startSec": 32.739999999999995,
+              "endSec": 33.08,
               "score": 0.503
             },
             {
               "id": "block-1-w16",
               "word": "Cinematográfico",
-              "startSec": 26.08,
-              "endSec": 26.88,
+              "startSec": 33.08,
+              "endSec": 33.879999999999995,
               "score": 0.905
             },
             {
               "id": "block-1-w17",
               "word": "da",
-              "startSec": 27.2,
-              "endSec": 27.34,
+              "startSec": 34.2,
+              "endSec": 34.34,
               "score": 0.822
             },
             {
               "id": "block-1-w18",
               "word": "Marvel",
-              "startSec": 27.34,
-              "endSec": 27.7,
+              "startSec": 34.34,
+              "endSec": 34.7,
               "score": 0.814
             },
             {
               "id": "block-1-w19",
               "word": "em",
-              "startSec": 27.7,
-              "endSec": 28.14,
+              "startSec": 34.7,
+              "endSec": 35.14,
               "score": 0.064
             },
             {
               "id": "block-1-w20",
               "word": "um",
-              "startSec": 28.14,
-              "endSec": 28.28,
+              "startSec": 35.14,
+              "endSec": 35.28,
               "score": 0.979
             },
             {
               "id": "block-1-w21",
               "word": "evento",
-              "startSec": 28.28,
-              "endSec": 28.54,
+              "startSec": 35.28,
+              "endSec": 35.54,
               "score": 0.952
             },
             {
               "id": "block-1-w22",
               "word": "disputado",
-              "startSec": 28.54,
-              "endSec": 29.4,
+              "startSec": 35.54,
+              "endSec": 36.4,
               "score": 0.991
             },
             {
               "id": "block-1-w23",
               "word": "antes",
-              "startSec": 29.4,
-              "endSec": 29.82,
+              "startSec": 36.4,
+              "endSec": 36.82,
               "score": 0.866
             },
             {
               "id": "block-1-w24",
               "word": "mesmo",
-              "startSec": 29.82,
-              "endSec": 30.28,
+              "startSec": 36.82,
+              "endSec": 37.28,
               "score": 0.937
             },
             {
               "id": "block-1-w25",
               "word": "da",
-              "startSec": 30.28,
-              "endSec": 30.44,
+              "startSec": 37.28,
+              "endSec": 37.44,
               "score": 0.973
             },
             {
               "id": "block-1-w26",
               "word": "abertura",
-              "startSec": 30.44,
-              "endSec": 30.88,
+              "startSec": 37.44,
+              "endSec": 37.879999999999995,
               "score": 0.984
             },
             {
               "id": "block-1-w27",
               "word": "das",
-              "startSec": 30.88,
-              "endSec": 31.08,
+              "startSec": 37.879999999999995,
+              "endSec": 38.08,
               "score": 0.976
             },
             {
               "id": "block-1-w28",
               "word": "portas.",
-              "startSec": 31.08,
-              "endSec": 31.62,
+              "startSec": 38.08,
+              "endSec": 38.620000000000005,
               "score": 0.927
             },
             {
               "id": "block-1-w29",
               "word": "Em",
-              "startSec": 32.28,
-              "endSec": 32.34,
+              "startSec": 39.28,
+              "endSec": 39.34,
               "score": 0.777
             },
             {
               "id": "block-1-w30",
               "word": "diversas",
-              "startSec": 32.34,
-              "endSec": 32.92,
+              "startSec": 39.34,
+              "endSec": 39.92,
               "score": 0.997
             },
             {
               "id": "block-1-w31",
               "word": "redes",
-              "startSec": 33,
-              "endSec": 33.16,
+              "startSec": 40,
+              "endSec": 40.16,
               "score": 0.969
             },
             {
               "id": "block-1-w32",
               "word": "de",
-              "startSec": 33.16,
-              "endSec": 33.4,
+              "startSec": 40.16,
+              "endSec": 40.4,
               "score": 0.994
             },
             {
               "id": "block-1-w33",
               "word": "cinema",
-              "startSec": 33.4,
-              "endSec": 33.72,
+              "startSec": 40.4,
+              "endSec": 40.72,
               "score": 0.964
             },
             {
               "id": "block-1-w34",
               "word": "e",
-              "startSec": 33.72,
-              "endSec": 34.02,
+              "startSec": 40.72,
+              "endSec": 41.02,
               "score": 0.926
             },
             {
               "id": "block-1-w35",
               "word": "complexos",
-              "startSec": 34.02,
-              "endSec": 34.62,
+              "startSec": 41.02,
+              "endSec": 41.62,
               "score": 0.955
             },
             {
               "id": "block-1-w36",
               "word": "de",
-              "startSec": 34.62,
-              "endSec": 34.76,
+              "startSec": 41.62,
+              "endSec": 41.76,
               "score": 0.991
             },
             {
               "id": "block-1-w37",
               "word": "shoppings",
-              "startSec": 34.76,
-              "endSec": 35.2,
+              "startSec": 41.76,
+              "endSec": 42.2,
               "score": 0.448
             },
             {
               "id": "block-1-w38",
               "word": "pelo",
-              "startSec": 35.2,
-              "endSec": 35.4,
+              "startSec": 42.2,
+              "endSec": 42.4,
               "score": 0.964
             },
             {
               "id": "block-1-w39",
               "word": "Brasil,",
-              "startSec": 35.4,
-              "endSec": 35.9,
+              "startSec": 42.4,
+              "endSec": 42.9,
               "score": 0.942
             },
             {
               "id": "block-1-w40",
               "word": "as",
-              "startSec": 36.24,
-              "endSec": 36.3,
+              "startSec": 43.24,
+              "endSec": 43.3,
               "score": 0.73
             },
             {
               "id": "block-1-w41",
               "word": "primeiras",
-              "startSec": 36.34,
-              "endSec": 36.72,
+              "startSec": 43.34,
+              "endSec": 43.72,
               "score": 0.947
             },
             {
               "id": "block-1-w42",
               "word": "sessões",
-              "startSec": 36.72,
-              "endSec": 37.12,
+              "startSec": 43.72,
+              "endSec": 44.12,
               "score": 0.797
             },
             {
               "id": "block-1-w43",
               "word": "esgotaram",
-              "startSec": 37.12,
-              "endSec": 37.74,
+              "startSec": 44.12,
+              "endSec": 44.74,
               "score": 0.769
             },
             {
               "id": "block-1-w44",
               "word": "rapidamente",
-              "startSec": 37.74,
-              "endSec": 38.46,
+              "startSec": 44.74,
+              "endSec": 45.46,
               "score": 0.971
             },
             {
               "id": "block-1-w45",
               "word": "durante",
-              "startSec": 38.46,
-              "endSec": 38.86,
+              "startSec": 45.46,
+              "endSec": 45.86,
               "score": 0.964
             },
             {
               "id": "block-1-w46",
               "word": "a",
-              "startSec": 38.86,
-              "endSec": 39.06,
+              "startSec": 45.86,
+              "endSec": 46.06,
               "score": 0.99
             },
             {
               "id": "block-1-w47",
               "word": "pré-venda,",
-              "startSec": 39.06,
-              "endSec": 39.6,
+              "startSec": 46.06,
+              "endSec": 46.6,
               "score": 0.711
             },
             {
               "id": "block-1-w48",
               "word": "superando",
-              "startSec": 40,
-              "endSec": 40.3,
+              "startSec": 47,
+              "endSec": 47.3,
               "score": 0.795
             },
             {
               "id": "block-1-w49",
               "word": "as",
-              "startSec": 40.3,
-              "endSec": 40.46,
+              "startSec": 47.3,
+              "endSec": 47.46,
               "score": 0.921
             },
             {
               "id": "block-1-w50",
               "word": "projeções",
-              "startSec": 40.46,
-              "endSec": 40.94,
+              "startSec": 47.46,
+              "endSec": 47.94,
               "score": 0.942
             },
             {
               "id": "block-1-w51",
               "word": "iniciais",
-              "startSec": 40.94,
-              "endSec": 41.6,
+              "startSec": 47.94,
+              "endSec": 48.6,
               "score": 0.879
             },
             {
               "id": "block-1-w52",
               "word": "das",
-              "startSec": 41.6,
-              "endSec": 41.74,
+              "startSec": 48.6,
+              "endSec": 48.74,
               "score": 0.989
             },
             {
               "id": "block-1-w53",
               "word": "exibidoras.",
-              "startSec": 41.74,
-              "endSec": 42.42,
+              "startSec": 48.74,
+              "endSec": 49.42,
               "score": 0.779
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 19.34,
-          "displayEndSec": 42.87,
+          "displayStartSec": 26.34,
+          "displayEndSec": 49.87,
           "displayDurSec": 23.53,
-          "startSec": 19.34,
-          "endSec": 42.87,
-          "startRatio": 0.081946,
-          "endRatio": 0.181645,
-          "startSample": 464160,
-          "endSample": 1028880
+          "startSec": 26.34,
+          "endSec": 49.87,
+          "startRatio": 0.108391,
+          "endRatio": 0.205218,
+          "startSample": 632160,
+          "endSample": 1196880
         },
         {
           "id": "block-2",
@@ -41938,8 +41939,8 @@
           "text": "Para atender à demanda reprimida e acomodar fãs decididos a assistir ao longa logo na virada — inclusive para escapar de spoilers nas redes sociais —, exibidoras ampliaram a programação e abriram sessões extras na madrugada desta quarta-feira (16 de dezembro) , com horários escalonados a partir de 0h01.",
           "charCount": 304,
           "wordCount": 50,
-          "speechStartSec": 43.32,
-          "speechEndSec": 62.58,
+          "speechStartSec": 50.32,
+          "speechEndSec": 69.58,
           "speechDurSec": 19.26,
           "rateChSec": 15.78,
           "confidence": 0.96,
@@ -41947,364 +41948,364 @@
             {
               "id": "block-2-w0",
               "word": "Para",
-              "startSec": 43.32,
-              "endSec": 43.32,
+              "startSec": 50.32,
+              "endSec": 50.32,
               "score": 0
             },
             {
               "id": "block-2-w1",
               "word": "atender",
-              "startSec": 43.32,
-              "endSec": 43.72,
+              "startSec": 50.32,
+              "endSec": 50.72,
               "score": 0.983
             },
             {
               "id": "block-2-w2",
               "word": "à",
-              "startSec": 43.72,
-              "endSec": 43.94,
+              "startSec": 50.72,
+              "endSec": 50.94,
               "score": 0.007
             },
             {
               "id": "block-2-w3",
               "word": "demanda",
-              "startSec": 43.94,
-              "endSec": 44.34,
+              "startSec": 50.94,
+              "endSec": 51.34,
               "score": 0.985
             },
             {
               "id": "block-2-w4",
               "word": "reprimida",
-              "startSec": 44.34,
-              "endSec": 44.94,
+              "startSec": 51.34,
+              "endSec": 51.94,
               "score": 0.991
             },
             {
               "id": "block-2-w5",
               "word": "e",
-              "startSec": 44.94,
-              "endSec": 45.26,
+              "startSec": 51.94,
+              "endSec": 52.26,
               "score": 0.727
             },
             {
               "id": "block-2-w6",
               "word": "acomodar",
-              "startSec": 45.26,
-              "endSec": 45.7,
+              "startSec": 52.26,
+              "endSec": 52.7,
               "score": 0.962
             },
             {
               "id": "block-2-w7",
               "word": "fãs",
-              "startSec": 45.7,
-              "endSec": 46.12,
+              "startSec": 52.7,
+              "endSec": 53.12,
               "score": 0.924
             },
             {
               "id": "block-2-w8",
               "word": "decididos",
-              "startSec": 46.12,
-              "endSec": 46.76,
+              "startSec": 53.12,
+              "endSec": 53.76,
               "score": 0.971
             },
             {
               "id": "block-2-w9",
               "word": "a",
-              "startSec": 46.76,
-              "endSec": 46.96,
+              "startSec": 53.76,
+              "endSec": 53.96,
               "score": 0.882
             },
             {
               "id": "block-2-w10",
               "word": "assistir",
-              "startSec": 46.96,
-              "endSec": 47.3,
+              "startSec": 53.96,
+              "endSec": 54.3,
               "score": 0.978
             },
             {
               "id": "block-2-w11",
               "word": "ao",
-              "startSec": 47.32,
-              "endSec": 47.56,
+              "startSec": 54.32,
+              "endSec": 54.56,
               "score": 0.925
             },
             {
               "id": "block-2-w12",
               "word": "longa",
-              "startSec": 47.56,
-              "endSec": 47.92,
+              "startSec": 54.56,
+              "endSec": 54.92,
               "score": 0.553
             },
             {
               "id": "block-2-w13",
               "word": "logo",
-              "startSec": 47.92,
-              "endSec": 48.26,
+              "startSec": 54.92,
+              "endSec": 55.26,
               "score": 0.589
             },
             {
               "id": "block-2-w14",
               "word": "na",
-              "startSec": 48.26,
-              "endSec": 48.44,
+              "startSec": 55.26,
+              "endSec": 55.44,
               "score": 0.867
             },
             {
               "id": "block-2-w15",
               "word": "virada",
-              "startSec": 48.44,
-              "endSec": 48.86,
+              "startSec": 55.44,
+              "endSec": 55.86,
               "score": 0.98
             },
             {
               "id": "block-2-w16",
               "word": "—",
-              "startSec": 49.12,
-              "endSec": 49.22,
+              "startSec": 56.12,
+              "endSec": 56.22,
               "score": 0.002
             },
             {
               "id": "block-2-w17",
               "word": "inclusive",
-              "startSec": 49.22,
-              "endSec": 49.64,
+              "startSec": 56.22,
+              "endSec": 56.64,
               "score": 0.885
             },
             {
               "id": "block-2-w18",
               "word": "para",
-              "startSec": 49.64,
-              "endSec": 49.98,
+              "startSec": 56.64,
+              "endSec": 56.98,
               "score": 0.866
             },
             {
               "id": "block-2-w19",
               "word": "escapar",
-              "startSec": 49.98,
-              "endSec": 50.48,
+              "startSec": 56.98,
+              "endSec": 57.48,
               "score": 0.981
             },
             {
               "id": "block-2-w20",
               "word": "de",
-              "startSec": 50.48,
-              "endSec": 50.68,
+              "startSec": 57.48,
+              "endSec": 57.68,
               "score": 0.995
             },
             {
               "id": "block-2-w21",
               "word": "spoilers",
-              "startSec": 50.68,
-              "endSec": 51.12,
+              "startSec": 57.68,
+              "endSec": 58.12,
               "score": 0.761
             },
             {
               "id": "block-2-w22",
               "word": "nas",
-              "startSec": 51.12,
-              "endSec": 51.4,
+              "startSec": 58.12,
+              "endSec": 58.4,
               "score": 0.977
             },
             {
               "id": "block-2-w23",
               "word": "redes",
-              "startSec": 51.48,
-              "endSec": 51.62,
+              "startSec": 58.48,
+              "endSec": 58.62,
               "score": 0.992
             },
             {
               "id": "block-2-w24",
               "word": "sociais",
-              "startSec": 51.62,
-              "endSec": 52.1,
+              "startSec": 58.62,
+              "endSec": 59.1,
               "score": 0.988
             },
             {
               "id": "block-2-w25",
               "word": "—,",
-              "startSec": 52.1,
-              "endSec": 52.22,
+              "startSec": 59.1,
+              "endSec": 59.22,
               "score": 0.334
             },
             {
               "id": "block-2-w26",
               "word": "exibidoras",
-              "startSec": 52.74,
-              "endSec": 53.26,
+              "startSec": 59.74,
+              "endSec": 60.26,
               "score": 0.895
             },
             {
               "id": "block-2-w27",
               "word": "ampliaram",
-              "startSec": 53.26,
-              "endSec": 53.86,
+              "startSec": 60.26,
+              "endSec": 60.86,
               "score": 0.961
             },
             {
               "id": "block-2-w28",
               "word": "a",
-              "startSec": 53.86,
-              "endSec": 53.96,
+              "startSec": 60.86,
+              "endSec": 60.96,
               "score": 0.927
             },
             {
               "id": "block-2-w29",
               "word": "programação",
-              "startSec": 53.96,
-              "endSec": 54.52,
+              "startSec": 60.96,
+              "endSec": 61.52,
               "score": 0.978
             },
             {
               "id": "block-2-w30",
               "word": "e",
-              "startSec": 54.52,
-              "endSec": 54.92,
+              "startSec": 61.52,
+              "endSec": 61.92,
               "score": 0.957
             },
             {
               "id": "block-2-w31",
               "word": "abriram",
-              "startSec": 54.92,
-              "endSec": 55.28,
+              "startSec": 61.92,
+              "endSec": 62.28,
               "score": 0.95
             },
             {
               "id": "block-2-w32",
               "word": "sessões",
-              "startSec": 55.28,
-              "endSec": 55.66,
+              "startSec": 62.28,
+              "endSec": 62.66,
               "score": 0.738
             },
             {
               "id": "block-2-w33",
               "word": "extras",
-              "startSec": 55.66,
-              "endSec": 56.14,
+              "startSec": 62.66,
+              "endSec": 63.14,
               "score": 0.887
             },
             {
               "id": "block-2-w34",
               "word": "na",
-              "startSec": 56.14,
-              "endSec": 56.36,
+              "startSec": 63.14,
+              "endSec": 63.36,
               "score": 0.979
             },
             {
               "id": "block-2-w35",
               "word": "madrugada",
-              "startSec": 56.36,
-              "endSec": 56.82,
+              "startSec": 63.36,
+              "endSec": 63.82,
               "score": 0.977
             },
             {
               "id": "block-2-w36",
               "word": "desta",
-              "startSec": 56.82,
-              "endSec": 57.14,
+              "startSec": 63.82,
+              "endSec": 64.14,
               "score": 0.967
             },
             {
               "id": "block-2-w37",
               "word": "quarta-feira",
-              "startSec": 57.32,
-              "endSec": 57.92,
+              "startSec": 64.32,
+              "endSec": 64.92,
               "score": 0.968
             },
             {
               "id": "block-2-w38",
               "word": "(16",
-              "startSec": 57.92,
-              "endSec": 58.54,
+              "startSec": 64.92,
+              "endSec": 65.53999999999999,
               "score": 0.467
             },
             {
               "id": "block-2-w39",
               "word": "de",
-              "startSec": 58.56,
-              "endSec": 58.84,
+              "startSec": 65.56,
+              "endSec": 65.84,
               "score": 0.912
             },
             {
               "id": "block-2-w40",
               "word": "dezembro),",
-              "startSec": 58.84,
-              "endSec": 59.36,
+              "startSec": 65.84,
+              "endSec": 66.36,
               "score": 0.757
             },
             {
               "id": "block-2-w41",
               "word": "com",
-              "startSec": 59.76,
-              "endSec": 59.76,
+              "startSec": 66.75999999999999,
+              "endSec": 66.75999999999999,
               "score": 0.931
             },
             {
               "id": "block-2-w42",
               "word": "horários",
-              "startSec": 59.76,
-              "endSec": 60.1,
+              "startSec": 66.75999999999999,
+              "endSec": 67.1,
               "score": 0.98
             },
             {
               "id": "block-2-w43",
               "word": "escalonados",
-              "startSec": 60.1,
-              "endSec": 60.86,
+              "startSec": 67.1,
+              "endSec": 67.86,
               "score": 0.956
             },
             {
               "id": "block-2-w44",
               "word": "a",
-              "startSec": 60.86,
-              "endSec": 61.02,
+              "startSec": 67.86,
+              "endSec": 68.02000000000001,
               "score": 0.956
             },
             {
               "id": "block-2-w45",
               "word": "partir",
-              "startSec": 61.02,
-              "endSec": 61.28,
+              "startSec": 68.02000000000001,
+              "endSec": 68.28,
               "score": 1
             },
             {
               "id": "block-2-w46",
               "word": "de",
-              "startSec": 61.28,
-              "endSec": 61.54,
+              "startSec": 68.28,
+              "endSec": 68.53999999999999,
               "score": 0.998
             },
             {
               "id": "block-2-w47",
               "word": "meia-noite",
-              "startSec": 61.54,
-              "endSec": 62.22,
+              "startSec": 68.53999999999999,
+              "endSec": 69.22,
               "score": 0.757
             },
             {
               "id": "block-2-w48",
               "word": "e",
-              "startSec": 62.42,
-              "endSec": 62.48,
+              "startSec": 69.42,
+              "endSec": 69.47999999999999,
               "score": 0.005
             },
             {
               "id": "block-2-w49",
               "word": "um.",
-              "startSec": 62.48,
-              "endSec": 62.58,
+              "startSec": 69.47999999999999,
+              "endSec": 69.58,
               "score": 0.18
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 42.87,
-          "displayEndSec": 63.01,
+          "displayStartSec": 49.87,
+          "displayEndSec": 70.00999999999999,
           "displayDurSec": 20.14,
-          "startSec": 42.87,
-          "endSec": 63.01,
-          "startRatio": 0.181645,
-          "endRatio": 0.26698,
-          "startSample": 1028880,
-          "endSample": 1512240
+          "startSec": 49.87,
+          "endSec": 70.00999999999999,
+          "startRatio": 0.205218,
+          "endRatio": 0.288095,
+          "startSample": 1196880,
+          "endSample": 1680240
         },
         {
           "id": "block-3",
@@ -42315,8 +42316,8 @@
           "text": "O cronograma coloca o público brasileiro nas salas dois dias antes do lançamento comercial nos Estados Unidos, previsto para 18 de dezembro, reforçando o apetite por uma das estreias mais aguardadas do calendário de fim de ano.",
           "charCount": 227,
           "wordCount": 37,
-          "speechStartSec": 63.44,
-          "speechEndSec": 76.48,
+          "speechStartSec": 70.44,
+          "speechEndSec": 83.48,
           "speechDurSec": 13.04,
           "rateChSec": 17.41,
           "confidence": 0.98,
@@ -42324,273 +42325,273 @@
             {
               "id": "block-3-w0",
               "word": "O",
-              "startSec": 63.44,
-              "endSec": 63.44,
+              "startSec": 70.44,
+              "endSec": 70.44,
               "score": 0
             },
             {
               "id": "block-3-w1",
               "word": "cronograma",
-              "startSec": 63.52,
-              "endSec": 63.98,
+              "startSec": 70.52000000000001,
+              "endSec": 70.97999999999999,
               "score": 0.87
             },
             {
               "id": "block-3-w2",
               "word": "coloca",
-              "startSec": 63.98,
-              "endSec": 64.34,
+              "startSec": 70.97999999999999,
+              "endSec": 71.34,
               "score": 0.985
             },
             {
               "id": "block-3-w3",
               "word": "o",
-              "startSec": 64.34,
-              "endSec": 64.52,
+              "startSec": 71.34,
+              "endSec": 71.52,
               "score": 0.902
             },
             {
               "id": "block-3-w4",
               "word": "público",
-              "startSec": 64.52,
-              "endSec": 64.8,
+              "startSec": 71.52,
+              "endSec": 71.8,
               "score": 0.987
             },
             {
               "id": "block-3-w5",
               "word": "brasileiro",
-              "startSec": 64.8,
-              "endSec": 65.4,
+              "startSec": 71.8,
+              "endSec": 72.4,
               "score": 0.978
             },
             {
               "id": "block-3-w6",
               "word": "nas",
-              "startSec": 65.4,
-              "endSec": 65.58,
+              "startSec": 72.4,
+              "endSec": 72.58,
               "score": 0.744
             },
             {
               "id": "block-3-w7",
               "word": "salas",
-              "startSec": 65.68,
-              "endSec": 66,
+              "startSec": 72.68,
+              "endSec": 73,
               "score": 0.863
             },
             {
               "id": "block-3-w8",
               "word": "dois",
-              "startSec": 66.06,
-              "endSec": 66.3,
+              "startSec": 73.06,
+              "endSec": 73.3,
               "score": 0.572
             },
             {
               "id": "block-3-w9",
               "word": "dias",
-              "startSec": 66.3,
-              "endSec": 66.6,
+              "startSec": 73.3,
+              "endSec": 73.6,
               "score": 0.992
             },
             {
               "id": "block-3-w10",
               "word": "antes",
-              "startSec": 66.6,
-              "endSec": 67.04,
+              "startSec": 73.6,
+              "endSec": 74.04,
               "score": 0.996
             },
             {
               "id": "block-3-w11",
               "word": "do",
-              "startSec": 67.04,
-              "endSec": 67.22,
+              "startSec": 74.04,
+              "endSec": 74.22,
               "score": 0.996
             },
             {
               "id": "block-3-w12",
               "word": "lançamento",
-              "startSec": 67.22,
-              "endSec": 67.68,
+              "startSec": 74.22,
+              "endSec": 74.68,
               "score": 0.996
             },
             {
               "id": "block-3-w13",
               "word": "comercial",
-              "startSec": 67.68,
-              "endSec": 68.26,
+              "startSec": 74.68,
+              "endSec": 75.26,
               "score": 0.981
             },
             {
               "id": "block-3-w14",
               "word": "nos",
-              "startSec": 68.26,
-              "endSec": 68.52,
+              "startSec": 75.26,
+              "endSec": 75.52,
               "score": 0.971
             },
             {
               "id": "block-3-w15",
               "word": "Estados",
-              "startSec": 68.52,
-              "endSec": 68.78,
+              "startSec": 75.52,
+              "endSec": 75.78,
               "score": 0.969
             },
             {
               "id": "block-3-w16",
               "word": "Unidos,",
-              "startSec": 68.78,
-              "endSec": 69.32,
+              "startSec": 75.78,
+              "endSec": 76.32,
               "score": 0.625
             },
             {
               "id": "block-3-w17",
               "word": "previsto",
-              "startSec": 69.78,
-              "endSec": 70.04,
+              "startSec": 76.78,
+              "endSec": 77.04,
               "score": 0.934
             },
             {
               "id": "block-3-w18",
               "word": "para",
-              "startSec": 70.08,
-              "endSec": 70.24,
+              "startSec": 77.08,
+              "endSec": 77.24,
               "score": 0.981
             },
             {
               "id": "block-3-w19",
               "word": "18",
-              "startSec": 70.24,
-              "endSec": 70.66,
+              "startSec": 77.24,
+              "endSec": 77.66,
               "score": 0.787
             },
             {
               "id": "block-3-w20",
               "word": "de",
-              "startSec": 70.66,
-              "endSec": 70.94,
+              "startSec": 77.66,
+              "endSec": 77.94,
               "score": 0.996
             },
             {
               "id": "block-3-w21",
               "word": "dezembro,",
-              "startSec": 70.94,
-              "endSec": 71.36,
+              "startSec": 77.94,
+              "endSec": 78.36,
               "score": 0.954
             },
             {
               "id": "block-3-w22",
               "word": "reforçando",
-              "startSec": 71.9,
-              "endSec": 72.32,
+              "startSec": 78.9,
+              "endSec": 79.32,
               "score": 0.962
             },
             {
               "id": "block-3-w23",
               "word": "o",
-              "startSec": 72.32,
-              "endSec": 72.44,
+              "startSec": 79.32,
+              "endSec": 79.44,
               "score": 0.972
             },
             {
               "id": "block-3-w24",
               "word": "apetite",
-              "startSec": 72.44,
-              "endSec": 72.86,
+              "startSec": 79.44,
+              "endSec": 79.86,
               "score": 0.913
             },
             {
               "id": "block-3-w25",
               "word": "por",
-              "startSec": 72.86,
-              "endSec": 73.12,
+              "startSec": 79.86,
+              "endSec": 80.12,
               "score": 0.987
             },
             {
               "id": "block-3-w26",
               "word": "uma",
-              "startSec": 73.12,
-              "endSec": 73.28,
+              "startSec": 80.12,
+              "endSec": 80.28,
               "score": 0.987
             },
             {
               "id": "block-3-w27",
               "word": "das",
-              "startSec": 73.28,
-              "endSec": 73.44,
+              "startSec": 80.28,
+              "endSec": 80.44,
               "score": 0.998
             },
             {
               "id": "block-3-w28",
               "word": "estreias",
-              "startSec": 73.44,
-              "endSec": 73.94,
+              "startSec": 80.44,
+              "endSec": 80.94,
               "score": 0.556
             },
             {
               "id": "block-3-w29",
               "word": "mais",
-              "startSec": 73.94,
-              "endSec": 74.26,
+              "startSec": 80.94,
+              "endSec": 81.26,
               "score": 0.972
             },
             {
               "id": "block-3-w30",
               "word": "aguardadas",
-              "startSec": 74.26,
-              "endSec": 74.9,
+              "startSec": 81.26,
+              "endSec": 81.9,
               "score": 0.968
             },
             {
               "id": "block-3-w31",
               "word": "do",
-              "startSec": 74.9,
-              "endSec": 75.12,
+              "startSec": 81.9,
+              "endSec": 82.12,
               "score": 0.983
             },
             {
               "id": "block-3-w32",
               "word": "calendário",
-              "startSec": 75.12,
-              "endSec": 75.64,
+              "startSec": 82.12,
+              "endSec": 82.64,
               "score": 0.988
             },
             {
               "id": "block-3-w33",
               "word": "de",
-              "startSec": 75.64,
-              "endSec": 75.78,
+              "startSec": 82.64,
+              "endSec": 82.78,
               "score": 0.982
             },
             {
               "id": "block-3-w34",
               "word": "fim",
-              "startSec": 75.78,
-              "endSec": 76.02,
+              "startSec": 82.78,
+              "endSec": 83.02,
               "score": 0.936
             },
             {
               "id": "block-3-w35",
               "word": "de",
-              "startSec": 76.02,
-              "endSec": 76.2,
+              "startSec": 83.02,
+              "endSec": 83.2,
               "score": 0.77
             },
             {
               "id": "block-3-w36",
               "word": "ano.",
-              "startSec": 76.2,
-              "endSec": 76.48,
+              "startSec": 83.2,
+              "endSec": 83.48,
               "score": 0.967
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 63.01,
-          "displayEndSec": 76.91,
+          "displayStartSec": 70.00999999999999,
+          "displayEndSec": 83.91,
           "displayDurSec": 13.9,
-          "startSec": 63.01,
-          "endSec": 76.91,
-          "startRatio": 0.26698,
-          "endRatio": 0.325876,
-          "startSample": 1512240,
-          "endSample": 1845840
+          "startSec": 70.00999999999999,
+          "endSec": 83.91,
+          "startRatio": 0.288095,
+          "endRatio": 0.345294,
+          "startSample": 1680240,
+          "endSample": 2013840
         },
         {
           "id": "block-4",
@@ -42601,8 +42602,8 @@
           "text": "Assista ao trailer",
           "charCount": 18,
           "wordCount": 3,
-          "speechStartSec": 77.34,
-          "speechEndSec": 78.3,
+          "speechStartSec": 84.34,
+          "speechEndSec": 85.3,
           "speechDurSec": 0.96,
           "rateChSec": 18.75,
           "confidence": 0.95,
@@ -42610,35 +42611,35 @@
             {
               "id": "block-4-w0",
               "word": "Assista",
-              "startSec": 77.34,
-              "endSec": 77.66,
+              "startSec": 84.34,
+              "endSec": 84.66,
               "score": 0.505
             },
             {
               "id": "block-4-w1",
               "word": "ao",
-              "startSec": 77.66,
-              "endSec": 77.9,
+              "startSec": 84.66,
+              "endSec": 84.9,
               "score": 0.83
             },
             {
               "id": "block-4-w2",
               "word": "trailer",
-              "startSec": 77.9,
-              "endSec": 78.3,
+              "startSec": 84.9,
+              "endSec": 85.3,
               "score": 0.875
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 76.91,
-          "displayEndSec": 78.3,
+          "displayStartSec": 83.91,
+          "displayEndSec": 85.3,
           "displayDurSec": 1.39,
-          "startSec": 76.91,
-          "endSec": 78.3,
-          "startRatio": 0.325876,
-          "endRatio": 0.331766,
-          "startSample": 1845840,
-          "endSample": 1879200
+          "startSec": 83.91,
+          "endSec": 85.3,
+          "startRatio": 0.345294,
+          "endRatio": 0.351014,
+          "startSample": 2013840,
+          "endSample": 2047200
         },
         {
           "id": "block-5",
@@ -42649,8 +42650,8 @@
           "text": "A prévia dublada reforça a escala épica do novo capítulo e apresenta o clima de colapso iminente que conduz a história.",
           "charCount": 119,
           "wordCount": 21,
-          "speechStartSec": 78.3,
-          "speechEndSec": 87.43,
+          "speechStartSec": 85.3,
+          "speechEndSec": 94.43,
           "speechDurSec": 9.13,
           "rateChSec": 13.03,
           "confidence": 0.96,
@@ -42658,161 +42659,161 @@
             {
               "id": "block-5-w0",
               "word": "A",
-              "startSec": 78.3,
-              "endSec": 79.26,
+              "startSec": 85.3,
+              "endSec": 86.26,
               "score": 0.074
             },
             {
               "id": "block-5-w1",
               "word": "prévia",
-              "startSec": 79.26,
-              "endSec": 79.64,
+              "startSec": 86.26,
+              "endSec": 86.64,
               "score": 0.824
             },
             {
               "id": "block-5-w2",
               "word": "dublada",
-              "startSec": 79.64,
-              "endSec": 80.1,
+              "startSec": 86.64,
+              "endSec": 87.1,
               "score": 0.659
             },
             {
               "id": "block-5-w3",
               "word": "reforça",
-              "startSec": 80.1,
-              "endSec": 80.8,
+              "startSec": 87.1,
+              "endSec": 87.8,
               "score": 0.76
             },
             {
               "id": "block-5-w4",
               "word": "a",
-              "startSec": 80.8,
-              "endSec": 80.92,
+              "startSec": 87.8,
+              "endSec": 87.92,
               "score": 0.937
             },
             {
               "id": "block-5-w5",
               "word": "escala",
-              "startSec": 80.92,
-              "endSec": 81.24,
+              "startSec": 87.92,
+              "endSec": 88.24,
               "score": 0.741
             },
             {
               "id": "block-5-w6",
               "word": "épica",
-              "startSec": 81.24,
-              "endSec": 81.78,
+              "startSec": 88.24,
+              "endSec": 88.78,
               "score": 0.662
             },
             {
               "id": "block-5-w7",
               "word": "do",
-              "startSec": 81.78,
-              "endSec": 81.92,
+              "startSec": 88.78,
+              "endSec": 88.92,
               "score": 0.981
             },
             {
               "id": "block-5-w8",
               "word": "novo",
-              "startSec": 81.92,
-              "endSec": 82.22,
+              "startSec": 88.92,
+              "endSec": 89.22,
               "score": 0.939
             },
             {
               "id": "block-5-w9",
               "word": "capítulo",
-              "startSec": 82.22,
-              "endSec": 82.82,
+              "startSec": 89.22,
+              "endSec": 89.82,
               "score": 0.848
             },
             {
               "id": "block-5-w10",
               "word": "e",
-              "startSec": 82.82,
-              "endSec": 83.24,
+              "startSec": 89.82,
+              "endSec": 90.24,
               "score": 0.657
             },
             {
               "id": "block-5-w11",
               "word": "apresenta",
-              "startSec": 83.24,
-              "endSec": 83.66,
+              "startSec": 90.24,
+              "endSec": 90.66,
               "score": 0.911
             },
             {
               "id": "block-5-w12",
               "word": "o",
-              "startSec": 83.66,
-              "endSec": 83.88,
+              "startSec": 90.66,
+              "endSec": 90.88,
               "score": 0.843
             },
             {
               "id": "block-5-w13",
               "word": "clima",
-              "startSec": 84.04,
-              "endSec": 84.24,
+              "startSec": 91.04,
+              "endSec": 91.24,
               "score": 0.942
             },
             {
               "id": "block-5-w14",
               "word": "de",
-              "startSec": 84.24,
-              "endSec": 84.42,
+              "startSec": 91.24,
+              "endSec": 91.42,
               "score": 0.993
             },
             {
               "id": "block-5-w15",
               "word": "colapso",
-              "startSec": 84.52,
-              "endSec": 85.06,
+              "startSec": 91.52,
+              "endSec": 92.06,
               "score": 0.846
             },
             {
               "id": "block-5-w16",
               "word": "iminente",
-              "startSec": 85.06,
-              "endSec": 85.64,
+              "startSec": 92.06,
+              "endSec": 92.64,
               "score": 0.821
             },
             {
               "id": "block-5-w17",
               "word": "que",
-              "startSec": 85.74,
-              "endSec": 85.84,
+              "startSec": 92.74,
+              "endSec": 92.84,
               "score": 0.886
             },
             {
               "id": "block-5-w18",
               "word": "conduz",
-              "startSec": 85.84,
-              "endSec": 86.26,
+              "startSec": 92.84,
+              "endSec": 93.26,
               "score": 0.514
             },
             {
               "id": "block-5-w19",
               "word": "a",
-              "startSec": 86.26,
-              "endSec": 86.38,
+              "startSec": 93.26,
+              "endSec": 93.38,
               "score": 0.948
             },
             {
               "id": "block-5-w20",
               "word": "história.",
-              "startSec": 86.38,
-              "endSec": 87.43,
+              "startSec": 93.38,
+              "endSec": 94.43,
               "score": 0.945
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 78.3,
-          "displayEndSec": 87.585,
+          "displayStartSec": 85.3,
+          "displayEndSec": 94.585,
           "displayDurSec": 9.285,
-          "startSec": 78.3,
-          "endSec": 87.585,
-          "startRatio": 0.331766,
-          "endRatio": 0.371107,
-          "startSample": 1879200,
-          "endSample": 2102040
+          "startSec": 85.3,
+          "endSec": 94.585,
+          "startRatio": 0.351014,
+          "endRatio": 0.389223,
+          "startSample": 2047200,
+          "endSample": 2270040
         },
         {
           "id": "block-6",
@@ -42823,8 +42824,8 @@
           "text": "Horários extras e formatos disponíveis",
           "charCount": 38,
           "wordCount": 5,
-          "speechStartSec": 87.74,
-          "speechEndSec": 90.16,
+          "speechStartSec": 94.74,
+          "speechEndSec": 97.16,
           "speechDurSec": 2.42,
           "rateChSec": 15.7,
           "confidence": 0.93,
@@ -42832,49 +42833,49 @@
             {
               "id": "block-6-w0",
               "word": "Horários",
-              "startSec": 87.74,
-              "endSec": 88.04,
+              "startSec": 94.74,
+              "endSec": 95.04,
               "score": 0.22
             },
             {
               "id": "block-6-w1",
               "word": "extras",
-              "startSec": 88.04,
-              "endSec": 88.54,
+              "startSec": 95.04,
+              "endSec": 95.54,
               "score": 0.243
             },
             {
               "id": "block-6-w2",
               "word": "e",
-              "startSec": 88.54,
-              "endSec": 88.84,
+              "startSec": 95.54,
+              "endSec": 95.84,
               "score": 0.996
             },
             {
               "id": "block-6-w3",
               "word": "formatos",
-              "startSec": 88.88,
-              "endSec": 89.42,
+              "startSec": 95.88,
+              "endSec": 96.42,
               "score": 0.689
             },
             {
               "id": "block-6-w4",
               "word": "disponíveis",
-              "startSec": 89.42,
-              "endSec": 90.16,
+              "startSec": 96.42,
+              "endSec": 97.16,
               "score": 0.999
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 87.585,
-          "displayEndSec": 90.57,
+          "displayStartSec": 94.585,
+          "displayEndSec": 97.57,
           "displayDurSec": 2.985,
-          "startSec": 87.585,
-          "endSec": 90.57,
-          "startRatio": 0.371107,
-          "endRatio": 0.383755,
-          "startSample": 2102040,
-          "endSample": 2173680
+          "startSec": 94.585,
+          "endSec": 97.57,
+          "startRatio": 0.389223,
+          "endRatio": 0.401506,
+          "startSample": 2270040,
+          "endSample": 2341680
         },
         {
           "id": "block-7",
@@ -42885,8 +42886,8 @@
           "text": "Com as sessões inaugurais tomadas logo nos primeiros dias de venda antecipada, complexos de diferentes regiões passaram a distribuir novas salas ao longo da madrugada e a reforçar a grade regular a partir da manhã de quarta-feira.",
           "charCount": 230,
           "wordCount": 37,
-          "speechStartSec": 90.98,
-          "speechEndSec": 104.3,
+          "speechStartSec": 97.98,
+          "speechEndSec": 111.3,
           "speechDurSec": 13.32,
           "rateChSec": 17.27,
           "confidence": 0.98,
@@ -42894,273 +42895,273 @@
             {
               "id": "block-7-w0",
               "word": "Com",
-              "startSec": 90.98,
-              "endSec": 91.08,
+              "startSec": 97.98,
+              "endSec": 98.08,
               "score": 0
             },
             {
               "id": "block-7-w1",
               "word": "as",
-              "startSec": 91.08,
-              "endSec": 91.2,
+              "startSec": 98.08,
+              "endSec": 98.2,
               "score": 0.544
             },
             {
               "id": "block-7-w2",
               "word": "sessões",
-              "startSec": 91.2,
-              "endSec": 91.5,
+              "startSec": 98.2,
+              "endSec": 98.5,
               "score": 0.771
             },
             {
               "id": "block-7-w3",
               "word": "inaugurais",
-              "startSec": 91.5,
-              "endSec": 92.08,
+              "startSec": 98.5,
+              "endSec": 99.08,
               "score": 0.625
             },
             {
               "id": "block-7-w4",
               "word": "tomadas",
-              "startSec": 92.08,
-              "endSec": 92.64,
+              "startSec": 99.08,
+              "endSec": 99.64,
               "score": 0.991
             },
             {
               "id": "block-7-w5",
               "word": "logo",
-              "startSec": 92.64,
-              "endSec": 93.02,
+              "startSec": 99.64,
+              "endSec": 100.02,
               "score": 0.958
             },
             {
               "id": "block-7-w6",
               "word": "nos",
-              "startSec": 93.02,
-              "endSec": 93.24,
+              "startSec": 100.02,
+              "endSec": 100.24,
               "score": 0.981
             },
             {
               "id": "block-7-w7",
               "word": "primeiros",
-              "startSec": 93.24,
-              "endSec": 93.72,
+              "startSec": 100.24,
+              "endSec": 100.72,
               "score": 0.985
             },
             {
               "id": "block-7-w8",
               "word": "dias",
-              "startSec": 93.72,
-              "endSec": 93.98,
+              "startSec": 100.72,
+              "endSec": 100.98,
               "score": 0.993
             },
             {
               "id": "block-7-w9",
               "word": "de",
-              "startSec": 93.98,
-              "endSec": 94.22,
+              "startSec": 100.98,
+              "endSec": 101.22,
               "score": 0.966
             },
             {
               "id": "block-7-w10",
               "word": "venda",
-              "startSec": 94.22,
-              "endSec": 94.46,
+              "startSec": 101.22,
+              "endSec": 101.46,
               "score": 0.543
             },
             {
               "id": "block-7-w11",
               "word": "antecipada,",
-              "startSec": 94.46,
-              "endSec": 95.11,
+              "startSec": 101.46,
+              "endSec": 102.11,
               "score": 0.801
             },
             {
               "id": "block-7-w12",
               "word": "complexos",
-              "startSec": 95.72,
-              "endSec": 96.2,
+              "startSec": 102.72,
+              "endSec": 103.2,
               "score": 0.811
             },
             {
               "id": "block-7-w13",
               "word": "de",
-              "startSec": 96.2,
-              "endSec": 96.34,
+              "startSec": 103.2,
+              "endSec": 103.34,
               "score": 0.992
             },
             {
               "id": "block-7-w14",
               "word": "diferentes",
-              "startSec": 96.34,
-              "endSec": 96.74,
+              "startSec": 103.34,
+              "endSec": 103.74,
               "score": 0.997
             },
             {
               "id": "block-7-w15",
               "word": "regiões",
-              "startSec": 96.74,
-              "endSec": 97.36,
+              "startSec": 103.74,
+              "endSec": 104.36,
               "score": 0.982
             },
             {
               "id": "block-7-w16",
               "word": "passaram",
-              "startSec": 97.36,
-              "endSec": 97.9,
+              "startSec": 104.36,
+              "endSec": 104.9,
               "score": 0.953
             },
             {
               "id": "block-7-w17",
               "word": "a",
-              "startSec": 97.9,
-              "endSec": 98,
+              "startSec": 104.9,
+              "endSec": 105,
               "score": 0.99
             },
             {
               "id": "block-7-w18",
               "word": "distribuir",
-              "startSec": 98,
-              "endSec": 98.54,
+              "startSec": 105,
+              "endSec": 105.54,
               "score": 0.994
             },
             {
               "id": "block-7-w19",
               "word": "novas",
-              "startSec": 98.54,
-              "endSec": 99,
+              "startSec": 105.54,
+              "endSec": 106,
               "score": 0.829
             },
             {
               "id": "block-7-w20",
               "word": "salas",
-              "startSec": 99,
-              "endSec": 99.5,
+              "startSec": 106,
+              "endSec": 106.5,
               "score": 0.953
             },
             {
               "id": "block-7-w21",
               "word": "ao",
-              "startSec": 99.5,
-              "endSec": 99.64,
+              "startSec": 106.5,
+              "endSec": 106.64,
               "score": 0.983
             },
             {
               "id": "block-7-w22",
               "word": "longo",
-              "startSec": 99.64,
-              "endSec": 99.88,
+              "startSec": 106.64,
+              "endSec": 106.88,
               "score": 0.989
             },
             {
               "id": "block-7-w23",
               "word": "da",
-              "startSec": 99.88,
-              "endSec": 100.04,
+              "startSec": 106.88,
+              "endSec": 107.04,
               "score": 0.986
             },
             {
               "id": "block-7-w24",
               "word": "madrugada",
-              "startSec": 100.04,
-              "endSec": 100.6,
+              "startSec": 107.04,
+              "endSec": 107.6,
               "score": 0.987
             },
             {
               "id": "block-7-w25",
               "word": "e",
-              "startSec": 100.6,
-              "endSec": 101.06,
+              "startSec": 107.6,
+              "endSec": 108.06,
               "score": 0.669
             },
             {
               "id": "block-7-w26",
               "word": "a",
-              "startSec": 101.06,
-              "endSec": 101.14,
+              "startSec": 108.06,
+              "endSec": 108.14,
               "score": 0.872
             },
             {
               "id": "block-7-w27",
               "word": "reforçar",
-              "startSec": 101.14,
-              "endSec": 101.66,
+              "startSec": 108.14,
+              "endSec": 108.66,
               "score": 0.969
             },
             {
               "id": "block-7-w28",
               "word": "a",
-              "startSec": 101.66,
-              "endSec": 101.82,
+              "startSec": 108.66,
+              "endSec": 108.82,
               "score": 0.947
             },
             {
               "id": "block-7-w29",
               "word": "grade",
-              "startSec": 101.82,
-              "endSec": 102.06,
+              "startSec": 108.82,
+              "endSec": 109.06,
               "score": 0.691
             },
             {
               "id": "block-7-w30",
               "word": "regular",
-              "startSec": 102.06,
-              "endSec": 102.52,
+              "startSec": 109.06,
+              "endSec": 109.52,
               "score": 0.92
             },
             {
               "id": "block-7-w31",
               "word": "a",
-              "startSec": 102.52,
-              "endSec": 102.74,
+              "startSec": 109.52,
+              "endSec": 109.74,
               "score": 0.945
             },
             {
               "id": "block-7-w32",
               "word": "partir",
-              "startSec": 102.74,
-              "endSec": 103.02,
+              "startSec": 109.74,
+              "endSec": 110.02,
               "score": 0.998
             },
             {
               "id": "block-7-w33",
               "word": "da",
-              "startSec": 103.02,
-              "endSec": 103.22,
+              "startSec": 110.02,
+              "endSec": 110.22,
               "score": 0.995
             },
             {
               "id": "block-7-w34",
               "word": "manhã",
-              "startSec": 103.22,
-              "endSec": 103.52,
+              "startSec": 110.22,
+              "endSec": 110.52,
               "score": 0.979
             },
             {
               "id": "block-7-w35",
               "word": "de",
-              "startSec": 103.52,
-              "endSec": 103.7,
+              "startSec": 110.52,
+              "endSec": 110.7,
               "score": 0.993
             },
             {
               "id": "block-7-w36",
               "word": "quarta-feira.",
-              "startSec": 103.7,
-              "endSec": 104.3,
+              "startSec": 110.7,
+              "endSec": 111.3,
               "score": 0.951
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 90.57,
-          "displayEndSec": 104.76,
+          "displayStartSec": 97.57,
+          "displayEndSec": 111.76,
           "displayDurSec": 14.19,
-          "startSec": 90.57,
-          "endSec": 104.76,
-          "startRatio": 0.383755,
-          "endRatio": 0.443879,
-          "startSample": 2173680,
-          "endSample": 2514240
+          "startSec": 97.57,
+          "endSec": 111.76,
+          "startRatio": 0.401506,
+          "endRatio": 0.459899,
+          "startSample": 2341680,
+          "endSample": 2682240
         },
         {
           "id": "block-8",
@@ -43171,8 +43172,8 @@
           "text": "A programação contempla diferentes preferências de exibição para absorver o volume de público na semana de estreia.",
           "charCount": 115,
           "wordCount": 17,
-          "speechStartSec": 105.22,
-          "speechEndSec": 111.54,
+          "speechStartSec": 112.22,
+          "speechEndSec": 118.54,
           "speechDurSec": 6.32,
           "rateChSec": 18.2,
           "confidence": 0.97,
@@ -43180,133 +43181,133 @@
             {
               "id": "block-8-w0",
               "word": "A",
-              "startSec": 105.22,
-              "endSec": 105.32,
+              "startSec": 112.22,
+              "endSec": 112.32,
               "score": 0.098
             },
             {
               "id": "block-8-w1",
               "word": "programação",
-              "startSec": 105.32,
-              "endSec": 105.9,
+              "startSec": 112.32,
+              "endSec": 112.9,
               "score": 0.821
             },
             {
               "id": "block-8-w2",
               "word": "contempla",
-              "startSec": 105.9,
-              "endSec": 106.48,
+              "startSec": 112.9,
+              "endSec": 113.48,
               "score": 0.83
             },
             {
               "id": "block-8-w3",
               "word": "diferentes",
-              "startSec": 106.48,
-              "endSec": 106.82,
+              "startSec": 113.48,
+              "endSec": 113.82,
               "score": 0.004
             },
             {
               "id": "block-8-w4",
               "word": "preferências",
-              "startSec": 106.82,
-              "endSec": 107.72,
+              "startSec": 113.82,
+              "endSec": 114.72,
               "score": 0.965
             },
             {
               "id": "block-8-w5",
               "word": "de",
-              "startSec": 107.72,
-              "endSec": 107.92,
+              "startSec": 114.72,
+              "endSec": 114.92,
               "score": 0.976
             },
             {
               "id": "block-8-w6",
               "word": "exibição",
-              "startSec": 107.92,
-              "endSec": 108.38,
+              "startSec": 114.92,
+              "endSec": 115.38,
               "score": 0.904
             },
             {
               "id": "block-8-w7",
               "word": "para",
-              "startSec": 108.38,
-              "endSec": 108.9,
+              "startSec": 115.38,
+              "endSec": 115.9,
               "score": 0.776
             },
             {
               "id": "block-8-w8",
               "word": "absorver",
-              "startSec": 108.9,
-              "endSec": 109.38,
+              "startSec": 115.9,
+              "endSec": 116.38,
               "score": 0.977
             },
             {
               "id": "block-8-w9",
               "word": "o",
-              "startSec": 109.38,
-              "endSec": 109.56,
+              "startSec": 116.38,
+              "endSec": 116.56,
               "score": 0.996
             },
             {
               "id": "block-8-w10",
               "word": "volume",
-              "startSec": 109.56,
-              "endSec": 109.8,
+              "startSec": 116.56,
+              "endSec": 116.8,
               "score": 0.967
             },
             {
               "id": "block-8-w11",
               "word": "de",
-              "startSec": 109.8,
-              "endSec": 110,
+              "startSec": 116.8,
+              "endSec": 117,
               "score": 0.985
             },
             {
               "id": "block-8-w12",
               "word": "público",
-              "startSec": 110,
-              "endSec": 110.32,
+              "startSec": 117,
+              "endSec": 117.32,
               "score": 0.991
             },
             {
               "id": "block-8-w13",
               "word": "na",
-              "startSec": 110.32,
-              "endSec": 110.58,
+              "startSec": 117.32,
+              "endSec": 117.58,
               "score": 0.942
             },
             {
               "id": "block-8-w14",
               "word": "semana",
-              "startSec": 110.58,
-              "endSec": 110.9,
+              "startSec": 117.58,
+              "endSec": 117.9,
               "score": 0.981
             },
             {
               "id": "block-8-w15",
               "word": "de",
-              "startSec": 110.9,
-              "endSec": 111.12,
+              "startSec": 117.9,
+              "endSec": 118.12,
               "score": 0.935
             },
             {
               "id": "block-8-w16",
               "word": "estreia.",
-              "startSec": 111.12,
-              "endSec": 111.54,
+              "startSec": 118.12,
+              "endSec": 118.54,
               "score": 0.934
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 104.76,
-          "displayEndSec": 112.07,
+          "displayStartSec": 111.76,
+          "displayEndSec": 119.07,
           "displayDurSec": 7.31,
-          "startSec": 104.76,
-          "endSec": 112.07,
-          "startRatio": 0.443879,
-          "endRatio": 0.474853,
-          "startSample": 2514240,
-          "endSample": 2689680
+          "startSec": 111.76,
+          "endSec": 119.07,
+          "startRatio": 0.459899,
+          "endRatio": 0.48998,
+          "startSample": 2682240,
+          "endSample": 2857680
         },
         {
           "id": "block-9",
@@ -43317,8 +43318,8 @@
           "text": "Versões de áudio — cópias dubladas e legendadas em praticamente todas as faixas horárias.",
           "charCount": 89,
           "wordCount": 14,
-          "speechStartSec": 112.6,
-          "speechEndSec": 117.82,
+          "speechStartSec": 119.6,
+          "speechEndSec": 124.82,
           "speechDurSec": 5.22,
           "rateChSec": 17.05,
           "confidence": 0.96,
@@ -43326,112 +43327,112 @@
             {
               "id": "block-9-w0",
               "word": "Versões",
-              "startSec": 112.6,
-              "endSec": 112.82,
+              "startSec": 119.6,
+              "endSec": 119.82,
               "score": 0.333
             },
             {
               "id": "block-9-w1",
               "word": "de",
-              "startSec": 112.82,
-              "endSec": 113.1,
+              "startSec": 119.82,
+              "endSec": 120.1,
               "score": 0.993
             },
             {
               "id": "block-9-w2",
               "word": "áudio",
-              "startSec": 113.1,
-              "endSec": 113.4,
+              "startSec": 120.1,
+              "endSec": 120.4,
               "score": 0.969
             },
             {
               "id": "block-9-w3",
               "word": "—",
-              "startSec": 113.84,
-              "endSec": 113.94,
+              "startSec": 120.84,
+              "endSec": 120.94,
               "score": 0.001
             },
             {
               "id": "block-9-w4",
               "word": "cópias",
-              "startSec": 113.94,
-              "endSec": 114.26,
+              "startSec": 120.94,
+              "endSec": 121.26,
               "score": 0.72
             },
             {
               "id": "block-9-w5",
               "word": "dubladas",
-              "startSec": 114.26,
-              "endSec": 114.76,
+              "startSec": 121.26,
+              "endSec": 121.76,
               "score": 0.591
             },
             {
               "id": "block-9-w6",
               "word": "e",
-              "startSec": 114.76,
-              "endSec": 115,
+              "startSec": 121.76,
+              "endSec": 122,
               "score": 0.972
             },
             {
               "id": "block-9-w7",
               "word": "legendadas",
-              "startSec": 115,
-              "endSec": 115.56,
+              "startSec": 122,
+              "endSec": 122.56,
               "score": 0.927
             },
             {
               "id": "block-9-w8",
               "word": "em",
-              "startSec": 115.56,
-              "endSec": 115.74,
+              "startSec": 122.56,
+              "endSec": 122.74,
               "score": 0.858
             },
             {
               "id": "block-9-w9",
               "word": "praticamente",
-              "startSec": 115.74,
-              "endSec": 116.3,
+              "startSec": 122.74,
+              "endSec": 123.3,
               "score": 0.966
             },
             {
               "id": "block-9-w10",
               "word": "todas",
-              "startSec": 116.3,
-              "endSec": 116.78,
+              "startSec": 123.3,
+              "endSec": 123.78,
               "score": 0.997
             },
             {
               "id": "block-9-w11",
               "word": "as",
-              "startSec": 116.78,
-              "endSec": 117.1,
+              "startSec": 123.78,
+              "endSec": 124.1,
               "score": 0.995
             },
             {
               "id": "block-9-w12",
               "word": "faixas",
-              "startSec": 117.12,
-              "endSec": 117.38,
+              "startSec": 124.12,
+              "endSec": 124.38,
               "score": 0.96
             },
             {
               "id": "block-9-w13",
               "word": "horárias.",
-              "startSec": 117.38,
-              "endSec": 117.82,
+              "startSec": 124.38,
+              "endSec": 124.82,
               "score": 0.888
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 112.07,
-          "displayEndSec": 118.37,
+          "displayStartSec": 119.07,
+          "displayEndSec": 125.37,
           "displayDurSec": 6.3,
-          "startSec": 112.07,
-          "endSec": 118.37,
-          "startRatio": 0.474853,
-          "endRatio": 0.501547,
-          "startSample": 2689680,
-          "endSample": 2840880
+          "startSec": 119.07,
+          "endSec": 125.37,
+          "startRatio": 0.48998,
+          "endRatio": 0.515905,
+          "startSample": 2857680,
+          "endSample": 3008880
         },
         {
           "id": "block-10",
@@ -43442,8 +43443,8 @@
           "text": "Projeção — sessões em 2D e 3D, além de salas especiais e formatos premium nas grandes redes.",
           "charCount": 92,
           "wordCount": 17,
-          "speechStartSec": 118.92,
-          "speechEndSec": 125.91,
+          "speechStartSec": 125.92,
+          "speechEndSec": 132.91,
           "speechDurSec": 6.99,
           "rateChSec": 13.16,
           "confidence": 0.96,
@@ -43451,133 +43452,133 @@
             {
               "id": "block-10-w0",
               "word": "Projeção",
-              "startSec": 118.92,
-              "endSec": 119.26,
+              "startSec": 125.92,
+              "endSec": 126.26,
               "score": 0.508
             },
             {
               "id": "block-10-w1",
               "word": "—",
-              "startSec": 119.26,
-              "endSec": 119.8,
+              "startSec": 126.26,
+              "endSec": 126.8,
               "score": 0.241
             },
             {
               "id": "block-10-w2",
               "word": "sessões",
-              "startSec": 119.92,
-              "endSec": 120.22,
+              "startSec": 126.92,
+              "endSec": 127.22,
               "score": 0.709
             },
             {
               "id": "block-10-w3",
               "word": "em",
-              "startSec": 120.22,
-              "endSec": 120.42,
+              "startSec": 127.22,
+              "endSec": 127.42,
               "score": 0.914
             },
             {
               "id": "block-10-w4",
               "word": "2D",
-              "startSec": 120.42,
-              "endSec": 120.82,
+              "startSec": 127.42,
+              "endSec": 127.82,
               "score": 0.892
             },
             {
               "id": "block-10-w5",
               "word": "e",
-              "startSec": 120.82,
-              "endSec": 121.12,
+              "startSec": 127.82,
+              "endSec": 128.12,
               "score": 0.969
             },
             {
               "id": "block-10-w6",
               "word": "3D,",
-              "startSec": 121.12,
-              "endSec": 121.97,
+              "startSec": 128.12,
+              "endSec": 128.97,
               "score": 0.762
             },
             {
               "id": "block-10-w7",
               "word": "além",
-              "startSec": 122.2,
-              "endSec": 122.2,
+              "startSec": 129.2,
+              "endSec": 129.2,
               "score": 0.957
             },
             {
               "id": "block-10-w8",
               "word": "de",
-              "startSec": 122.2,
-              "endSec": 122.38,
+              "startSec": 129.2,
+              "endSec": 129.38,
               "score": 0.997
             },
             {
               "id": "block-10-w9",
               "word": "salas",
-              "startSec": 122.38,
-              "endSec": 122.74,
+              "startSec": 129.38,
+              "endSec": 129.74,
               "score": 0.938
             },
             {
               "id": "block-10-w10",
               "word": "especiais",
-              "startSec": 122.74,
-              "endSec": 123.28,
+              "startSec": 129.74,
+              "endSec": 130.28,
               "score": 0.989
             },
             {
               "id": "block-10-w11",
               "word": "e",
-              "startSec": 123.28,
-              "endSec": 123.56,
+              "startSec": 130.28,
+              "endSec": 130.56,
               "score": 0.993
             },
             {
               "id": "block-10-w12",
               "word": "formatos",
-              "startSec": 123.64,
-              "endSec": 124.08,
+              "startSec": 130.64,
+              "endSec": 131.07999999999998,
               "score": 0.666
             },
             {
               "id": "block-10-w13",
               "word": "premium",
-              "startSec": 124.18,
-              "endSec": 124.44,
+              "startSec": 131.18,
+              "endSec": 131.44,
               "score": 0.287
             },
             {
               "id": "block-10-w14",
               "word": "nas",
-              "startSec": 124.44,
-              "endSec": 124.72,
+              "startSec": 131.44,
+              "endSec": 131.72,
               "score": 0.796
             },
             {
               "id": "block-10-w15",
               "word": "grandes",
-              "startSec": 124.72,
-              "endSec": 125.06,
+              "startSec": 131.72,
+              "endSec": 132.06,
               "score": 0.992
             },
             {
               "id": "block-10-w16",
               "word": "redes.",
-              "startSec": 125.06,
-              "endSec": 125.91,
+              "startSec": 132.06,
+              "endSec": 132.91,
               "score": 0.931
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 118.37,
-          "displayEndSec": 126.215,
+          "displayStartSec": 125.37,
+          "displayEndSec": 133.215,
           "displayDurSec": 7.845,
-          "startSec": 118.37,
-          "endSec": 126.215,
-          "startRatio": 0.501547,
-          "endRatio": 0.534787,
-          "startSample": 2840880,
-          "endSample": 3029160
+          "startSec": 125.37,
+          "endSec": 133.215,
+          "startRatio": 0.515905,
+          "endRatio": 0.548187,
+          "startSample": 3008880,
+          "endSample": 3197160
         },
         {
           "id": "block-11",
@@ -43588,8 +43589,8 @@
           "text": "Ingressos remanescentes — quem ainda busca lugar para a estreia ou para os dias seguintes pode acompanhar novas liberações diretamente nas bilheterias físicas, nos aplicativos das redes exibidoras e nas plataformas oficiais de venda online.",
           "charCount": 240,
           "wordCount": 35,
-          "speechStartSec": 126.52,
-          "speechEndSec": 140.58,
+          "speechStartSec": 133.51999999999998,
+          "speechEndSec": 147.58,
           "speechDurSec": 14.06,
           "rateChSec": 17.07,
           "confidence": 0.96,
@@ -43597,259 +43598,259 @@
             {
               "id": "block-11-w0",
               "word": "Ingressos",
-              "startSec": 126.52,
-              "endSec": 126.98,
+              "startSec": 133.51999999999998,
+              "endSec": 133.98000000000002,
               "score": 0.517
             },
             {
               "id": "block-11-w1",
               "word": "remanescentes",
-              "startSec": 126.98,
-              "endSec": 127.78,
+              "startSec": 133.98000000000002,
+              "endSec": 134.78,
               "score": 0.768
             },
             {
               "id": "block-11-w2",
               "word": "—",
-              "startSec": 127.78,
-              "endSec": 128.3,
+              "startSec": 134.78,
+              "endSec": 135.3,
               "score": 0.161
             },
             {
               "id": "block-11-w3",
               "word": "quem",
-              "startSec": 128.4,
-              "endSec": 128.5,
+              "startSec": 135.4,
+              "endSec": 135.5,
               "score": 0.788
             },
             {
               "id": "block-11-w4",
               "word": "ainda",
-              "startSec": 128.5,
-              "endSec": 128.76,
+              "startSec": 135.5,
+              "endSec": 135.76,
               "score": 0.992
             },
             {
               "id": "block-11-w5",
               "word": "busca",
-              "startSec": 129,
-              "endSec": 129.1,
+              "startSec": 136,
+              "endSec": 136.1,
               "score": 0.987
             },
             {
               "id": "block-11-w6",
               "word": "lugar",
-              "startSec": 129.1,
-              "endSec": 129.4,
+              "startSec": 136.1,
+              "endSec": 136.4,
               "score": 0.905
             },
             {
               "id": "block-11-w7",
               "word": "para",
-              "startSec": 129.4,
-              "endSec": 129.62,
+              "startSec": 136.4,
+              "endSec": 136.62,
               "score": 0.844
             },
             {
               "id": "block-11-w8",
               "word": "a",
-              "startSec": 129.62,
-              "endSec": 129.74,
+              "startSec": 136.62,
+              "endSec": 136.74,
               "score": 0.628
             },
             {
               "id": "block-11-w9",
               "word": "estreia",
-              "startSec": 129.86,
-              "endSec": 130.14,
+              "startSec": 136.86,
+              "endSec": 137.14,
               "score": 0.997
             },
             {
               "id": "block-11-w10",
               "word": "ou",
-              "startSec": 130.14,
-              "endSec": 130.38,
+              "startSec": 137.14,
+              "endSec": 137.38,
               "score": 0.851
             },
             {
               "id": "block-11-w11",
               "word": "para",
-              "startSec": 130.38,
-              "endSec": 130.56,
+              "startSec": 137.38,
+              "endSec": 137.56,
               "score": 0.181
             },
             {
               "id": "block-11-w12",
               "word": "os",
-              "startSec": 130.56,
-              "endSec": 130.66,
+              "startSec": 137.56,
+              "endSec": 137.66,
               "score": 0.102
             },
             {
               "id": "block-11-w13",
               "word": "dias",
-              "startSec": 130.66,
-              "endSec": 130.82,
+              "startSec": 137.66,
+              "endSec": 137.82,
               "score": 0.973
             },
             {
               "id": "block-11-w14",
               "word": "seguintes",
-              "startSec": 130.82,
-              "endSec": 131.44,
+              "startSec": 137.82,
+              "endSec": 138.44,
               "score": 0.947
             },
             {
               "id": "block-11-w15",
               "word": "pode",
-              "startSec": 131.82,
-              "endSec": 131.96,
+              "startSec": 138.82,
+              "endSec": 138.96,
               "score": 0.188
             },
             {
               "id": "block-11-w16",
               "word": "acompanhar",
-              "startSec": 131.96,
-              "endSec": 132.41,
+              "startSec": 138.96,
+              "endSec": 139.41,
               "score": 0.996
             },
             {
               "id": "block-11-w17",
               "word": "novas",
-              "startSec": 132.46,
-              "endSec": 132.9,
+              "startSec": 139.46,
+              "endSec": 139.9,
               "score": 0.956
             },
             {
               "id": "block-11-w18",
               "word": "liberações",
-              "startSec": 132.9,
-              "endSec": 133.44,
+              "startSec": 139.9,
+              "endSec": 140.44,
               "score": 0.987
             },
             {
               "id": "block-11-w19",
               "word": "diretamente",
-              "startSec": 133.44,
-              "endSec": 134.12,
+              "startSec": 140.44,
+              "endSec": 141.12,
               "score": 0.962
             },
             {
               "id": "block-11-w20",
               "word": "nas",
-              "startSec": 134.12,
-              "endSec": 134.48,
+              "startSec": 141.12,
+              "endSec": 141.48,
               "score": 0.964
             },
             {
               "id": "block-11-w21",
               "word": "bilheterias",
-              "startSec": 134.48,
-              "endSec": 135.02,
+              "startSec": 141.48,
+              "endSec": 142.02,
               "score": 0.943
             },
             {
               "id": "block-11-w22",
               "word": "físicas,",
-              "startSec": 135.02,
-              "endSec": 135.96,
+              "startSec": 142.02,
+              "endSec": 142.96,
               "score": 0.688
             },
             {
               "id": "block-11-w23",
               "word": "nos",
-              "startSec": 135.98,
-              "endSec": 136.04,
+              "startSec": 142.98,
+              "endSec": 143.04,
               "score": 0.942
             },
             {
               "id": "block-11-w24",
               "word": "aplicativos",
-              "startSec": 136.04,
-              "endSec": 136.68,
+              "startSec": 143.04,
+              "endSec": 143.68,
               "score": 0.994
             },
             {
               "id": "block-11-w25",
               "word": "das",
-              "startSec": 136.68,
-              "endSec": 136.92,
+              "startSec": 143.68,
+              "endSec": 143.92,
               "score": 0.987
             },
             {
               "id": "block-11-w26",
               "word": "redes",
-              "startSec": 136.92,
-              "endSec": 137.1,
+              "startSec": 143.92,
+              "endSec": 144.1,
               "score": 0.978
             },
             {
               "id": "block-11-w27",
               "word": "exibidoras",
-              "startSec": 137.1,
-              "endSec": 137.98,
+              "startSec": 144.1,
+              "endSec": 144.98,
               "score": 0.722
             },
             {
               "id": "block-11-w28",
               "word": "e",
-              "startSec": 138.18,
-              "endSec": 138.28,
+              "startSec": 145.18,
+              "endSec": 145.28,
               "score": 0.765
             },
             {
               "id": "block-11-w29",
               "word": "nas",
-              "startSec": 138.28,
-              "endSec": 138.4,
+              "startSec": 145.28,
+              "endSec": 145.4,
               "score": 0.959
             },
             {
               "id": "block-11-w30",
               "word": "plataformas",
-              "startSec": 138.4,
-              "endSec": 139.14,
+              "startSec": 145.4,
+              "endSec": 146.14,
               "score": 0.981
             },
             {
               "id": "block-11-w31",
               "word": "oficiais",
-              "startSec": 139.14,
-              "endSec": 139.68,
+              "startSec": 146.14,
+              "endSec": 146.68,
               "score": 0.951
             },
             {
               "id": "block-11-w32",
               "word": "de",
-              "startSec": 139.68,
-              "endSec": 139.86,
+              "startSec": 146.68,
+              "endSec": 146.86,
               "score": 0.976
             },
             {
               "id": "block-11-w33",
               "word": "venda",
-              "startSec": 139.86,
-              "endSec": 140.12,
+              "startSec": 146.86,
+              "endSec": 147.12,
               "score": 0.412
             },
             {
               "id": "block-11-w34",
               "word": "online.",
-              "startSec": 140.12,
-              "endSec": 140.58,
+              "startSec": 147.12,
+              "endSec": 147.58,
               "score": 0.933
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 126.215,
-          "displayEndSec": 141.1,
+          "displayStartSec": 133.215,
+          "displayEndSec": 148.1,
           "displayDurSec": 14.885,
-          "startSec": 126.215,
-          "endSec": 141.1,
-          "startRatio": 0.534787,
-          "endRatio": 0.597856,
-          "startSample": 3029160,
-          "endSample": 3386400
+          "startSec": 133.215,
+          "endSec": 148.1,
+          "startRatio": 0.548187,
+          "endRatio": 0.60944,
+          "startSample": 3197160,
+          "endSample": 3554400
         },
         {
           "id": "block-12",
@@ -43860,8 +43861,8 @@
           "text": "De Homem de Ferro a Doutor Destino",
           "charCount": 34,
           "wordCount": 7,
-          "speechStartSec": 141.62,
-          "speechEndSec": 144.14,
+          "speechStartSec": 148.62,
+          "speechEndSec": 151.14,
           "speechDurSec": 2.52,
           "rateChSec": 13.49,
           "confidence": 0.91,
@@ -43869,63 +43870,63 @@
             {
               "id": "block-12-w0",
               "word": "De",
-              "startSec": 141.62,
-              "endSec": 141.62,
+              "startSec": 148.62,
+              "endSec": 148.62,
               "score": 0
             },
             {
               "id": "block-12-w1",
               "word": "Homem",
-              "startSec": 141.62,
-              "endSec": 142,
+              "startSec": 148.62,
+              "endSec": 149,
               "score": 0.488
             },
             {
               "id": "block-12-w2",
               "word": "de",
-              "startSec": 142,
-              "endSec": 142.12,
+              "startSec": 149,
+              "endSec": 149.12,
               "score": 0.767
             },
             {
               "id": "block-12-w3",
               "word": "Ferro",
-              "startSec": 142.12,
-              "endSec": 142.64,
+              "startSec": 149.12,
+              "endSec": 149.64,
               "score": 0.904
             },
             {
               "id": "block-12-w4",
               "word": "a",
-              "startSec": 142.64,
-              "endSec": 142.98,
+              "startSec": 149.64,
+              "endSec": 149.98,
               "score": 0.077
             },
             {
               "id": "block-12-w5",
               "word": "Doutor",
-              "startSec": 142.98,
-              "endSec": 143.48,
+              "startSec": 149.98,
+              "endSec": 150.48,
               "score": 0.73
             },
             {
               "id": "block-12-w6",
               "word": "Destino",
-              "startSec": 143.48,
-              "endSec": 144.14,
+              "startSec": 150.48,
+              "endSec": 151.14,
               "score": 0.712
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 141.1,
-          "displayEndSec": 144.14,
+          "displayStartSec": 148.1,
+          "displayEndSec": 151.14,
           "displayDurSec": 3.04,
-          "startSec": 141.1,
-          "endSec": 144.14,
-          "startRatio": 0.597856,
-          "endRatio": 0.610737,
-          "startSample": 3386400,
-          "endSample": 3459360
+          "startSec": 148.1,
+          "endSec": 151.14,
+          "startRatio": 0.60944,
+          "endRatio": 0.62195,
+          "startSample": 3554400,
+          "endSample": 3627360
         },
         {
           "id": "block-13",
@@ -43936,8 +43937,8 @@
           "text": "Dirigido pelos irmãos Anthony e Joe Russo — que retornam à franquia após comandarem Vingadores: Ultimato —, Vingadores: Doutor Destino ( Avengers: Doomsday ) tem como grande chamariz a volta de Robert Downey Jr. ao universo da Marvel. Desta vez, porém, o ator deixa para trás o legado heroico do Homem de Ferro para assumir o papel do antagonista Victor von Doom , o Doutor Destino.",
           "charCount": 382,
           "wordCount": 63,
-          "speechStartSec": 144.14,
-          "speechEndSec": 170.5,
+          "speechStartSec": 151.14,
+          "speechEndSec": 177.5,
           "speechDurSec": 26.36,
           "rateChSec": 14.49,
           "confidence": 0.94,
@@ -43945,455 +43946,455 @@
             {
               "id": "block-13-w0",
               "word": "Dirigido",
-              "startSec": 144.14,
-              "endSec": 145.2,
+              "startSec": 151.14,
+              "endSec": 152.2,
               "score": 0.481
             },
             {
               "id": "block-13-w1",
               "word": "pelos",
-              "startSec": 145.2,
-              "endSec": 145.44,
+              "startSec": 152.2,
+              "endSec": 152.44,
               "score": 0.982
             },
             {
               "id": "block-13-w2",
               "word": "irmãos",
-              "startSec": 145.44,
-              "endSec": 145.96,
+              "startSec": 152.44,
+              "endSec": 152.96,
               "score": 0.979
             },
             {
               "id": "block-13-w3",
               "word": "Anthony",
-              "startSec": 145.96,
-              "endSec": 146.48,
+              "startSec": 152.96,
+              "endSec": 153.48,
               "score": 0.884
             },
             {
               "id": "block-13-w4",
               "word": "e",
-              "startSec": 146.48,
-              "endSec": 146.76,
+              "startSec": 153.48,
+              "endSec": 153.76,
               "score": 0.386
             },
             {
               "id": "block-13-w5",
               "word": "Joe",
-              "startSec": 146.76,
-              "endSec": 146.98,
+              "startSec": 153.76,
+              "endSec": 153.98,
               "score": 0.942
             },
             {
               "id": "block-13-w6",
               "word": "Russo",
-              "startSec": 146.98,
-              "endSec": 147.46,
+              "startSec": 153.98,
+              "endSec": 154.46,
               "score": 0.836
             },
             {
               "id": "block-13-w7",
               "word": "—",
-              "startSec": 147.46,
-              "endSec": 147.64,
+              "startSec": 154.46,
+              "endSec": 154.64,
               "score": 0
             },
             {
               "id": "block-13-w8",
               "word": "que",
-              "startSec": 147.76,
-              "endSec": 147.86,
+              "startSec": 154.76,
+              "endSec": 154.86,
               "score": 0.901
             },
             {
               "id": "block-13-w9",
               "word": "retornam",
-              "startSec": 147.86,
-              "endSec": 148.42,
+              "startSec": 154.86,
+              "endSec": 155.42,
               "score": 0.963
             },
             {
               "id": "block-13-w10",
               "word": "à",
-              "startSec": 148.42,
-              "endSec": 148.54,
+              "startSec": 155.42,
+              "endSec": 155.54,
               "score": 0.187
             },
             {
               "id": "block-13-w11",
               "word": "franquia",
-              "startSec": 148.54,
-              "endSec": 149.06,
+              "startSec": 155.54,
+              "endSec": 156.06,
               "score": 0.912
             },
             {
               "id": "block-13-w12",
               "word": "após",
-              "startSec": 149.06,
-              "endSec": 149.36,
+              "startSec": 156.06,
+              "endSec": 156.36,
               "score": 0.508
             },
             {
               "id": "block-13-w13",
               "word": "comandarem",
-              "startSec": 149.36,
-              "endSec": 149.9,
+              "startSec": 156.36,
+              "endSec": 156.9,
               "score": 0.942
             },
             {
               "id": "block-13-w14",
               "word": "Vingadores:",
-              "startSec": 149.9,
-              "endSec": 150.78,
+              "startSec": 156.9,
+              "endSec": 157.78,
               "score": 0.491
             },
             {
               "id": "block-13-w15",
               "word": "Ultimato",
-              "startSec": 150.98,
-              "endSec": 151.32,
+              "startSec": 157.98,
+              "endSec": 158.32,
               "score": 0.333
             },
             {
               "id": "block-13-w16",
               "word": "—,",
-              "startSec": 151.32,
-              "endSec": 151.96,
+              "startSec": 158.32,
+              "endSec": 158.96,
               "score": 0.002
             },
             {
               "id": "block-13-w17",
               "word": "Vingadores:",
-              "startSec": 151.96,
-              "endSec": 152.72,
+              "startSec": 158.96,
+              "endSec": 159.72,
               "score": 0.473
             },
             {
               "id": "block-13-w18",
               "word": "Doutor",
-              "startSec": 152.72,
-              "endSec": 153.02,
+              "startSec": 159.72,
+              "endSec": 160.02,
               "score": 0.583
             },
             {
               "id": "block-13-w19",
               "word": "Destino",
-              "startSec": 153.02,
-              "endSec": 153.62,
+              "startSec": 160.02,
+              "endSec": 160.62,
               "score": 0.582
             },
             {
               "id": "block-13-w20",
               "word": "(Avengers:",
-              "startSec": 153.62,
-              "endSec": 154.7,
+              "startSec": 160.62,
+              "endSec": 161.7,
               "score": 0.321
             },
             {
               "id": "block-13-w21",
               "word": "Doomsday)",
-              "startSec": 154.78,
-              "endSec": 155.24,
+              "startSec": 161.78,
+              "endSec": 162.24,
               "score": 0.612
             },
             {
               "id": "block-13-w22",
               "word": "tem",
-              "startSec": 155.72,
-              "endSec": 155.72,
+              "startSec": 162.72,
+              "endSec": 162.72,
               "score": 0.015
             },
             {
               "id": "block-13-w23",
               "word": "como",
-              "startSec": 155.72,
-              "endSec": 155.96,
+              "startSec": 162.72,
+              "endSec": 162.96,
               "score": 0.985
             },
             {
               "id": "block-13-w24",
               "word": "grande",
-              "startSec": 155.96,
-              "endSec": 156.36,
+              "startSec": 162.96,
+              "endSec": 163.36,
               "score": 0.931
             },
             {
               "id": "block-13-w25",
               "word": "chamariz",
-              "startSec": 156.36,
-              "endSec": 156.94,
+              "startSec": 163.36,
+              "endSec": 163.94,
               "score": 0.599
             },
             {
               "id": "block-13-w26",
               "word": "a",
-              "startSec": 156.94,
-              "endSec": 157.2,
+              "startSec": 163.94,
+              "endSec": 164.2,
               "score": 0.486
             },
             {
               "id": "block-13-w27",
               "word": "volta",
-              "startSec": 157.26,
-              "endSec": 157.46,
+              "startSec": 164.26,
+              "endSec": 164.46,
               "score": 0.916
             },
             {
               "id": "block-13-w28",
               "word": "de",
-              "startSec": 157.46,
-              "endSec": 157.68,
+              "startSec": 164.46,
+              "endSec": 164.68,
               "score": 0.979
             },
             {
               "id": "block-13-w29",
               "word": "Robert",
-              "startSec": 157.68,
-              "endSec": 158.06,
+              "startSec": 164.68,
+              "endSec": 165.06,
               "score": 0.97
             },
             {
               "id": "block-13-w30",
               "word": "Downey",
-              "startSec": 158.06,
-              "endSec": 158.54,
+              "startSec": 165.06,
+              "endSec": 165.54,
               "score": 0.878
             },
             {
               "id": "block-13-w31",
               "word": "Jr.",
-              "startSec": 158.54,
-              "endSec": 159.14,
+              "startSec": 165.54,
+              "endSec": 166.14,
               "score": 0.852
             },
             {
               "id": "block-13-w32",
               "word": "ao",
-              "startSec": 159.16,
-              "endSec": 159.22,
+              "startSec": 166.16,
+              "endSec": 166.22,
               "score": 0.465
             },
             {
               "id": "block-13-w33",
               "word": "universo",
-              "startSec": 159.22,
-              "endSec": 159.62,
+              "startSec": 166.22,
+              "endSec": 166.62,
               "score": 0.944
             },
             {
               "id": "block-13-w34",
               "word": "da",
-              "startSec": 159.62,
-              "endSec": 159.98,
+              "startSec": 166.62,
+              "endSec": 166.98,
               "score": 0.941
             },
             {
               "id": "block-13-w35",
               "word": "Marvel.",
-              "startSec": 159.98,
-              "endSec": 160.93,
+              "startSec": 166.98,
+              "endSec": 167.93,
               "score": 0.805
             },
             {
               "id": "block-13-w36",
               "word": "Desta",
-              "startSec": 161.08,
-              "endSec": 161.22,
+              "startSec": 168.08,
+              "endSec": 168.22,
               "score": 0.853
             },
             {
               "id": "block-13-w37",
               "word": "vez,",
-              "startSec": 161.22,
-              "endSec": 161.56,
+              "startSec": 168.22,
+              "endSec": 168.56,
               "score": 0.916
             },
             {
               "id": "block-13-w38",
               "word": "porém,",
-              "startSec": 161.66,
-              "endSec": 161.94,
+              "startSec": 168.66,
+              "endSec": 168.94,
               "score": 0.689
             },
             {
               "id": "block-13-w39",
               "word": "o",
-              "startSec": 162.34,
-              "endSec": 162.34,
+              "startSec": 169.34,
+              "endSec": 169.34,
               "score": 0.607
             },
             {
               "id": "block-13-w40",
               "word": "ator",
-              "startSec": 162.34,
-              "endSec": 162.62,
+              "startSec": 169.34,
+              "endSec": 169.62,
               "score": 0.934
             },
             {
               "id": "block-13-w41",
               "word": "deixa",
-              "startSec": 162.62,
-              "endSec": 162.96,
+              "startSec": 169.62,
+              "endSec": 169.96,
               "score": 0.61
             },
             {
               "id": "block-13-w42",
               "word": "para",
-              "startSec": 162.96,
-              "endSec": 163.2,
+              "startSec": 169.96,
+              "endSec": 170.2,
               "score": 0.662
             },
             {
               "id": "block-13-w43",
               "word": "trás",
-              "startSec": 163.34,
-              "endSec": 163.52,
+              "startSec": 170.34,
+              "endSec": 170.52,
               "score": 0.979
             },
             {
               "id": "block-13-w44",
               "word": "o",
-              "startSec": 163.52,
-              "endSec": 163.68,
+              "startSec": 170.52,
+              "endSec": 170.68,
               "score": 0.596
             },
             {
               "id": "block-13-w45",
               "word": "legado",
-              "startSec": 163.68,
-              "endSec": 164.06,
+              "startSec": 170.68,
+              "endSec": 171.06,
               "score": 0.785
             },
             {
               "id": "block-13-w46",
               "word": "heroico",
-              "startSec": 164.06,
-              "endSec": 164.54,
+              "startSec": 171.06,
+              "endSec": 171.54,
               "score": 0.549
             },
             {
               "id": "block-13-w47",
               "word": "do",
-              "startSec": 164.58,
-              "endSec": 164.72,
+              "startSec": 171.58,
+              "endSec": 171.72,
               "score": 0.925
             },
             {
               "id": "block-13-w48",
               "word": "Homem",
-              "startSec": 164.72,
-              "endSec": 164.96,
+              "startSec": 171.72,
+              "endSec": 171.96,
               "score": 0.572
             },
             {
               "id": "block-13-w49",
               "word": "de",
-              "startSec": 164.96,
-              "endSec": 165.04,
+              "startSec": 171.96,
+              "endSec": 172.04,
               "score": 0.911
             },
             {
               "id": "block-13-w50",
               "word": "Ferro",
-              "startSec": 165.04,
-              "endSec": 165.4,
+              "startSec": 172.04,
+              "endSec": 172.4,
               "score": 0.923
             },
             {
               "id": "block-13-w51",
               "word": "para",
-              "startSec": 165.4,
-              "endSec": 165.9,
+              "startSec": 172.4,
+              "endSec": 172.9,
               "score": 0.167
             },
             {
               "id": "block-13-w52",
               "word": "assumir",
-              "startSec": 165.9,
-              "endSec": 166.38,
+              "startSec": 172.9,
+              "endSec": 173.38,
               "score": 0.865
             },
             {
               "id": "block-13-w53",
               "word": "o",
-              "startSec": 166.38,
-              "endSec": 166.54,
+              "startSec": 173.38,
+              "endSec": 173.54,
               "score": 0.865
             },
             {
               "id": "block-13-w54",
               "word": "papel",
-              "startSec": 166.54,
-              "endSec": 166.76,
+              "startSec": 173.54,
+              "endSec": 173.76,
               "score": 0.958
             },
             {
               "id": "block-13-w55",
               "word": "do",
-              "startSec": 166.76,
-              "endSec": 167.02,
+              "startSec": 173.76,
+              "endSec": 174.02,
               "score": 0.977
             },
             {
               "id": "block-13-w56",
               "word": "antagonista",
-              "startSec": 167.02,
-              "endSec": 167.76,
+              "startSec": 174.02,
+              "endSec": 174.76,
               "score": 0.924
             },
             {
               "id": "block-13-w57",
               "word": "Victor",
-              "startSec": 167.76,
-              "endSec": 168.24,
+              "startSec": 174.76,
+              "endSec": 175.24,
               "score": 0.714
             },
             {
               "id": "block-13-w58",
               "word": "von",
-              "startSec": 168.24,
-              "endSec": 168.54,
+              "startSec": 175.24,
+              "endSec": 175.54,
               "score": 0.022
             },
             {
               "id": "block-13-w59",
               "word": "Doom,",
-              "startSec": 168.54,
-              "endSec": 168.96,
+              "startSec": 175.54,
+              "endSec": 175.96,
               "score": 0.29
             },
             {
               "id": "block-13-w60",
               "word": "o",
-              "startSec": 169.4,
-              "endSec": 169.44,
+              "startSec": 176.4,
+              "endSec": 176.44,
               "score": 0.463
             },
             {
               "id": "block-13-w61",
               "word": "Doutor",
-              "startSec": 169.44,
-              "endSec": 169.92,
+              "startSec": 176.44,
+              "endSec": 176.92,
               "score": 0.897
             },
             {
               "id": "block-13-w62",
               "word": "Destino.",
-              "startSec": 169.92,
-              "endSec": 170.5,
+              "startSec": 176.92,
+              "endSec": 177.5,
               "score": 0.919
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 144.14,
-          "displayEndSec": 170.97,
+          "displayStartSec": 151.14,
+          "displayEndSec": 177.97,
           "displayDurSec": 26.83,
-          "startSec": 144.14,
-          "endSec": 170.97,
-          "startRatio": 0.610737,
-          "endRatio": 0.724418,
-          "startSample": 3459360,
-          "endSample": 4103280
+          "startSec": 151.14,
+          "endSec": 177.97,
+          "startRatio": 0.62195,
+          "endRatio": 0.732357,
+          "startSample": 3627360,
+          "endSample": 4271280
         },
         {
           "id": "block-14",
@@ -44404,8 +44405,8 @@
           "text": "O impacto do retorno não para nele. O filme também traz Chris Evans de volta como Steve Rogers , alimentando a expectativa de quem acompanha a saga desde a primeira fase e reacendendo o apelo de evento cinematográfico coletivo.",
           "charCount": 227,
           "wordCount": 38,
-          "speechStartSec": 171.44,
-          "speechEndSec": 186.06,
+          "speechStartSec": 178.44,
+          "speechEndSec": 193.06,
           "speechDurSec": 14.62,
           "rateChSec": 15.53,
           "confidence": 0.97,
@@ -44413,280 +44414,280 @@
             {
               "id": "block-14-w0",
               "word": "O",
-              "startSec": 171.44,
-              "endSec": 171.52,
+              "startSec": 178.44,
+              "endSec": 178.52,
               "score": 0
             },
             {
               "id": "block-14-w1",
               "word": "impacto",
-              "startSec": 171.52,
-              "endSec": 171.84,
+              "startSec": 178.52,
+              "endSec": 178.84,
               "score": 0.767
             },
             {
               "id": "block-14-w2",
               "word": "do",
-              "startSec": 171.84,
-              "endSec": 172.16,
+              "startSec": 178.84,
+              "endSec": 179.16,
               "score": 0.995
             },
             {
               "id": "block-14-w3",
               "word": "retorno",
-              "startSec": 172.16,
-              "endSec": 172.6,
+              "startSec": 179.16,
+              "endSec": 179.6,
               "score": 0.978
             },
             {
               "id": "block-14-w4",
               "word": "não",
-              "startSec": 172.6,
-              "endSec": 172.84,
+              "startSec": 179.6,
+              "endSec": 179.84,
               "score": 0.986
             },
             {
               "id": "block-14-w5",
               "word": "para",
-              "startSec": 172.84,
-              "endSec": 173.12,
+              "startSec": 179.84,
+              "endSec": 180.12,
               "score": 0.816
             },
             {
               "id": "block-14-w6",
               "word": "nele.",
-              "startSec": 173.12,
-              "endSec": 173.46,
+              "startSec": 180.12,
+              "endSec": 180.46,
               "score": 0.729
             },
             {
               "id": "block-14-w7",
               "word": "O",
-              "startSec": 174.2,
-              "endSec": 174.2,
+              "startSec": 181.2,
+              "endSec": 181.2,
               "score": 0.699
             },
             {
               "id": "block-14-w8",
               "word": "filme",
-              "startSec": 174.2,
-              "endSec": 174.5,
+              "startSec": 181.2,
+              "endSec": 181.5,
               "score": 0.983
             },
             {
               "id": "block-14-w9",
               "word": "também",
-              "startSec": 174.5,
-              "endSec": 174.76,
+              "startSec": 181.5,
+              "endSec": 181.76,
               "score": 0.976
             },
             {
               "id": "block-14-w10",
               "word": "traz",
-              "startSec": 174.76,
-              "endSec": 175.06,
+              "startSec": 181.76,
+              "endSec": 182.06,
               "score": 0.992
             },
             {
               "id": "block-14-w11",
               "word": "Chris",
-              "startSec": 175.06,
-              "endSec": 175.46,
+              "startSec": 182.06,
+              "endSec": 182.46,
               "score": 0.132
             },
             {
               "id": "block-14-w12",
               "word": "Evans",
-              "startSec": 175.46,
-              "endSec": 175.84,
+              "startSec": 182.46,
+              "endSec": 182.84,
               "score": 0.994
             },
             {
               "id": "block-14-w13",
               "word": "de",
-              "startSec": 175.84,
-              "endSec": 176.1,
+              "startSec": 182.84,
+              "endSec": 183.1,
               "score": 0.891
             },
             {
               "id": "block-14-w14",
               "word": "volta",
-              "startSec": 176.1,
-              "endSec": 176.36,
+              "startSec": 183.1,
+              "endSec": 183.36,
               "score": 0.984
             },
             {
               "id": "block-14-w15",
               "word": "como",
-              "startSec": 176.52,
-              "endSec": 176.66,
+              "startSec": 183.52,
+              "endSec": 183.66,
               "score": 0.875
             },
             {
               "id": "block-14-w16",
               "word": "Steve",
-              "startSec": 176.66,
-              "endSec": 177.02,
+              "startSec": 183.66,
+              "endSec": 184.02,
               "score": 0.424
             },
             {
               "id": "block-14-w17",
               "word": "Rogers,",
-              "startSec": 177.02,
-              "endSec": 177.52,
+              "startSec": 184.02,
+              "endSec": 184.52,
               "score": 0.74
             },
             {
               "id": "block-14-w18",
               "word": "alimentando",
-              "startSec": 178.24,
-              "endSec": 178.56,
+              "startSec": 185.24,
+              "endSec": 185.56,
               "score": 0.673
             },
             {
               "id": "block-14-w19",
               "word": "a",
-              "startSec": 178.56,
-              "endSec": 178.66,
+              "startSec": 185.56,
+              "endSec": 185.66,
               "score": 0.991
             },
             {
               "id": "block-14-w20",
               "word": "expectativa",
-              "startSec": 178.66,
-              "endSec": 179.3,
+              "startSec": 185.66,
+              "endSec": 186.3,
               "score": 0.974
             },
             {
               "id": "block-14-w21",
               "word": "de",
-              "startSec": 179.3,
-              "endSec": 179.5,
+              "startSec": 186.3,
+              "endSec": 186.5,
               "score": 0.957
             },
             {
               "id": "block-14-w22",
               "word": "quem",
-              "startSec": 179.54,
-              "endSec": 179.64,
+              "startSec": 186.54,
+              "endSec": 186.64,
               "score": 0.937
             },
             {
               "id": "block-14-w23",
               "word": "acompanha",
-              "startSec": 179.64,
-              "endSec": 180.26,
+              "startSec": 186.64,
+              "endSec": 187.26,
               "score": 0.944
             },
             {
               "id": "block-14-w24",
               "word": "a",
-              "startSec": 180.26,
-              "endSec": 180.42,
+              "startSec": 187.26,
+              "endSec": 187.42,
               "score": 0.922
             },
             {
               "id": "block-14-w25",
               "word": "saga",
-              "startSec": 180.44,
-              "endSec": 180.62,
+              "startSec": 187.44,
+              "endSec": 187.62,
               "score": 0.946
             },
             {
               "id": "block-14-w26",
               "word": "desde",
-              "startSec": 180.62,
-              "endSec": 180.94,
+              "startSec": 187.62,
+              "endSec": 187.94,
               "score": 0.952
             },
             {
               "id": "block-14-w27",
               "word": "a",
-              "startSec": 180.94,
-              "endSec": 181.16,
+              "startSec": 187.94,
+              "endSec": 188.16,
               "score": 0.998
             },
             {
               "id": "block-14-w28",
               "word": "primeira",
-              "startSec": 181.16,
-              "endSec": 181.44,
+              "startSec": 188.16,
+              "endSec": 188.44,
               "score": 0.995
             },
             {
               "id": "block-14-w29",
               "word": "fase",
-              "startSec": 181.44,
-              "endSec": 181.96,
+              "startSec": 188.44,
+              "endSec": 188.96,
               "score": 0.994
             },
             {
               "id": "block-14-w30",
               "word": "e",
-              "startSec": 182.42,
-              "endSec": 182.52,
+              "startSec": 189.42,
+              "endSec": 189.52,
               "score": 0.378
             },
             {
               "id": "block-14-w31",
               "word": "reacendendo",
-              "startSec": 182.52,
-              "endSec": 183.28,
+              "startSec": 189.52,
+              "endSec": 190.28,
               "score": 0.697
             },
             {
               "id": "block-14-w32",
               "word": "o",
-              "startSec": 183.28,
-              "endSec": 183.42,
+              "startSec": 190.28,
+              "endSec": 190.42,
               "score": 0.964
             },
             {
               "id": "block-14-w33",
               "word": "apelo",
-              "startSec": 183.42,
-              "endSec": 183.7,
+              "startSec": 190.42,
+              "endSec": 190.7,
               "score": 0.897
             },
             {
               "id": "block-14-w34",
               "word": "de",
-              "startSec": 183.7,
-              "endSec": 183.9,
+              "startSec": 190.7,
+              "endSec": 190.9,
               "score": 0.98
             },
             {
               "id": "block-14-w35",
               "word": "evento",
-              "startSec": 183.9,
-              "endSec": 184.36,
+              "startSec": 190.9,
+              "endSec": 191.36,
               "score": 0.305
             },
             {
               "id": "block-14-w36",
               "word": "cinematográfico",
-              "startSec": 184.36,
-              "endSec": 185.44,
+              "startSec": 191.36,
+              "endSec": 192.44,
               "score": 0.983
             },
             {
               "id": "block-14-w37",
               "word": "coletivo.",
-              "startSec": 185.44,
-              "endSec": 186.06,
+              "startSec": 192.44,
+              "endSec": 193.06,
               "score": 0.951
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 170.97,
-          "displayEndSec": 186.5,
+          "displayStartSec": 177.97,
+          "displayEndSec": 193.5,
           "displayDurSec": 15.53,
-          "startSec": 170.97,
-          "endSec": 186.5,
-          "startRatio": 0.724418,
-          "endRatio": 0.790221,
-          "startSample": 4103280,
-          "endSample": 4476000
+          "startSec": 177.97,
+          "endSec": 193.5,
+          "startRatio": 0.732357,
+          "endRatio": 0.796264,
+          "startSample": 4271280,
+          "endSample": 4644000
         },
         {
           "id": "block-15",
@@ -44697,8 +44698,8 @@
           "text": "Colapso do multiverso e encontro de gerações",
           "charCount": 44,
           "wordCount": 7,
-          "speechStartSec": 186.94,
-          "speechEndSec": 190.14,
+          "speechStartSec": 193.94,
+          "speechEndSec": 197.14,
           "speechDurSec": 3.2,
           "rateChSec": 13.75,
           "confidence": 0.96,
@@ -44706,63 +44707,63 @@
             {
               "id": "block-15-w0",
               "word": "Colapso",
-              "startSec": 186.94,
-              "endSec": 187.56,
+              "startSec": 193.94,
+              "endSec": 194.56,
               "score": 0.327
             },
             {
               "id": "block-15-w1",
               "word": "do",
-              "startSec": 187.56,
-              "endSec": 187.7,
+              "startSec": 194.56,
+              "endSec": 194.7,
               "score": 0.982
             },
             {
               "id": "block-15-w2",
               "word": "multiverso",
-              "startSec": 187.7,
-              "endSec": 188.34,
+              "startSec": 194.7,
+              "endSec": 195.34,
               "score": 0.632
             },
             {
               "id": "block-15-w3",
               "word": "e",
-              "startSec": 188.34,
-              "endSec": 188.82,
+              "startSec": 195.34,
+              "endSec": 195.82,
               "score": 0.894
             },
             {
               "id": "block-15-w4",
               "word": "encontro",
-              "startSec": 188.82,
-              "endSec": 189.42,
+              "startSec": 195.82,
+              "endSec": 196.42,
               "score": 0.937
             },
             {
               "id": "block-15-w5",
               "word": "de",
-              "startSec": 189.42,
-              "endSec": 189.56,
+              "startSec": 196.42,
+              "endSec": 196.56,
               "score": 0.972
             },
             {
               "id": "block-15-w6",
               "word": "gerações",
-              "startSec": 189.56,
-              "endSec": 190.14,
+              "startSec": 196.56,
+              "endSec": 197.14,
               "score": 0.998
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 186.5,
-          "displayEndSec": 190.52,
+          "displayStartSec": 193.5,
+          "displayEndSec": 197.52,
           "displayDurSec": 4.02,
-          "startSec": 186.5,
-          "endSec": 190.52,
-          "startRatio": 0.790221,
-          "endRatio": 0.807254,
-          "startSample": 4476000,
-          "endSample": 4572480
+          "startSec": 193.5,
+          "endSec": 197.52,
+          "startRatio": 0.796264,
+          "endRatio": 0.812806,
+          "startSample": 4644000,
+          "endSample": 4740480
         },
         {
           "id": "block-16",
@@ -44773,8 +44774,8 @@
           "text": "Ambientada 14 meses após os acontecimentos de Thunderbolts , a narrativa coloca heróis de três universos distintos em rota de colisão diante do colapso do multiverso.",
           "charCount": 166,
           "wordCount": 25,
-          "speechStartSec": 190.9,
-          "speechEndSec": 201.42,
+          "speechStartSec": 197.9,
+          "speechEndSec": 208.42,
           "speechDurSec": 10.52,
           "rateChSec": 15.78,
           "confidence": 0.96,
@@ -44782,189 +44783,189 @@
             {
               "id": "block-16-w0",
               "word": "Ambientada",
-              "startSec": 190.9,
-              "endSec": 191.4,
+              "startSec": 197.9,
+              "endSec": 198.4,
               "score": 0.487
             },
             {
               "id": "block-16-w1",
               "word": "14",
-              "startSec": 191.4,
-              "endSec": 191.92,
+              "startSec": 198.4,
+              "endSec": 198.92,
               "score": 0.227
             },
             {
               "id": "block-16-w2",
               "word": "meses",
-              "startSec": 191.92,
-              "endSec": 192.22,
+              "startSec": 198.92,
+              "endSec": 199.22,
               "score": 0.974
             },
             {
               "id": "block-16-w3",
               "word": "após",
-              "startSec": 192.22,
-              "endSec": 192.72,
+              "startSec": 199.22,
+              "endSec": 199.72,
               "score": 0.987
             },
             {
               "id": "block-16-w4",
               "word": "os",
-              "startSec": 192.72,
-              "endSec": 192.94,
+              "startSec": 199.72,
+              "endSec": 199.94,
               "score": 0.989
             },
             {
               "id": "block-16-w5",
               "word": "acontecimentos",
-              "startSec": 192.94,
-              "endSec": 193.56,
+              "startSec": 199.94,
+              "endSec": 200.56,
               "score": 0.993
             },
             {
               "id": "block-16-w6",
               "word": "de",
-              "startSec": 193.58,
-              "endSec": 193.78,
+              "startSec": 200.58,
+              "endSec": 200.78,
               "score": 0.996
             },
             {
               "id": "block-16-w7",
               "word": "Thunderbolts,",
-              "startSec": 193.78,
-              "endSec": 194.96,
+              "startSec": 200.78,
+              "endSec": 201.96,
               "score": 0.841
             },
             {
               "id": "block-16-w8",
               "word": "a",
-              "startSec": 195,
-              "endSec": 195,
+              "startSec": 202,
+              "endSec": 202,
               "score": 0.882
             },
             {
               "id": "block-16-w9",
               "word": "narrativa",
-              "startSec": 195,
-              "endSec": 195.38,
+              "startSec": 202,
+              "endSec": 202.38,
               "score": 0.965
             },
             {
               "id": "block-16-w10",
               "word": "coloca",
-              "startSec": 195.38,
-              "endSec": 195.68,
+              "startSec": 202.38,
+              "endSec": 202.68,
               "score": 0.251
             },
             {
               "id": "block-16-w11",
               "word": "heróis",
-              "startSec": 195.68,
-              "endSec": 196.16,
+              "startSec": 202.68,
+              "endSec": 203.16,
               "score": 0.837
             },
             {
               "id": "block-16-w12",
               "word": "de",
-              "startSec": 196.16,
-              "endSec": 196.3,
+              "startSec": 203.16,
+              "endSec": 203.3,
               "score": 0.998
             },
             {
               "id": "block-16-w13",
               "word": "três",
-              "startSec": 196.3,
-              "endSec": 196.68,
+              "startSec": 203.3,
+              "endSec": 203.68,
               "score": 0.767
             },
             {
               "id": "block-16-w14",
               "word": "universos",
-              "startSec": 196.82,
-              "endSec": 197.28,
+              "startSec": 203.82,
+              "endSec": 204.28,
               "score": 0.947
             },
             {
               "id": "block-16-w15",
               "word": "distintos",
-              "startSec": 197.28,
-              "endSec": 197.7,
+              "startSec": 204.28,
+              "endSec": 204.7,
               "score": 0.78
             },
             {
               "id": "block-16-w16",
               "word": "em",
-              "startSec": 197.7,
-              "endSec": 198.24,
+              "startSec": 204.7,
+              "endSec": 205.24,
               "score": 0.51
             },
             {
               "id": "block-16-w17",
               "word": "rota",
-              "startSec": 198.24,
-              "endSec": 198.66,
+              "startSec": 205.24,
+              "endSec": 205.66,
               "score": 0.625
             },
             {
               "id": "block-16-w18",
               "word": "de",
-              "startSec": 198.66,
-              "endSec": 198.76,
+              "startSec": 205.66,
+              "endSec": 205.76,
               "score": 0.989
             },
             {
               "id": "block-16-w19",
               "word": "colisão",
-              "startSec": 198.76,
-              "endSec": 199.24,
+              "startSec": 205.76,
+              "endSec": 206.24,
               "score": 0.932
             },
             {
               "id": "block-16-w20",
               "word": "diante",
-              "startSec": 199.24,
-              "endSec": 199.9,
+              "startSec": 206.24,
+              "endSec": 206.9,
               "score": 0.708
             },
             {
               "id": "block-16-w21",
               "word": "do",
-              "startSec": 199.9,
-              "endSec": 200.06,
+              "startSec": 206.9,
+              "endSec": 207.06,
               "score": 0.995
             },
             {
               "id": "block-16-w22",
               "word": "colapso",
-              "startSec": 200.06,
-              "endSec": 200.7,
+              "startSec": 207.06,
+              "endSec": 207.7,
               "score": 0.842
             },
             {
               "id": "block-16-w23",
               "word": "do",
-              "startSec": 200.7,
-              "endSec": 200.82,
+              "startSec": 207.7,
+              "endSec": 207.82,
               "score": 0.972
             },
             {
               "id": "block-16-w24",
               "word": "multiverso.",
-              "startSec": 200.82,
-              "endSec": 201.42,
+              "startSec": 207.82,
+              "endSec": 208.42,
               "score": 0.859
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 190.52,
-          "displayEndSec": 201.87,
+          "displayStartSec": 197.52,
+          "displayEndSec": 208.87,
           "displayDurSec": 11.35,
-          "startSec": 190.52,
-          "endSec": 201.87,
-          "startRatio": 0.807254,
-          "endRatio": 0.855345,
-          "startSample": 4572480,
-          "endSample": 4844880
+          "startSec": 197.52,
+          "endSec": 208.87,
+          "startRatio": 0.812806,
+          "endRatio": 0.859512,
+          "startSample": 4740480,
+          "endSample": 5012880
         },
         {
           "id": "block-17",
@@ -44975,8 +44976,8 @@
           "text": "Para enfrentar a ameaça representada por Doutor Destino, o longa promove o encontro de diferentes gerações e equipes do cinema de super-heróis, reunindo os Vingadores , os Novos Vingadores , o Quarteto Fantástico e os clássicos X-Men .",
           "charCount": 235,
           "wordCount": 35,
-          "speechStartSec": 202.32,
-          "speechEndSec": 216.7,
+          "speechStartSec": 209.32,
+          "speechEndSec": 223.7,
           "speechDurSec": 14.38,
           "rateChSec": 16.34,
           "confidence": 0.97,
@@ -44984,259 +44985,259 @@
             {
               "id": "block-17-w0",
               "word": "Para",
-              "startSec": 202.32,
-              "endSec": 202.32,
+              "startSec": 209.32,
+              "endSec": 209.32,
               "score": 0
             },
             {
               "id": "block-17-w1",
               "word": "enfrentar",
-              "startSec": 202.32,
-              "endSec": 202.84,
+              "startSec": 209.32,
+              "endSec": 209.84,
               "score": 0.994
             },
             {
               "id": "block-17-w2",
               "word": "a",
-              "startSec": 202.84,
-              "endSec": 203.06,
+              "startSec": 209.84,
+              "endSec": 210.06,
               "score": 0.891
             },
             {
               "id": "block-17-w3",
               "word": "ameaça",
-              "startSec": 203.28,
-              "endSec": 203.38,
+              "startSec": 210.28,
+              "endSec": 210.38,
               "score": 0.918
             },
             {
               "id": "block-17-w4",
               "word": "representada",
-              "startSec": 203.38,
-              "endSec": 203.98,
+              "startSec": 210.38,
+              "endSec": 210.98,
               "score": 0.787
             },
             {
               "id": "block-17-w5",
               "word": "por",
-              "startSec": 203.98,
-              "endSec": 204.26,
+              "startSec": 210.98,
+              "endSec": 211.26,
               "score": 0.993
             },
             {
               "id": "block-17-w6",
               "word": "Doutor",
-              "startSec": 204.26,
-              "endSec": 204.68,
+              "startSec": 211.26,
+              "endSec": 211.68,
               "score": 0.721
             },
             {
               "id": "block-17-w7",
               "word": "Destino,",
-              "startSec": 204.68,
-              "endSec": 205.3,
+              "startSec": 211.68,
+              "endSec": 212.3,
               "score": 0.808
             },
             {
               "id": "block-17-w8",
               "word": "o",
-              "startSec": 205.74,
-              "endSec": 205.74,
+              "startSec": 212.74,
+              "endSec": 212.74,
               "score": 0.662
             },
             {
               "id": "block-17-w9",
               "word": "longa",
-              "startSec": 205.74,
-              "endSec": 205.98,
+              "startSec": 212.74,
+              "endSec": 212.98,
               "score": 0.611
             },
             {
               "id": "block-17-w10",
               "word": "promove",
-              "startSec": 205.98,
-              "endSec": 206.38,
+              "startSec": 212.98,
+              "endSec": 213.38,
               "score": 0.796
             },
             {
               "id": "block-17-w11",
               "word": "o",
-              "startSec": 206.38,
-              "endSec": 206.5,
+              "startSec": 213.38,
+              "endSec": 213.5,
               "score": 0.545
             },
             {
               "id": "block-17-w12",
               "word": "encontro",
-              "startSec": 206.5,
-              "endSec": 206.94,
+              "startSec": 213.5,
+              "endSec": 213.94,
               "score": 0.992
             },
             {
               "id": "block-17-w13",
               "word": "de",
-              "startSec": 206.94,
-              "endSec": 207.08,
+              "startSec": 213.94,
+              "endSec": 214.08,
               "score": 0.989
             },
             {
               "id": "block-17-w14",
               "word": "diferentes",
-              "startSec": 207.08,
-              "endSec": 207.68,
+              "startSec": 214.08,
+              "endSec": 214.68,
               "score": 0.994
             },
             {
               "id": "block-17-w15",
               "word": "gerações",
-              "startSec": 207.68,
-              "endSec": 208.22,
+              "startSec": 214.68,
+              "endSec": 215.22,
               "score": 0.989
             },
             {
               "id": "block-17-w16",
               "word": "e",
-              "startSec": 208.22,
-              "endSec": 208.5,
+              "startSec": 215.22,
+              "endSec": 215.5,
               "score": 0.979
             },
             {
               "id": "block-17-w17",
               "word": "equipes",
-              "startSec": 208.5,
-              "endSec": 209,
+              "startSec": 215.5,
+              "endSec": 216,
               "score": 0.856
             },
             {
               "id": "block-17-w18",
               "word": "do",
-              "startSec": 209,
-              "endSec": 209.12,
+              "startSec": 216,
+              "endSec": 216.12,
               "score": 0.967
             },
             {
               "id": "block-17-w19",
               "word": "cinema",
-              "startSec": 209.12,
-              "endSec": 209.38,
+              "startSec": 216.12,
+              "endSec": 216.38,
               "score": 0.976
             },
             {
               "id": "block-17-w20",
               "word": "de",
-              "startSec": 209.38,
-              "endSec": 209.58,
+              "startSec": 216.38,
+              "endSec": 216.58,
               "score": 0.992
             },
             {
               "id": "block-17-w21",
               "word": "super-heróis,",
-              "startSec": 209.58,
-              "endSec": 210.14,
+              "startSec": 216.58,
+              "endSec": 217.14,
               "score": 0.725
             },
             {
               "id": "block-17-w22",
               "word": "reunindo",
-              "startSec": 210.64,
-              "endSec": 210.92,
+              "startSec": 217.64,
+              "endSec": 217.92,
               "score": 0.961
             },
             {
               "id": "block-17-w23",
               "word": "os",
-              "startSec": 210.92,
-              "endSec": 211.1,
+              "startSec": 217.92,
+              "endSec": 218.1,
               "score": 0.946
             },
             {
               "id": "block-17-w24",
               "word": "Vingadores,",
-              "startSec": 211.1,
-              "endSec": 211.72,
+              "startSec": 218.1,
+              "endSec": 218.72,
               "score": 0.736
             },
             {
               "id": "block-17-w25",
               "word": "os",
-              "startSec": 212.06,
-              "endSec": 212.16,
+              "startSec": 219.06,
+              "endSec": 219.16,
               "score": 0.923
             },
             {
               "id": "block-17-w26",
               "word": "Novos",
-              "startSec": 212.16,
-              "endSec": 212.52,
+              "startSec": 219.16,
+              "endSec": 219.52,
               "score": 0.616
             },
             {
               "id": "block-17-w27",
               "word": "Vingadores,",
-              "startSec": 212.52,
-              "endSec": 213.16,
+              "startSec": 219.52,
+              "endSec": 220.16,
               "score": 0.986
             },
             {
               "id": "block-17-w28",
               "word": "o",
-              "startSec": 213.44,
-              "endSec": 213.52,
+              "startSec": 220.44,
+              "endSec": 220.52,
               "score": 0.947
             },
             {
               "id": "block-17-w29",
               "word": "Quarteto",
-              "startSec": 213.56,
-              "endSec": 213.92,
+              "startSec": 220.56,
+              "endSec": 220.92,
               "score": 0.64
             },
             {
               "id": "block-17-w30",
               "word": "Fantástico",
-              "startSec": 213.92,
-              "endSec": 214.62,
+              "startSec": 220.92,
+              "endSec": 221.62,
               "score": 0.965
             },
             {
               "id": "block-17-w31",
               "word": "e",
-              "startSec": 214.92,
-              "endSec": 215.02,
+              "startSec": 221.92,
+              "endSec": 222.02,
               "score": 0.811
             },
             {
               "id": "block-17-w32",
               "word": "os",
-              "startSec": 215.02,
-              "endSec": 215.18,
+              "startSec": 222.02,
+              "endSec": 222.18,
               "score": 0.925
             },
             {
               "id": "block-17-w33",
               "word": "clássicos",
-              "startSec": 215.36,
-              "endSec": 215.8,
+              "startSec": 222.36,
+              "endSec": 222.8,
               "score": 0.789
             },
             {
               "id": "block-17-w34",
               "word": "X-Men.",
-              "startSec": 215.8,
-              "endSec": 216.7,
+              "startSec": 222.8,
+              "endSec": 223.7,
               "score": 0.755
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 201.87,
-          "displayEndSec": 216.98,
+          "displayStartSec": 208.87,
+          "displayEndSec": 223.98,
           "displayDurSec": 15.11,
-          "startSec": 201.87,
-          "endSec": 216.98,
-          "startRatio": 0.855345,
-          "endRatio": 0.919368,
-          "startSample": 4844880,
-          "endSample": 5207520
+          "startSec": 208.87,
+          "endSec": 223.98,
+          "startRatio": 0.859512,
+          "endRatio": 0.92169,
+          "startSample": 5012880,
+          "endSample": 5375520
         },
         {
           "id": "block-18",
@@ -45247,8 +45248,8 @@
           "text": "Além de funcionar como ponto de convergência para arcos espalhados nos últimos anos, a trama prepara o terreno diretamente para Vingadores: Guerras Secretas , o próximo grande marco da franquia — o que ajuda a explicar por que tanta gente não quis esperar nem algumas horas para ocupar a poltrona do cinema.",
           "charCount": 307,
           "wordCount": 51,
-          "speechStartSec": 217.26,
-          "speechEndSec": 234.92,
+          "speechStartSec": 224.26,
+          "speechEndSec": 241.92,
           "speechDurSec": 17.66,
           "rateChSec": 17.38,
           "confidence": 0.97,
@@ -45256,371 +45257,371 @@
             {
               "id": "block-18-w0",
               "word": "Além",
-              "startSec": 217.26,
-              "endSec": 217.26,
+              "startSec": 224.26,
+              "endSec": 224.26,
               "score": 0
             },
             {
               "id": "block-18-w1",
               "word": "de",
-              "startSec": 217.26,
-              "endSec": 217.42,
+              "startSec": 224.26,
+              "endSec": 224.42,
               "score": 0.998
             },
             {
               "id": "block-18-w2",
               "word": "funcionar",
-              "startSec": 217.42,
-              "endSec": 217.86,
+              "startSec": 224.42,
+              "endSec": 224.86,
               "score": 0.997
             },
             {
               "id": "block-18-w3",
               "word": "como",
-              "startSec": 217.86,
-              "endSec": 218.06,
+              "startSec": 224.86,
+              "endSec": 225.06,
               "score": 0.987
             },
             {
               "id": "block-18-w4",
               "word": "ponto",
-              "startSec": 218.06,
-              "endSec": 218.36,
+              "startSec": 225.06,
+              "endSec": 225.36,
               "score": 0.839
             },
             {
               "id": "block-18-w5",
               "word": "de",
-              "startSec": 218.36,
-              "endSec": 218.62,
+              "startSec": 225.36,
+              "endSec": 225.62,
               "score": 0.999
             },
             {
               "id": "block-18-w6",
               "word": "convergência",
-              "startSec": 218.62,
-              "endSec": 219.26,
+              "startSec": 225.62,
+              "endSec": 226.26,
               "score": 0.953
             },
             {
               "id": "block-18-w7",
               "word": "para",
-              "startSec": 219.36,
-              "endSec": 219.46,
+              "startSec": 226.36,
+              "endSec": 226.46,
               "score": 0.884
             },
             {
               "id": "block-18-w8",
               "word": "arcos",
-              "startSec": 219.46,
-              "endSec": 219.76,
+              "startSec": 226.46,
+              "endSec": 226.76,
               "score": 0.902
             },
             {
               "id": "block-18-w9",
               "word": "espalhados",
-              "startSec": 219.76,
-              "endSec": 220.46,
+              "startSec": 226.76,
+              "endSec": 227.46,
               "score": 0.983
             },
             {
               "id": "block-18-w10",
               "word": "nos",
-              "startSec": 220.46,
-              "endSec": 220.64,
+              "startSec": 227.46,
+              "endSec": 227.64,
               "score": 0.987
             },
             {
               "id": "block-18-w11",
               "word": "últimos",
-              "startSec": 220.64,
-              "endSec": 220.94,
+              "startSec": 227.64,
+              "endSec": 227.94,
               "score": 0.995
             },
             {
               "id": "block-18-w12",
               "word": "anos,",
-              "startSec": 220.94,
-              "endSec": 221.34,
+              "startSec": 227.94,
+              "endSec": 228.34,
               "score": 0.974
             },
             {
               "id": "block-18-w13",
               "word": "a",
-              "startSec": 221.84,
-              "endSec": 221.86,
+              "startSec": 228.84,
+              "endSec": 228.86,
               "score": 0.616
             },
             {
               "id": "block-18-w14",
               "word": "trama",
-              "startSec": 221.94,
-              "endSec": 222.1,
+              "startSec": 228.94,
+              "endSec": 229.1,
               "score": 0.913
             },
             {
               "id": "block-18-w15",
               "word": "prepara",
-              "startSec": 222.1,
-              "endSec": 222.66,
+              "startSec": 229.1,
+              "endSec": 229.66,
               "score": 0.971
             },
             {
               "id": "block-18-w16",
               "word": "o",
-              "startSec": 222.66,
-              "endSec": 222.74,
+              "startSec": 229.66,
+              "endSec": 229.74,
               "score": 0.822
             },
             {
               "id": "block-18-w17",
               "word": "terreno",
-              "startSec": 222.74,
-              "endSec": 223.12,
+              "startSec": 229.74,
+              "endSec": 230.12,
               "score": 0.967
             },
             {
               "id": "block-18-w18",
               "word": "diretamente",
-              "startSec": 223.12,
-              "endSec": 223.88,
+              "startSec": 230.12,
+              "endSec": 230.88,
               "score": 0.953
             },
             {
               "id": "block-18-w19",
               "word": "para",
-              "startSec": 223.88,
-              "endSec": 224.24,
+              "startSec": 230.88,
+              "endSec": 231.24,
               "score": 0.968
             },
             {
               "id": "block-18-w20",
               "word": "Vingadores:",
-              "startSec": 224.24,
-              "endSec": 225.44,
+              "startSec": 231.24,
+              "endSec": 232.44,
               "score": 0.451
             },
             {
               "id": "block-18-w21",
               "word": "Guerras",
-              "startSec": 225.56,
-              "endSec": 225.72,
+              "startSec": 232.56,
+              "endSec": 232.72,
               "score": 0.471
             },
             {
               "id": "block-18-w22",
               "word": "Secretas,",
-              "startSec": 225.72,
-              "endSec": 226.12,
+              "startSec": 232.72,
+              "endSec": 233.12,
               "score": 0.597
             },
             {
               "id": "block-18-w23",
               "word": "o",
-              "startSec": 226.74,
-              "endSec": 226.76,
+              "startSec": 233.74,
+              "endSec": 233.76,
               "score": 0.799
             },
             {
               "id": "block-18-w24",
               "word": "próximo",
-              "startSec": 226.76,
-              "endSec": 227.26,
+              "startSec": 233.76,
+              "endSec": 234.26,
               "score": 0.975
             },
             {
               "id": "block-18-w25",
               "word": "grande",
-              "startSec": 227.26,
-              "endSec": 227.66,
+              "startSec": 234.26,
+              "endSec": 234.66,
               "score": 0.513
             },
             {
               "id": "block-18-w26",
               "word": "marco",
-              "startSec": 227.66,
-              "endSec": 228.18,
+              "startSec": 234.66,
+              "endSec": 235.18,
               "score": 0.794
             },
             {
               "id": "block-18-w27",
               "word": "da",
-              "startSec": 228.18,
-              "endSec": 228.3,
+              "startSec": 235.18,
+              "endSec": 235.3,
               "score": 0.997
             },
             {
               "id": "block-18-w28",
               "word": "franquia",
-              "startSec": 228.3,
-              "endSec": 228.78,
+              "startSec": 235.3,
+              "endSec": 235.78,
               "score": 0.93
             },
             {
               "id": "block-18-w29",
               "word": "—",
-              "startSec": 228.78,
-              "endSec": 229.18,
+              "startSec": 235.78,
+              "endSec": 236.18,
               "score": 0.006
             },
             {
               "id": "block-18-w30",
               "word": "o",
-              "startSec": 229.18,
-              "endSec": 229.28,
+              "startSec": 236.18,
+              "endSec": 236.28,
               "score": 0.862
             },
             {
               "id": "block-18-w31",
               "word": "que",
-              "startSec": 229.28,
-              "endSec": 229.4,
+              "startSec": 236.28,
+              "endSec": 236.4,
               "score": 0.999
             },
             {
               "id": "block-18-w32",
               "word": "ajuda",
-              "startSec": 229.4,
-              "endSec": 229.62,
+              "startSec": 236.4,
+              "endSec": 236.62,
               "score": 0.994
             },
             {
               "id": "block-18-w33",
               "word": "a",
-              "startSec": 229.62,
-              "endSec": 229.76,
+              "startSec": 236.62,
+              "endSec": 236.76,
               "score": 0.992
             },
             {
               "id": "block-18-w34",
               "word": "explicar",
-              "startSec": 229.76,
-              "endSec": 230.06,
+              "startSec": 236.76,
+              "endSec": 237.06,
               "score": 0.994
             },
             {
               "id": "block-18-w35",
               "word": "por",
-              "startSec": 230.06,
-              "endSec": 230.36,
+              "startSec": 237.06,
+              "endSec": 237.36,
               "score": 0.265
             },
             {
               "id": "block-18-w36",
               "word": "que",
-              "startSec": 230.5,
-              "endSec": 230.6,
+              "startSec": 237.5,
+              "endSec": 237.6,
               "score": 0.933
             },
             {
               "id": "block-18-w37",
               "word": "tanta",
-              "startSec": 230.6,
-              "endSec": 231,
+              "startSec": 237.6,
+              "endSec": 238,
               "score": 0.986
             },
             {
               "id": "block-18-w38",
               "word": "gente",
-              "startSec": 231,
-              "endSec": 231.32,
+              "startSec": 238,
+              "endSec": 238.32,
               "score": 0.99
             },
             {
               "id": "block-18-w39",
               "word": "não",
-              "startSec": 231.32,
-              "endSec": 231.56,
+              "startSec": 238.32,
+              "endSec": 238.56,
               "score": 0.971
             },
             {
               "id": "block-18-w40",
               "word": "quis",
-              "startSec": 231.56,
-              "endSec": 231.74,
+              "startSec": 238.56,
+              "endSec": 238.74,
               "score": 0.749
             },
             {
               "id": "block-18-w41",
               "word": "esperar",
-              "startSec": 231.74,
-              "endSec": 232.12,
+              "startSec": 238.74,
+              "endSec": 239.12,
               "score": 0.996
             },
             {
               "id": "block-18-w42",
               "word": "nem",
-              "startSec": 232.12,
-              "endSec": 232.42,
+              "startSec": 239.12,
+              "endSec": 239.42,
               "score": 0.278
             },
             {
               "id": "block-18-w43",
               "word": "algumas",
-              "startSec": 232.42,
-              "endSec": 232.9,
+              "startSec": 239.42,
+              "endSec": 239.9,
               "score": 0.974
             },
             {
               "id": "block-18-w44",
               "word": "horas",
-              "startSec": 232.9,
-              "endSec": 233.32,
+              "startSec": 239.9,
+              "endSec": 240.32,
               "score": 0.991
             },
             {
               "id": "block-18-w45",
               "word": "para",
-              "startSec": 233.32,
-              "endSec": 233.52,
+              "startSec": 240.32,
+              "endSec": 240.52,
               "score": 0.883
             },
             {
               "id": "block-18-w46",
               "word": "ocupar",
-              "startSec": 233.52,
-              "endSec": 233.92,
+              "startSec": 240.52,
+              "endSec": 240.92,
               "score": 0.965
             },
             {
               "id": "block-18-w47",
               "word": "a",
-              "startSec": 233.92,
-              "endSec": 234,
+              "startSec": 240.92,
+              "endSec": 241,
               "score": 0.518
             },
             {
               "id": "block-18-w48",
               "word": "poltrona",
-              "startSec": 234,
-              "endSec": 234.38,
+              "startSec": 241,
+              "endSec": 241.38,
               "score": 0.766
             },
             {
               "id": "block-18-w49",
               "word": "do",
-              "startSec": 234.38,
-              "endSec": 234.48,
+              "startSec": 241.38,
+              "endSec": 241.48,
               "score": 0.988
             },
             {
               "id": "block-18-w50",
               "word": "cinema.",
-              "startSec": 234.48,
-              "endSec": 234.92,
+              "startSec": 241.48,
+              "endSec": 241.92,
               "score": 0.95
             }
           ],
           "alignmentMethod": "measured-acoustic",
-          "displayStartSec": 216.98,
-          "displayEndSec": 236.01,
+          "displayStartSec": 223.98,
+          "displayEndSec": 243.01,
           "displayDurSec": 19.03,
-          "startSec": 216.98,
-          "endSec": 236.01,
-          "startRatio": 0.919368,
+          "startSec": 223.98,
+          "endSec": 243.01,
+          "startRatio": 0.92169,
           "endRatio": 1,
-          "startSample": 5207520,
-          "endSample": 5664240
+          "startSample": 5375520,
+          "endSample": 5832240
         }
       ],
       "summary": {

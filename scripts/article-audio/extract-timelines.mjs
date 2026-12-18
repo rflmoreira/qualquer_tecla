@@ -237,9 +237,13 @@ export function validateTimelinesIntegrity(timelines, articles, options = {}) {
             continue;
         }
 
-        // Validação de fronteiras globais
-        if (tl.blocks[0].displayStartSec !== 0.0) {
-            issues.push(`${slug}: bloco inicial deve ter displayStartSec = 0.0s (obtido: ${tl.blocks[0].displayStartSec})`);
+        // Validação de fronteiras globais, permitindo uma abertura sem fala.
+        const narrationOffsetSec = Number.isFinite(tl.narrationOffsetSec) ? tl.narrationOffsetSec : 0.0;
+        if (narrationOffsetSec < 0 || narrationOffsetSec >= tl.durationSec) {
+            issues.push(`${slug}: narrationOffsetSec inválido (${narrationOffsetSec}s)`);
+        }
+        if (tl.blocks[0].displayStartSec !== narrationOffsetSec) {
+            issues.push(`${slug}: bloco inicial deve começar em narrationOffsetSec (${narrationOffsetSec}s, obtido: ${tl.blocks[0].displayStartSec})`);
         }
         if (Math.abs(tl.blocks[nBlocks - 1].displayEndSec - tl.durationSec) > 0.05) {
             issues.push(`${slug}: último bloco deve terminar na duração total (${tl.durationSec}s, obtido: ${tl.blocks[nBlocks - 1].displayEndSec}s)`);

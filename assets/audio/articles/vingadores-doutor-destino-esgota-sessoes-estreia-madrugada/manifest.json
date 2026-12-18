@@ -7,12 +7,12 @@
   "styleDirectiveHash": "cf034ca6e0162a3a443ffc58d0e260f7eb3d8b21909b861197113cc35a8f97f6",
   "summaryWavSha256": "81cba3a6c26a1a345eee7ea384a95cf365d8433aac247a15984987f4d105c4a7",
   "summaryBytes": 1555244,
-  "fullWavSha256": "09438f213617757d18afd239b47bc031e1e3f8f99e6cbc33c276e57190d3f111",
-  "fullBytes": 11328524,
+  "fullWavSha256": "ff47bfb6dc87c62a33b0e08292ce0ee51c6205ccceb85d8487b531bc3bacb023",
+  "fullBytes": 11664524,
   "profile": "podcast-studio",
   "pipeline": "podcast-studio",
-  "integratedLufs": -18.085697411001377,
-  "truePeakDbtp": -1.256397439141429,
+  "integratedLufs": -18.11,
+  "truePeakDbtp": -1.25,
   "callCount": 5,
   "blocks": [
     {

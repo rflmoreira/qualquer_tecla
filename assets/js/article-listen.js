@@ -526,9 +526,11 @@
                                 b.alignmentMethod = 'interpolated-acoustic';
                             }
                         }
-                        blocks[0].startRatio = 0.0;
-                        blocks[0].displayStartSec = 0.0;
-                        blocks[0].startSec = 0.0;
+                        if (!(Number.isFinite(timelineData.narrationOffsetSec) && timelineData.narrationOffsetSec > 0)) {
+                            blocks[0].startRatio = 0.0;
+                            blocks[0].displayStartSec = 0.0;
+                            blocks[0].startSec = 0.0;
+                        }
                         blocks[blocks.length - 1].endRatio = 1.0;
                     } else {
                         // Fallback heurístico somente se não houver casamento suficiente
@@ -629,8 +631,6 @@
             if (!target) {
                 if (r >= 1) {
                     target = blocks[blocks.length - 1];
-                } else if (r <= 0) {
-                    target = blocks[0];
                 } else {
                     for (let i = 0; i < blocks.length; i++) {
                         const b = blocks[i];
@@ -640,6 +640,14 @@
                         }
                     }
                 }
+            }
+
+            if (!target && blocks.length > 0 && r < blocks[0].startRatio) {
+                if (activeEl) {
+                    activeEl.classList.remove('iara-highlight-current');
+                    activeEl = null;
+                }
+                return;
             }
 
             if (!target) target = blocks[0];

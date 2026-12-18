@@ -43,6 +43,7 @@ export function validateBaselineHomologated(rootDir = '.') {
         assert.equal(live.sampleRate, snap.sampleRate);
         assert.equal(live.totalSamples, snap.totalSamples);
         assert.equal(live.durationSec, snap.durationSec);
+        assert.equal(live.narrationOffsetSec, snap.narrationOffsetSec);
         assert.equal(live.alignmentMethod, snap.alignmentMethod);
         assert.equal(live.blockCount, snap.blockCount);
         assert.equal(live.totalWords, snap.totalWords);
