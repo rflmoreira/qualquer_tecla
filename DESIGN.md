@@ -4,7 +4,6 @@ description: Portal editorial independente de cultura digital, tecnologia, IA, g
 colors:
   mustard-primary: "#d4af37"
   mustard-hover: "#b8962e"
-  mustard-ink-aa: "#7c6216"
   obsidian-chrome: "#0c0c0c"
   obsidian-hover: "#1a1a1a"
   dark-canvas: "#141414"
@@ -128,12 +127,12 @@ components:
 
 O sistema visual do Qualquer Tecla combina a autoridade de uma publicação editorial independente com a materialidade discreta de hardware e cultura digital contemporânea — sintetizada no keycap 3D `QT`, nas marcas d'água verticais em escala monumental e no contraste cirúrgico entre superfícies neutras profundas e o mostarda editorial. A interface evita tanto o minimalismo estéril de SaaS genérico quanto o excesso decorativo: o protagonismo pertence à manchete em serifa, à fotografia editorial e ao ritmo da leitura.
 
-O chrome estrutural da marca (masthead e rodapé) permanece escuro e tátil nos dois temas, ancorando a identidade enquanto o canvas central alterna com precisão entre o modo escuro padrão (grafite profundo com pontilhado sutil) e o modo claro gelo (off-white neutro, nunca branco puro).
+O chrome estrutural da marca (masthead, subnav, gaveta de navegação mobile, painéis utilitários e rodapé) permanece escuro e tátil nos dois temas, ancorando a identidade enquanto o canvas editorial alterna entre o modo escuro padrão (grafite profundo com pontilhado sutil) e o modo claro gelo (off-white neutro, nunca branco puro). No modo claro, hero, cards e leitura continuam sobre superfícies claras; navegação secundária, sidebar, newsletter, busca, comentários e painéis de consentimento/doação usam o mesmo chrome escuro do modo escuro.
 
 **Key Characteristics:**
 - Hierarquia editorial ancorada em **Noticia Text** para títulos e leitura longa, separada com rigor de **system-ui** para metadados, navegação e controles.
 - Uso disciplinado de **Bricolage Grotesque** (lockup e marcas d'água) e **Genos** (rodapé técnico e faixa massiva), nunca espalhados pela UI operacional.
-- Mostarda `#d4af37` / `#b8962e` reservado para identidade, badges de editoria, foco e ações-chave — nunca diluído em gradientes decorativos ou halos artificiais.
+- Mostarda `#d4af37` / `#b8962e` reservado para identidade, badges de editoria, preenchimentos e ações-chave — nunca diluído em gradientes decorativos ou halos artificiais.
 - Superfícies editorialmente planas, com elevação reservada apenas a elementos flutuantes reais (menus, consentimento, painéis e players).
 
 ## Colors
@@ -141,9 +140,9 @@ O chrome estrutural da marca (masthead e rodapé) permanece escuro e tátil nos 
 Paleta de alto contraste baseada em grafites neutros (no dark) e gelo mineral (no light), pontuada pelo par mostarda oficial da marca e por estados semânticos independentes.
 
 ### Primary
-- **Mostarda Editorial** (`#d4af37` / `--brand-mustard`): cor principal da marca, badges de editoria, botão primário `.btn-gold`, destaque de seleção `::selection`, indicador de foco e faixa massiva do rodapé.
+- **Mostarda Editorial** (`#d4af37` / `--brand-mustard`): cor principal da marca, badges de editoria, botão primário `.btn-gold`, destaque de seleção `::selection`, foco no tema escuro e faixa massiva do rodapé.
 - **Mostarda Interação** (`#b8962e` / `--brand-mustard-hover`): estado hover/active de botões primários, badges em foco e elementos de interação.
-- **Mostarda Tinta AA** (`#7c6216` / `--brand-mustard-ink-aa`): derivação escura da mesma família mostarda usada exclusivamente para textos, links, ícones funcionais e anéis de foco sobre superfícies claras (`≥ 4,9:1` nas superfícies claras verificadas, WCAG 2.2 AA).
+- **Foreground funcional** (`--brand-accent-ink` / `--brand-accent-ink-hover`): mostarda canônica em superfícies escuras; em superfícies claras usa `--text-primary` para texto, links, ícones funcionais e foco. No modo claro, painéis de chrome escuro recuperam o acento mostarda; sem criar um tom oliva intermediário.
 
 ### Neutral
 - **Obsidiana Chrome** (`#0c0c0c` / `--qualquer-tecla-black`): masthead, rodapé, sidebar escura e tinta escura sobre fundos mostarda.
@@ -156,9 +155,9 @@ Paleta de alto contraste baseada em grafites neutros (no dark) e gelo mineral (n
 - **Erro / Alerta crítico**: `#b42318` (light) / `#f17b86` (dark).
 
 ### Named Rules
-**The Mustard Restraint Rule.** Use `#d4af37` e `#b8962e` com propósito editorial — marca, badges de categoria, CTAs primários, foco e interações. Em textos pequenos sobre superfícies claras (`#f2f2f3`/`#fbfbfc`), priorize tinta escura de alto contraste (≥ 4,5:1) mantendo o mostarda em sublinhados, bordas ou preenchimentos com texto `#0c0c0c`.
+**The Mustard Restraint Rule.** Use `#d4af37` e `#b8962e` com propósito editorial — marca, badges de categoria, CTAs primários e preenchimentos. Em textos, ícones funcionais e foco sobre superfícies claras (`#f2f2f3`/`#fbfbfc`), use a tinta neutra existente (`--text-primary`); em chrome escuro, a mostarda canônica permanece como foreground funcional. Não escureça a mostarda para criar uma cor de foreground.
 
-**The Permanent Dark Chrome Rule.** O masthead público e o rodapé `.qt-site-footer` mantêm fundo escuro nos dois temas, garantindo estabilidade de marca na transição claro/escuro.
+**The Permanent Dark Chrome Rule.** Masthead, subnav, gaveta `.mobile-menu-offcanvas--nav`, sidebar/newsletter, busca, comentários, consentimento/doação e rodapé mantêm superfícies escuras nos dois temas. O modo claro preserva o canvas editorial gelo e aplica mostarda funcional somente dentro desse chrome escuro.
 
 ## Typography
 
@@ -202,13 +201,18 @@ A linguagem base do Qualquer Tecla é **editorial plana** (`.shadow`, `.shadow-s
 
 ## Components
 
-- **Botão Primário (`.btn-gold`)**: ação editorial em caixa alta com preenchimento `#d4af37`, texto `#0c0c0c`, raio `0.3125rem`, padding `0.6rem 1.2rem`; hover/active em `#b8962e` mantendo texto `#0c0c0c`; foco com anel mostarda visível.
-- **Botão Secundário (`.btn-outline-gold`)**: ação secundária contornada; no dark usa texto e borda `#d4af37` (hover preenche `#d4af37` com texto `#0c0c0c`); no light usa texto/borda de alto contraste `#0c0c0c` e preenche `#b8962e` no hover/active.
+- **Botão Primário (`.btn-gold`)**: ação editorial em caixa alta com preenchimento `#d4af37`, texto `#0c0c0c`, raio `0.3125rem`, padding `0.6rem 1.2rem`; hover/active em `#b8962e` mantendo texto `#0c0c0c`; foco mostarda no tema escuro e neutro no claro.
+- **Botão Secundário (`.btn-outline-gold`)**: ação secundária contornada; usa mostarda sobre chrome escuro e tinta neutra sobre canvas claro. A chamada de comentários do artigo mantém o contorno mostarda transparente nos dois temas; hover/active preenche `#b8962e` com texto `#0c0c0c`.
+- **Ações do artigo (`.article-meta-action`)**: ações de ouvir, comentar e compartilhar usam o mesmo acento mostarda em hover, foco visível, cópia e reprodução nos dois temas; o anel de foco se adapta ao contraste de cada tema.
+- **Ícones de fontes e redes do autor**: o ícone de fonte mantém mostarda; os ícones sociais do autor usam a cor da superfície em repouso e mostarda apenas no hover.
+- **Fonte e denúncia do artigo**: links ficam neutros em repouso e no foco; mostarda apenas no hover, com anel de foco visível adaptado ao tema. O botão de expansão mantém o acento mostarda nos estados definidos.
 - **Badge de Editoria (`.category-badge`)**: etiqueta editorial compacta (`0.6875rem`, peso `600`, tracking `0.08em`), fundo `#d4af37`, texto `#0c0c0c`, raio `0.2rem`, padding `0.18rem 0.5rem`; transiciona para `#b8962e` no hover do card.
 - **Card Editorial (`.editorial-card`)**: transparente, sem borda externa nem sombra, com imagem em proporção fixa `16 / 10` (`--radius-sm`, borda `var(--border-subtle)`), badge de editoria, título em Noticia Text, resumo com `text-wrap: pretty` e metadados tabulares.
-- **Navegação & Masthead (`.main-header-masthead` + `.main-header-subnav`)**: faixa superior escura com keycap 3D centralizado, ação de newsletter e busca; subnav editorial em vidro fosco (`--chrome-glass-bg`, `blur(6px)`) com links em caixa alta e dropdowns de subeditorias.
-- **Subeditorias (`.category-subnav-list`)**: faixa horizontal flexível de links táteis para refinar a leitura dentro de uma editoria, com área de clique confortável e destaque mostarda no hover/foco.
-- **Iara (Launcher, Painel, Resumo e Player)**: orbe flutuante + painel dedicado + player de áudio sincronizado com destaque de leitura ao vivo; cartões de resumo com borda completa sutil e superfície elevada sem `side-tab`.
+- **Navegação & Masthead (`.main-header-masthead` + `.main-header-subnav`)**: faixa superior escura com keycap 3D centralizado, ação de newsletter e busca; subnav editorial em vidro escuro (`--chrome-glass-bg`, `blur(6px)`) nos dois temas, com links em caixa alta e dropdowns de subeditorias.
+- **Gaveta mobile (`.mobile-menu-offcanvas--nav`)**: chrome escuro permanente nos dois temas, com links claros e acentos mostarda; o botão de comentários usa preenchimento mostarda e tinta escura no tema claro para preservar contraste.
+- **Painéis utilitários (`.sidebar-panel`, `.newsletter-box`, `.search-container`, `.comments-offcanvas`, `.consent-panel`, `.pix-modal`)**: superfícies escuras compartilhadas entre os temas, com texto claro, controles de formulário escuros e estados funcionais mostarda; o hero mantém seu tratamento claro no modo claro.
+- **Subeditorias (`.category-subnav-list`)**: faixa horizontal flexível de links táteis para refinar a leitura dentro de uma editoria; hover/foco usa mostarda no tema escuro e tinta neutra no claro para preservar contraste.
+- **Iara (Launcher, Painel, Resumo e Player)**: orbe flutuante + painel dedicado + player de áudio sincronizado com destaque de leitura ao vivo; “Gravando áudio” e hover do botão fechar mantêm o mostarda nos dois temas; cartões de resumo com borda completa sutil e superfície elevada sem `side-tab`.
 - **Painel Admin (`.admin-shell`, `.admin-sidebar`, `.dashboard-panel`)**: densidade operacional limpa compartilhando os mesmos tokens de cor, foco e tipografia (`.admin-action--primary`, `.sidebar-link.active` sólido em `#d4af37` com texto `#0c0c0c`, KPIs em `tabular-nums`).
 
 ## Do's and Don'ts

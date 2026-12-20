@@ -37,7 +37,7 @@
     --admin-sb-fg-soft: color-mix(in srgb, var(--admin-sb-fg) 62%, transparent);
     --admin-sb-border: var(--border-muted);
     --admin-sb-hover-bg: color-mix(in srgb, #0c0c0c 4.5%, transparent);
-    --admin-sb-hover-fg: var(--brand-mustard-ink-aa);
+    --admin-sb-hover-fg: var(--brand-accent-ink);
     --admin-sb-active-bg: var(--brand-mustard, var(--qualquer-tecla-gold-bright));
     --admin-sb-active-fg: var(--qualquer-tecla-black);
     --admin-sb-user-bg: color-mix(in srgb, var(--surface) 55%, transparent);
@@ -45,7 +45,7 @@
     --admin-sb-avatar-bg: var(--surface-muted);
     --admin-sb-shadow: 1px 0 0 var(--border-muted);
     --admin-sb-panel-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
-    --admin-sb-focus-ring: var(--brand-mustard-ink-aa);
+    --admin-sb-focus-ring: var(--brand-accent-ink);
 
     width: var(--admin-sidebar-width);
     background: var(--admin-sb-bg);
@@ -247,7 +247,7 @@
 [data-theme='light'] .article-advanced-toggle:focus-visible .ph,
 [data-theme='light'] .dashboard-panel-link:focus-visible,
 [data-theme='light'] .dashboard-page .dashboard-feed-actions .admin-btn-icon:focus-visible {
-    color: var(--brand-mustard-ink-aa);
+    color: var(--brand-accent-ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -267,13 +267,13 @@
     [data-theme='light'] .dashboard-panel-link:hover,
     [data-theme='light'] .dashboard-feed-title-link:hover,
     [data-theme='light'] .dashboard-page .dashboard-feed-actions .admin-btn-icon:hover {
-        color: var(--brand-mustard-ink-aa);
+        color: var(--brand-accent-ink);
     }
 }
 
 [data-theme='light'] .admin-page {
-    --bs-link-color: var(--brand-mustard-ink-aa);
-    --bs-link-hover-color: var(--brand-mustard-ink-aa-hover);
+    --bs-link-color: var(--brand-accent-ink);
+    --bs-link-hover-color: var(--brand-accent-ink-hover);
 }
 
 [data-theme='light'] .admin-page .form-select {
@@ -339,7 +339,7 @@
 
 .admin-sidebar-toggle:hover,
 .admin-sidebar-toggle:focus-visible {
-    color: var(--brand-mustard);
+    color: var(--brand-accent-ink);
     opacity: 1;
     outline: none;
     background: transparent;
@@ -347,7 +347,7 @@
 }
 
 .admin-sidebar-toggle:focus-visible {
-    outline: 2px solid var(--brand-mustard);
+    outline: 2px solid var(--admin-sb-focus-ring);
     outline-offset: 2px;
 }
 
@@ -664,7 +664,7 @@
 @media (hover: hover) and (pointer: fine) {
     .admin-theme-setting .admin-action:hover {
         border-color: var(--brand-mustard);
-        color: var(--qualquer-tecla-gold);
+        color: var(--brand-accent-ink);
     }
 }
 
@@ -1341,7 +1341,7 @@ body.login-bg-modal-open {
 .login-bg-panel-close:focus-visible,
 .admin-modal-close:focus-visible,
 .auto-fill-banner-close:focus-visible {
-    outline: 2px solid var(--brand-mustard);
+    outline: var(--admin-focus-ring);
     outline-offset: 2px;
 }
 
@@ -2340,7 +2340,7 @@ body.login-bg-modal-open {
     --admin-control-height: 2.15rem;
     --admin-gap-field: 1.15rem;
     --admin-gap-section: 1.75rem;
-    --admin-focus-ring: 2px solid var(--qualquer-tecla-gold);
+    --admin-focus-ring: 2px solid var(--focus-ring-color);
     --admin-focus-offset: 2px;
     --admin-elevated-shadow: 0 1px 0 color-mix(in srgb, #fff 35%, transparent),
         0 2px 8px rgba(0, 0, 0, 0.04),
@@ -5006,7 +5006,7 @@ body.login-bg-modal-open {
 
 .auto-fill-banner > .ph-sparkle,
 .auto-fill-banner-sparkle > .ph-sparkle {
-    color: var(--qualquer-tecla-gold);
+    color: var(--brand-accent-ink);
     font-size: 1.35rem;
     flex-shrink: 0;
     margin-top: 0.1rem;
@@ -5338,7 +5338,7 @@ body.article-editor-page.modal-open {
 }
 
 .article-editor-header-note > .ph-sparkle {
-    color: var(--qualquer-tecla-gold);
+    color: var(--brand-accent-ink);
     font-size: var(--text-ui-md);
     flex-shrink: 0;
     margin-top: 0.1rem;
@@ -5706,7 +5706,7 @@ body.article-editor-page.modal-open {
 }
 
 .article-ai-summary-field #aiSummaryGenerateBtn .ph-sparkle {
-    color: var(--qualquer-tecla-gold);
+    color: var(--brand-accent-ink);
 }
 
 .article-ai-summary-field #aiSummaryStatus {
@@ -5722,7 +5722,7 @@ body.article-editor-page.modal-open {
 }
 
 .article-audio-field #articleAudioGenerateBtn .ph-waveform {
-    color: var(--qualquer-tecla-gold);
+    color: var(--brand-accent-ink);
 }
 
 .article-audio-field #articleAudioStatus.is-error {
@@ -5744,7 +5744,7 @@ body.article-editor-page.modal-open {
 }
 
 .field-required-mark {
-    color: var(--qualquer-tecla-gold);
+    color: var(--brand-accent-ink);
     font-weight: 700;
 }
 
@@ -6127,8 +6127,8 @@ body.article-editor-page.modal-open {
     align-items: center;
     justify-content: center;
     background: var(--surface-muted);
-    color: var(--qualquer-tecla-gold);
-    border: 1px solid var(--brand-mustard);
+    color: var(--brand-accent-ink);
+    border: 1px solid var(--brand-accent-ink);
 }
 
 .import-md-dropzone-glyph i {
@@ -6177,7 +6177,7 @@ body.article-editor-page.modal-open {
 
 .import-md-dropzone-loading .ph-spinner {
     font-size: 1.25rem;
-    color: var(--qualquer-tecla-gold);
+    color: var(--brand-accent-ink);
     flex-shrink: 0;
     line-height: var(--leading-none);
     animation: admin-spin 0.8s linear infinite;
@@ -6227,8 +6227,8 @@ body.article-editor-page.modal-open {
     justify-content: center;
     flex-shrink: 0;
     background: var(--surface-muted);
-    color: var(--qualquer-tecla-gold);
-    border: 1px solid var(--brand-mustard);
+    color: var(--brand-accent-ink);
+    border: 1px solid var(--brand-accent-ink);
 }
 
 .import-md-file-icon i {
@@ -6313,7 +6313,7 @@ body.article-editor-page.modal-open {
 }
 
 .import-preview-header-label i {
-    color: var(--qualquer-tecla-gold);
+    color: var(--brand-accent-ink);
     font-size: var(--text-ui-md);
 }
 
@@ -7128,7 +7128,7 @@ body.article-editor-page.modal-open {
     font-weight: 700;
     letter-spacing: var(--font-kicker-tracking);
     text-transform: uppercase;
-    color: var(--qualquer-tecla-gold);
+    color: var(--brand-accent-ink);
 }
 
 .dashboard-title {
@@ -7430,7 +7430,7 @@ body.article-editor-page.modal-open {
 }
 
 .dashboard-metric-link {
-    color: var(--qualquer-tecla-gold);
+    color: var(--brand-accent-ink);
     text-decoration: none;
     font-weight: 600;
 }

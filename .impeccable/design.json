@@ -16,12 +16,6 @@
         "canonical": "#b8962e",
         "tonalRamp": ["#261f08", "#443710", "#665218", "#896e21", "#b8962e", "#cca93f", "#e1c774", "#f5ebd0"]
       },
-      "mustard-ink-aa": {
-        "role": "primary",
-        "displayName": "Mostarda Tinta AA",
-        "canonical": "#7c6216",
-        "tonalRamp": ["#221a05", "#3a2d0a", "#5e490e", "#7c6216", "#9c7e26", "#b8962e", "#d4af37", "#f5ebd0"]
-      },
       "obsidian-chrome": {
         "role": "neutral",
         "displayName": "Obsidiana Chrome",
@@ -85,7 +79,7 @@
     {
       "name": "Secondary Outline Button",
       "kind": "button",
-      "description": "Ação secundária editorial adaptada ao contraste de cada tema.",
+      "description": "Ação secundária editorial adaptada ao contraste da superfície: mostarda no chrome escuro, tinta neutra no canvas claro.",
       "html": "<button class=\"ds-btn-outline\" type=\"button\">Carregar mais notícias</button>",
       "css": ".ds-btn-outline{background:transparent;color:var(--brand-mustard,#d4af37);border:1px solid var(--brand-mustard,#d4af37);border-radius:var(--radius-sm,0.3125rem);padding:0.6rem 1.2rem;font:600 0.8rem/1.25 var(--font-ui,system-ui,sans-serif);text-transform:uppercase;letter-spacing:0.05em;cursor:pointer;transition:background-color 0.2s,color 0.2s,border-color 0.2s}.ds-btn-outline:hover,.ds-btn-outline:active{background:var(--brand-mustard,#d4af37);color:var(--qualquer-tecla-black,#0c0c0c)}.ds-btn-outline:focus-visible{outline:2px solid var(--brand-mustard,#d4af37);outline-offset:2px}"
     },
@@ -122,22 +116,22 @@
   ],
   "narrative": {
     "northStar": "A Redação Tátil",
-    "overview": "O sistema visual do Qualquer Tecla combina a autoridade de uma publicação editorial independente com a materialidade discreta de hardware e cultura digital contemporânea — sintetizada no keycap 3D `QT`, nas marcas d'água verticais em escala monumental e no contraste cirúrgico entre superfícies neutras profundas e o mostarda editorial. A interface evita tanto o minimalismo estéril de SaaS genérico quanto o excesso decorativo: o protagonismo pertence à manchete em serifa, à fotografia editorial e ao ritmo da leitura.\n\nO chrome estrutural da marca (masthead e rodapé) permanece escuro e tátil nos dois temas, ancorando a identidade enquanto o canvas central alterna com precisão entre o modo escuro padrão (grafite profundo com pontilhado sutil) e o modo claro gelo (off-white neutro, nunca branco puro).",
+    "overview": "O sistema visual do Qualquer Tecla combina a autoridade de uma publicação editorial independente com a materialidade discreta de hardware e cultura digital contemporânea — sintetizada no keycap 3D `QT`, nas marcas d'água verticais em escala monumental e no contraste cirúrgico entre superfícies neutras profundas e o mostarda editorial. A interface evita tanto o minimalismo estéril de SaaS genérico quanto o excesso decorativo: o protagonismo pertence à manchete em serifa, à fotografia editorial e ao ritmo da leitura.\n\nO chrome estrutural da marca (masthead, subnav, gaveta mobile, painéis utilitários e rodapé) permanece escuro e tátil nos dois temas. O modo claro preserva o canvas editorial gelo para hero, cards e leitura, enquanto sidebar, newsletter, busca, comentários e painéis de consentimento/doação compartilham o chrome escuro do modo escuro.",
     "keyCharacteristics": [
       "Hierarquia editorial ancorada em Noticia Text para títulos e leitura longa, separada com rigor de system-ui para metadados, navegação e controles.",
       "Uso disciplinado de Bricolage Grotesque (lockup e marcas d'água) e Genos (rodapé técnico e faixa massiva), nunca espalhados pela UI operacional.",
-      "Mostarda #d4af37 / #b8962e reservado para identidade, badges de editoria, foco e ações-chave — nunca diluído em gradientes decorativos ou halos artificiais.",
+      "Mostarda #d4af37 / #b8962e reservado para identidade, badges de editoria, preenchimentos e ações-chave — nunca diluído em gradientes decorativos ou halos artificiais.",
       "Superfícies editorialmente planas, com elevação reservada apenas a elementos flutuantes reais (menus, consentimento, painéis e players)."
     ],
     "rules": [
       {
         "name": "The Mustard Restraint Rule",
-        "body": "Use #d4af37 e #b8962e com propósito editorial — marca, badges de categoria, CTAs primários, foco e interações. Em textos pequenos sobre superfícies claras (#f2f2f3/#fbfbfc), priorize tinta escura de alto contraste (≥ 4,5:1) mantendo o mostarda em sublinhados, bordas ou preenchimentos com texto #0c0c0c.",
+        "body": "Use #d4af37 e #b8962e com propósito editorial — marca, badges de categoria, CTAs primários e preenchimentos. Em superfícies claras (#f2f2f3/#fbfbfc), use a tinta neutra existente (--text-primary); em chrome escuro, inclusive no modo claro, a mostarda canônica permanece como foreground funcional. Não escureça a mostarda para criar uma cor de foreground.",
         "section": "colors"
       },
       {
         "name": "The Permanent Dark Chrome Rule",
-        "body": "O masthead público e o rodapé .qt-site-footer mantêm fundo escuro nos dois temas, garantindo estabilidade de marca na transição claro/escuro.",
+        "body": "Masthead, subnav, gaveta .mobile-menu-offcanvas--nav, sidebar/newsletter, busca, comentários, consentimento/doação e rodapé mantêm superfícies escuras nos dois temas. O modo claro preserva o canvas editorial gelo e aplica mostarda funcional somente dentro desse chrome escuro.",
         "section": "colors"
       },
       {
