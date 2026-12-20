@@ -166,7 +166,7 @@ export function renderNoticiaHtml(htmlTemplate, rawSlug) {
         return {
             html: insertBeforeHeadClose(base, head),
             status: 200,
-            cacheControl: 'public, max-age=120',
+            cacheControl: 'no-store, max-age=0, must-revalidate',
             found: false
         };
     }
@@ -180,7 +180,7 @@ export function renderNoticiaHtml(htmlTemplate, rawSlug) {
         return {
             html: insertBeforeHeadClose(base, head),
             status: 404,
-            cacheControl: 'public, max-age=60',
+            cacheControl: 'no-store, max-age=0, must-revalidate',
             found: false
         };
     }
@@ -194,7 +194,7 @@ export function renderNoticiaHtml(htmlTemplate, rawSlug) {
         return {
             html: insertBeforeHeadClose(base, head),
             status: 404,
-            cacheControl: 'public, max-age=60',
+            cacheControl: 'no-store, max-age=0, must-revalidate',
             found: false
         };
     }
@@ -203,7 +203,7 @@ export function renderNoticiaHtml(htmlTemplate, rawSlug) {
     return {
         html: insertBeforeHeadClose(base, head),
         status: 200,
-        cacheControl: 'public, max-age=300, s-maxage=600, stale-while-revalidate=86400',
+        cacheControl: 'no-store, max-age=0, must-revalidate',
         found: true
     };
 }

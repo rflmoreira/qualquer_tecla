@@ -77,6 +77,21 @@ function assertNetlifySecurityHeaders() {
         /\[\[headers\]\]\s*for = "\/assets\/\*"\s*\[headers\.values\]\s*Cache-Control\s*=\s*"([^"]+)"/
     );
     assert.equal(assetsCache?.[1], 'public, max-age=0, must-revalidate');
+    assert.match(
+        toml,
+        /for = "\/assets\/css\/\*"\s*\[headers\.values\]\s*Cache-Control\s*=\s*"no-store, max-age=0, must-revalidate"/,
+        'CSS deve ser buscado novamente para evitar estilos persistidos'
+    );
+    assert.match(
+        toml,
+        /for = "\/\*\.html"\s*\[headers\.values\]\s*Cache-Control\s*=\s*"no-store, max-age=0, must-revalidate"/,
+        'HTML deve sair do cache para atualizar referencias de assets'
+    );
+    assert.match(
+        toml,
+        /for = "\/sw\.js"\s*\[headers\.values\]\s*Cache-Control\s*=\s*"no-store, max-age=0, must-revalidate"/,
+        'Service worker deve sempre buscar sua versao atual'
+    );
     assert.match(toml, /\[functions\."categoria-seo"\]/);
     assert.match(
         toml,
@@ -481,9 +496,24 @@ async function assertHttpSmoke() {
 
     const category = await fetchStatus('/categoria.html?slug=tech');
     assert.equal(category.status, 200);
+    assert.equal(
+        category.headers.get('cache-control'),
+        'no-store, max-age=0, must-revalidate',
+        'páginas de editoria renderizadas devem sempre atualizar o HTML'
+    );
     assert.match(category.body, /Tech/);
     assert.match(category.body, /application\/ld\+json/);
     assert.match(category.body, /categoria\.html\?slug=tech/);
+
+    const articleSlug = listPublishedSlugs()[0];
+    assert.ok(articleSlug, 'deve existir ao menos um artigo publicado para validar o prerender');
+    const articlePage = await fetchStatus(`/noticia.html?slug=${encodeURIComponent(articleSlug)}`);
+    assert.equal(articlePage.status, 200);
+    assert.equal(
+        articlePage.headers.get('cache-control'),
+        'no-store, max-age=0, must-revalidate',
+        'páginas de artigo renderizadas devem sempre atualizar o HTML'
+    );
 
     const missingCat = await fetchStatus('/categoria.html?slug=slug-inexistente-xyz');
     assert.equal(missingCat.status, 404);

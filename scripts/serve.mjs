@@ -378,7 +378,15 @@ function serveStatic(req, res, filePath) {
             return;
         }
         const ext = path.extname(filePath).toLowerCase();
-        res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+        const cacheControl = ext === '.html' || ext === '.css' || filePath === path.join(ROOT, 'sw.js')
+            ? 'no-store, max-age=0, must-revalidate'
+            : ext === '.js'
+                ? 'no-cache, must-revalidate'
+                : 'public, max-age=86400';
+        res.writeHead(200, {
+            'Content-Type': MIME[ext] || 'application/octet-stream',
+            'Cache-Control': cacheControl
+        });
         fs.createReadStream(filePath).pipe(res);
     });
 }

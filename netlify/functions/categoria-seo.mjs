@@ -55,7 +55,7 @@ function loadTemplate() {
 function htmlHeaders(cacheControl) {
     return {
         'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': cacheControl || 'public, max-age=60',
+        'Cache-Control': cacheControl || 'no-store, max-age=0, must-revalidate',
         'X-Content-Type-Options': 'nosniff'
     };
 }
@@ -88,7 +88,7 @@ export default async (req) => {
         console.error('[categoria-seo]', message);
         try {
             const template = loadTemplate();
-            const headers = htmlHeaders('public, max-age=60');
+            const headers = htmlHeaders('no-store, max-age=0, must-revalidate');
             if (req.method === 'HEAD') return new Response(null, { status: 200, headers });
             return new Response(template, { status: 200, headers });
         } catch (inner) {
