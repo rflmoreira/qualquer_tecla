@@ -5708,6 +5708,7 @@ body.iara-is-expanded .iara-launcher-row {
     transition:
         opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    overscroll-behavior: contain;
     overflow: hidden;
     z-index: 1;
 }
@@ -5910,6 +5911,8 @@ body.iara-is-expanded .iara-launcher-row {
     gap: var(--space-xl);
     box-sizing: border-box;
     padding: var(--space-xl) calc(var(--space-xl) + 2px) var(--space-xl);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
 /* Balões — Iara à esquerda */
@@ -6823,6 +6826,32 @@ body.iara-is-expanded .iara-launcher-row {
         bottom: calc(52px + 0.6rem + 40px + 18px + 0.45rem);
         right: max(var(--chrome-inline), env(safe-area-inset-right, 0px));
         left: auto;
+    }
+
+    @supports (height: 100dvh) {
+        .iara-panel {
+            height: min(48dvh, 400px);
+            max-height: calc(100dvh - 7rem);
+        }
+    }
+
+    .iara.is-keyboard-open {
+        transform: none !important;
+    }
+
+    .iara.is-keyboard-open .iara-panel {
+        position: fixed;
+        top: var(--iara-kb-top, 8px);
+        bottom: auto;
+        height: var(--iara-kb-height, min(48dvh, 400px));
+        max-height: var(--iara-kb-height, calc(100dvh - 16px));
+        transform: none;
+        transition: opacity 0.2s ease;
+        z-index: 5010;
+    }
+
+    .iara.is-keyboard-open .iara-composer.is-interactive .iara-composer__input {
+        max-height: min(6.5rem, calc(var(--iara-kb-height, 360px) * 0.28));
     }
 
     .iara-msg__text {

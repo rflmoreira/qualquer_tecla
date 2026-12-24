@@ -496,6 +496,18 @@
         let advertisingCancelRow = null;
         let advertisingAbortCtrl = null;
         let chatSessionToken = 0;
+        let keyboardOpen = false;
+        let keyboardRafId = 0;
+        let keyboardBlurTimer = null;
+        let lastKbTop = null;
+        let lastKbHeight = null;
+        let lastViewportWidth = Math.round(
+            (global.visualViewport && global.visualViewport.width) || global.innerWidth || 0
+        );
+        let baselineViewportHeight = Math.max(
+            Math.round((global.visualViewport && global.visualViewport.height) || 0),
+            Math.round(global.innerHeight || 0)
+        );
         let speech = null;
 
         const root = document.createElement('div');
@@ -663,6 +675,10 @@
                 root.style.transform = 'translateY(0)';
                 return;
             }
+            if (keyboardOpen) {
+                root.style.transform = 'none';
+                return;
+            }
             const footer = document.querySelector('.qt-footer-deck') || document.querySelector('#app-footer');
             if (!footer) return;
             const footerRect = footer.getBoundingClientRect();
@@ -818,6 +834,17 @@
             return row;
         };
 
+        const isMobileViewport = () => {
+            if (!global.matchMedia) return false;
+            return Boolean(
+                global.matchMedia('(max-width: 767.98px)').matches ||
+                    global.matchMedia('(pointer: coarse)').matches
+            );
+        };
+
+        const isComposerFocused = () =>
+            Boolean(composerInput && document.activeElement === composerInput);
+
         const resizeComposerInput = () => {
             if (!composerInput) return;
             if (composerMode !== 'advertising' || !String(composerInput.value || '').length) {
@@ -825,8 +852,150 @@
                 return;
             }
             composerInput.style.height = 'auto';
-            const nextHeight = Math.min(composerInput.scrollHeight || 0, 104);
+            let maxH = 104;
+            if (keyboardOpen && lastKbHeight) {
+                maxH = Math.max(44, Math.min(104, Math.floor(lastKbHeight * 0.28)));
+            }
+            const nextHeight = Math.min(composerInput.scrollHeight || 0, maxH);
             composerInput.style.height = nextHeight > 0 ? `${nextHeight}px` : '';
+            if (keyboardOpen) {
+                if (global.SiteScrollbar && typeof global.SiteScrollbar.refresh === 'function') {
+                    global.SiteScrollbar.refresh();
+                }
+                scrollToLatest(false);
+            }
+        };
+
+        const clearKeyboardLayout = ({ restorePosition = true } = {}) => {
+            if (!keyboardOpen && lastKbTop === null && lastKbHeight === null) return;
+            keyboardOpen = false;
+            lastKbTop = null;
+            lastKbHeight = null;
+            root.classList.remove('is-keyboard-open');
+            root.style.removeProperty('--iara-kb-top');
+            root.style.removeProperty('--iara-kb-height');
+            if (restorePosition) {
+                updateIaraPosition();
+            }
+            resizeComposerInput();
+            if (global.SiteScrollbar && typeof global.SiteScrollbar.refresh === 'function') {
+                global.SiteScrollbar.refresh();
+            }
+        };
+
+        const syncKeyboardViewport = () => {
+            const vv = global.visualViewport || null;
+            const vvWidth = Math.round((vv && vv.width) || global.innerWidth || 0);
+            const vvHeight = Math.round((vv && vv.height) || global.innerHeight || 0);
+            const vvTop = Math.max(0, Math.round((vv && vv.offsetTop) || 0));
+            const layoutHeight = Math.max(
+                Math.round(global.innerHeight || 0),
+                Math.round((document.documentElement && document.documentElement.clientHeight) || 0)
+            );
+
+            if (Math.abs(vvWidth - lastViewportWidth) > 40) {
+                lastViewportWidth = vvWidth;
+                baselineViewportHeight = Math.max(vvHeight, layoutHeight);
+            }
+
+            if (
+                !open ||
+                !isMobileViewport() ||
+                document.body.classList.contains('iara-is-expanded')
+            ) {
+                if (!isComposerFocused() && vvHeight >= baselineViewportHeight) {
+                    baselineViewportHeight = Math.max(baselineViewportHeight, vvHeight, layoutHeight);
+                }
+                clearKeyboardLayout({
+                    restorePosition: !document.body.classList.contains('iara-is-expanded')
+                });
+                return;
+            }
+
+            const focused = isComposerFocused();
+            if (!focused && vvHeight >= baselineViewportHeight) {
+                baselineViewportHeight = Math.max(baselineViewportHeight, vvHeight, layoutHeight);
+            }
+
+            // Cobre tanto resizes-visual (iOS Safari / Chrome) quanto resizes-content (Android Chrome).
+            const heightDrop = Math.max(
+                layoutHeight - vvHeight,
+                baselineViewportHeight - vvHeight
+            );
+            const detected =
+                (focused && heightDrop >= 80) ||
+                heightDrop >= 120 ||
+                (focused && vvHeight > 0 && vvHeight <= 420);
+
+            if (!detected) {
+                baselineViewportHeight = Math.max(baselineViewportHeight, vvHeight, layoutHeight);
+                clearKeyboardLayout({ restorePosition: true });
+                return;
+            }
+
+            const wasOpen = keyboardOpen;
+            const topGap = 8;
+            const bottomGap = 8;
+            const availableHeight = Math.max(160, vvHeight - topGap - bottomGap);
+            const targetHeight = Math.min(400, availableHeight);
+            const targetTop = Math.max(vvTop + topGap, vvTop + vvHeight - bottomGap - targetHeight);
+
+            keyboardOpen = true;
+            root.style.transform = 'none';
+            root.classList.add('is-keyboard-open');
+
+            if (targetTop !== lastKbTop || targetHeight !== lastKbHeight) {
+                lastKbTop = targetTop;
+                lastKbHeight = targetHeight;
+                root.style.setProperty('--iara-kb-top', `${targetTop}px`);
+                root.style.setProperty('--iara-kb-height', `${targetHeight}px`);
+                resizeComposerInput();
+                if (global.SiteScrollbar && typeof global.SiteScrollbar.refresh === 'function') {
+                    global.SiteScrollbar.refresh();
+                }
+                if (!wasOpen || nearBottom()) {
+                    scrollToLatest(true);
+                }
+            }
+        };
+
+        const scheduleViewportSync = () => {
+            if (typeof global.requestAnimationFrame !== 'function') {
+                syncKeyboardViewport();
+                return;
+            }
+            if (keyboardRafId) return;
+            keyboardRafId = global.requestAnimationFrame(() => {
+                keyboardRafId = 0;
+                syncKeyboardViewport();
+            });
+        };
+
+        const onComposerFocus = () => {
+            if (keyboardBlurTimer) {
+                clearTimeout(keyboardBlurTimer);
+                keyboardBlurTimer = null;
+            }
+            scheduleViewportSync();
+        };
+
+        const onComposerBlur = () => {
+            if (keyboardBlurTimer) {
+                clearTimeout(keyboardBlurTimer);
+                keyboardBlurTimer = null;
+            }
+            scheduleViewportSync();
+            // Cobre o fechamento animado do teclado virtual no iOS Safari.
+            keyboardBlurTimer = setTimeout(() => {
+                keyboardBlurTimer = null;
+                scheduleViewportSync();
+            }, 140);
+        };
+
+        const onOrientationChange = () => {
+            baselineViewportHeight = 0;
+            lastViewportWidth = 0;
+            scheduleViewportSync();
         };
 
         const syncComposerSendState = () => {
@@ -897,6 +1066,7 @@
             resizeComposerInput();
             syncComposerSendState();
             composerInput?.focus({ preventScroll: true });
+            scheduleViewportSync();
         };
 
         const exitAdvertisingMode = ({
@@ -922,6 +1092,9 @@
                 }
             }
             if (composerHoneypot && clearValue) composerHoneypot.value = '';
+            clearKeyboardLayout({
+                restorePosition: !document.body.classList.contains('iara-is-expanded')
+            });
             if (nextMode === 'locked') {
                 setComposerSessionLocked(true);
             } else {
@@ -1806,6 +1979,7 @@
         const clearChat = () => {
             chatSessionToken += 1;
             abortAdvertisingRequest();
+            clearKeyboardLayout({ restorePosition: false });
             typewriter.stop();
             if (speech && typeof speech.stop === 'function') speech.stop();
             speech = null;
@@ -1859,6 +2033,7 @@
                 }
             } else {
                 root.classList.remove('is-visible');
+                clearKeyboardLayout({ restorePosition: false });
                 if (wasOpen) {
                     composerSeedToken += 1;
                     typewriter.stop({ reset: true, el: composerSurface });
@@ -1957,6 +2132,14 @@
         composerForm?.addEventListener('submit', onComposerSubmit);
         composerForm?.addEventListener('keydown', onComposerKeydown);
         composerInput?.addEventListener('input', onComposerInput);
+        composerInput?.addEventListener('focus', onComposerFocus);
+        composerInput?.addEventListener('blur', onComposerBlur);
+        window.addEventListener('orientationchange', onOrientationChange, { passive: true });
+        window.addEventListener('resize', scheduleViewportSync, { passive: true });
+        if (global.visualViewport) {
+            global.visualViewport.addEventListener('resize', scheduleViewportSync);
+            global.visualViewport.addEventListener('scroll', scheduleViewportSync);
+        }
 
         launcher?.addEventListener('click', onLauncherClick);
         closeBtn?.addEventListener('click', onCloseClick);
@@ -1968,12 +2151,27 @@
         const destroy = () => {
             chatSessionToken += 1;
             abortAdvertisingRequest();
+            if (keyboardRafId && typeof global.cancelAnimationFrame === 'function') {
+                global.cancelAnimationFrame(keyboardRafId);
+                keyboardRafId = 0;
+            }
+            if (keyboardBlurTimer) {
+                clearTimeout(keyboardBlurTimer);
+                keyboardBlurTimer = null;
+            }
+            clearKeyboardLayout({ restorePosition: false });
             tipDead = true;
             clearLauncherTipTimers();
             launcher?.classList.remove('is-tip-active');
             iaraExpandedObserver.disconnect();
             window.removeEventListener('scroll', updateIaraPosition);
             window.removeEventListener('resize', updateIaraPosition);
+            window.removeEventListener('orientationchange', onOrientationChange);
+            window.removeEventListener('resize', scheduleViewportSync);
+            if (global.visualViewport) {
+                global.visualViewport.removeEventListener('resize', scheduleViewportSync);
+                global.visualViewport.removeEventListener('scroll', scheduleViewportSync);
+            }
             cleanupOrbVideos();
             if (speech) speech.stop();
             typewriter.stop();
@@ -1984,6 +2182,8 @@
             composerForm?.removeEventListener('submit', onComposerSubmit);
             composerForm?.removeEventListener('keydown', onComposerKeydown);
             composerInput?.removeEventListener('input', onComposerInput);
+            composerInput?.removeEventListener('focus', onComposerFocus);
+            composerInput?.removeEventListener('blur', onComposerBlur);
             if (root.parentNode) root.parentNode.removeChild(root);
         };
 
