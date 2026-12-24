@@ -14,6 +14,16 @@
         'Oi! Eu sou a Iara, a inteligência artificial do Qualquer Tecla. Estou por aqui para conversar, ajudar você a explorar as notícias e descobrir novos conteúdos. Fica à vontade!';
 
     const COMPOSER_SEED_TEXT = 'Oi';
+    const DEFAULT_COMPOSER_PLACEHOLDER = '';
+    const ADVERTISING_COMPOSER_PLACEHOLDER = 'Conte sua proposta...';
+    const ADVERTISING_MIN_LENGTH = 15;
+    const ADVERTISING_MAX_LENGTH = 4000;
+    const ADVERTISING_API_URL = '/api/advertising-proposal';
+    const ADVERTISING_OPTION_TITLE = 'Publicidade e parcerias';
+    const ADVERTISING_INTRO =
+        'Que bom saber do seu interesse em anunciar no Qualquer Tecla!\n\nNosso portal oferece oportunidades de divulgação para marcas, empresas, produtos e serviços relacionados ao universo da tecnologia, inteligência artificial, games, cultura digital e entretenimento.\n\nConte um pouco sobre sua ideia. Nossa equipe analisará sua proposta e entrará em contato para conversar sobre as possibilidades de parceria.';
+    const ADVERTISING_SUCCESS =
+        'Proposta enviada com sucesso! Nossa equipe recebeu sua mensagem e poderá entrar em contato para conversar sobre as possibilidades de divulgação no Qualquer Tecla. Obrigada pelo interesse!';
 
     const LAUNCHER_TIP_TEXT = 'Olá. 🖖 Posso resumir esta notícia para você, de forma objetiva e lógica.';
     const LAUNCHER_TIP_SHOW_MS = 8000;
@@ -123,13 +133,23 @@
             }
         };
 
+        const isTextControl = (el) =>
+            Boolean(el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT'));
+
         const stop = ({ reset, el } = {}) => {
             typeToken += 1;
             clearTypeTimer();
-            if (reset && el) el.textContent = '';
+            if (reset && el) {
+                if (isTextControl(el)) el.value = '';
+                else el.textContent = '';
+            }
         };
 
         const renderTyped = (el, visible, showCaret) => {
+            if (isTextControl(el)) {
+                el.value = visible;
+                return;
+            }
             el.textContent = '';
             el.appendChild(document.createTextNode(visible));
             if (showCaret) {
@@ -215,11 +235,42 @@
     /* ── Orb lazy video ───────────────────────────────────────────────────── */
 
     function initOrbVideos(root) {
-        if (!root || prefersReducedMotion()) return () => {};
+        if (!root) return () => {};
+
+        root.querySelectorAll('video.iara-orb__video').forEach((video) => {
+            try {
+                video.disablePictureInPicture = true;
+            } catch (_) { /* ignore */ }
+            try {
+                video.disableRemotePlayback = true;
+            } catch (_) { /* ignore */ }
+        });
+
+        if (prefersReducedMotion()) return () => {};
 
         const cleanups = [];
         const videos = root.querySelectorAll('video.iara-orb__video[data-orb-lazy]');
         videos.forEach((video) => {
+            const onEnterPip = () => {
+                if (
+                    document.pictureInPictureElement === video &&
+                    typeof document.exitPictureInPicture === 'function'
+                ) {
+                    document.exitPictureInPicture().catch(() => {});
+                }
+            };
+            video.addEventListener('enterpictureinpicture', onEnterPip);
+            cleanups.push(() => {
+                video.removeEventListener('enterpictureinpicture', onEnterPip);
+                if (
+                    document.pictureInPictureElement === video &&
+                    typeof document.exitPictureInPicture === 'function'
+                ) {
+                    document.exitPictureInPicture().catch(() => {});
+                }
+                try { video.pause(); } catch (_) { /* ignore */ }
+            });
+
             const sources = Array.from(video.querySelectorAll('source[data-src]'));
             if (!sources.length) return;
 
@@ -297,6 +348,12 @@
     muted
     loop
     playsinline
+    webkit-playsinline
+    disablepictureinpicture
+    disableremoteplayback
+    x-webkit-airplay="deny"
+    controlslist="nodownload noplaybackrate noremoteplayback"
+    tabindex="-1"
     preload="none"
     poster="${escapeHtml(poster)}"
     data-orb-lazy="true">
@@ -315,16 +372,22 @@
                 available: () => Boolean(ctx.summary),
                 run: null /* bound per instance */
             },
+            details: {
+                id: 'details',
+                label: 'Saiba mais',
+                available: () => Boolean(ctx.title),
+                run: null /* bound per instance */
+            },
             related: {
                 id: 'related',
                 label: 'Artigos relacionados',
                 available: () => Boolean(ctx.slug),
                 run: null /* bound per instance */
             },
-            details: {
-                id: 'details',
-                label: 'Saiba mais',
-                available: () => Boolean(ctx.title),
+            advertising: {
+                id: 'advertising',
+                label: ADVERTISING_OPTION_TITLE,
+                available: () => true,
                 run: null /* bound per instance */
             }
         };
@@ -427,6 +490,12 @@
         let composerLocked = false;
         let composerSeedReady = false;
         let composerSeedToken = 0;
+        let composerMode = 'seed'; /* 'seed' | 'locked' | 'advertising' */
+        let advertisingSubmitting = false;
+        let commercialFlowStartedAt = 0;
+        let advertisingCancelRow = null;
+        let advertisingAbortCtrl = null;
+        let chatSessionToken = 0;
         let speech = null;
 
         const root = document.createElement('div');
@@ -554,14 +623,26 @@
   </p>
   <footer class="iara-panel__footer">
     <form class="iara-composer" data-iara-composer>
-      <div
+      <input
+        type="text"
+        name="website"
+        class="visually-hidden"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+        data-iara-honeypot
+      />
+      <textarea
         class="iara-composer__input"
         data-iara-input-surface
-        role="textbox"
+        data-iara-input
+        rows="1"
+        readonly
         aria-readonly="true"
         aria-label="Mensagem para Iara"
-      ></div>
-      <input type="hidden" data-iara-input value="" />
+        placeholder=""
+        maxlength="${ADVERTISING_MAX_LENGTH}"
+      ></textarea>
       <button type="submit" class="iara-composer__send" data-iara-send aria-label="Enviar mensagem">
         <i class="ph ph-arrow-up" aria-hidden="true"></i>
       </button>
@@ -637,6 +718,7 @@
         const composerSurface = root.querySelector('[data-iara-input-surface]');
         const composerInput = root.querySelector('[data-iara-input]');
         const composerSend = root.querySelector('[data-iara-send]');
+        const composerHoneypot = root.querySelector('[data-iara-honeypot]');
 
         if (panel && !panel.hasAttribute('tabindex')) {
             panel.setAttribute('tabindex', '-1');
@@ -736,9 +818,40 @@
             return row;
         };
 
+        const resizeComposerInput = () => {
+            if (!composerInput) return;
+            if (composerMode !== 'advertising' || !String(composerInput.value || '').length) {
+                composerInput.style.height = '';
+                return;
+            }
+            composerInput.style.height = 'auto';
+            const nextHeight = Math.min(composerInput.scrollHeight || 0, 104);
+            composerInput.style.height = nextHeight > 0 ? `${nextHeight}px` : '';
+        };
+
+        const syncComposerSendState = () => {
+            if (!composerSend) return;
+            if (composerMode === 'advertising') {
+                composerSend.disabled =
+                    advertisingSubmitting || !String(composerInput?.value || '').trim();
+                return;
+            }
+            if (composerMode === 'seed') {
+                composerSend.disabled = composerLocked || !composerSeedReady;
+                return;
+            }
+            composerSend.disabled = true;
+        };
+
         const resetComposerSurface = () => {
-            if (composerSurface) composerSurface.replaceChildren();
-            if (composerInput) composerInput.value = '';
+            if (composerSurface && composerSurface !== composerInput) {
+                composerSurface.replaceChildren();
+            }
+            if (composerInput) {
+                composerInput.value = '';
+                composerInput.style.height = '';
+            }
+            if (composerHoneypot) composerHoneypot.value = '';
             composerSeedReady = false;
         };
 
@@ -747,8 +860,73 @@
             if (composerForm) {
                 composerForm.classList.toggle('is-disabled', locked);
             }
-            if (composerSend) {
-                composerSend.disabled = locked || !composerSeedReady;
+            if (composerInput && composerMode !== 'advertising') {
+                composerInput.readOnly = true;
+                composerInput.setAttribute('aria-readonly', 'true');
+            }
+            syncComposerSendState();
+        };
+
+        const disableAdvertisingCancelChip = () => {
+            if (!advertisingCancelRow) return;
+            advertisingCancelRow.querySelectorAll('.iara-chip').forEach((el) => {
+                el.disabled = true;
+            });
+            advertisingCancelRow = null;
+        };
+
+        const enterAdvertisingMode = () => {
+            composerMode = 'advertising';
+            advertisingSubmitting = false;
+            commercialFlowStartedAt = Date.now();
+            composerLocked = false;
+            if (composerForm) {
+                composerForm.classList.remove('is-disabled');
+                composerForm.classList.add('is-interactive');
+            }
+            if (composerInput) {
+                composerInput.readOnly = false;
+                composerInput.disabled = false;
+                composerInput.setAttribute('aria-readonly', 'false');
+                composerInput.placeholder = ADVERTISING_COMPOSER_PLACEHOLDER;
+                composerInput.setAttribute(
+                    'aria-label',
+                    'Descreva sua proposta de publicidade ou parceria'
+                );
+            }
+            resizeComposerInput();
+            syncComposerSendState();
+            composerInput?.focus({ preventScroll: true });
+        };
+
+        const exitAdvertisingMode = ({
+            clearValue = true,
+            disableCancel = true,
+            nextMode = 'locked'
+        } = {}) => {
+            if (disableCancel) disableAdvertisingCancelChip();
+            advertisingSubmitting = false;
+            commercialFlowStartedAt = 0;
+            composerMode = nextMode;
+            if (composerForm) {
+                composerForm.classList.remove('is-interactive');
+            }
+            if (composerInput) {
+                composerInput.placeholder = DEFAULT_COMPOSER_PLACEHOLDER;
+                composerInput.setAttribute('aria-label', 'Mensagem para Iara');
+                composerInput.readOnly = true;
+                composerInput.setAttribute('aria-readonly', 'true');
+                if (clearValue) {
+                    composerInput.value = '';
+                    composerInput.style.height = '';
+                }
+            }
+            if (composerHoneypot && clearValue) composerHoneypot.value = '';
+            if (nextMode === 'locked') {
+                setComposerSessionLocked(true);
+            } else {
+                setComposerSessionLocked(false);
+                syncComposerSendState();
             }
         };
 
@@ -1414,6 +1592,187 @@
             offerBackToMenu();
         };
 
+        let presentMenu = () => {};
+
+        const abortAdvertisingRequest = () => {
+            if (!advertisingAbortCtrl) return;
+            try {
+                advertisingAbortCtrl.abort();
+            } catch (_) { /* ignore */ }
+            advertisingAbortCtrl = null;
+        };
+
+        const mountAdvertisingCancelChip = () => {
+            disableAdvertisingCancelChip();
+            advertisingCancelRow = addActions(
+                [{ id: 'advertising-cancel', label: 'Voltar' }],
+                {
+                    onPick: () => {
+                        cancelAdvertisingFlow();
+                    }
+                }
+            );
+        };
+
+        const cancelAdvertisingFlow = () => {
+            const token = chatSessionToken;
+            if (advertisingSubmitting) {
+                abortAdvertisingRequest();
+            }
+            exitAdvertisingMode({
+                clearValue: true,
+                disableCancel: true,
+                nextMode: 'locked'
+            });
+            if (flowBusy) return;
+            if (token === chatSessionToken && open) presentMenu();
+        };
+
+        const runAdvertisingFlow = async () => {
+            if (flowBusy) return;
+            flowBusy = true;
+            const token = chatSessionToken;
+            try {
+                await say(ADVERTISING_INTRO);
+                if (token !== chatSessionToken || !open) return;
+                enterAdvertisingMode();
+                mountAdvertisingCancelChip();
+            } finally {
+                if (token === chatSessionToken) flowBusy = false;
+            }
+        };
+
+        const submitAdvertisingProposal = async () => {
+            if (composerMode !== 'advertising' || advertisingSubmitting || flowBusy) return;
+            const rawText = String(composerInput?.value || '');
+            const text = rawText.trim();
+            if (!text) return;
+
+            const token = chatSessionToken;
+
+            if (text.length < ADVERTISING_MIN_LENGTH) {
+                flowBusy = true;
+                try {
+                    await say(
+                        `Conte um pouco mais sobre sua marca ou ideia (pelo menos ${ADVERTISING_MIN_LENGTH} caracteres) para que nossa equipe possa avaliar sua proposta.`
+                    );
+                } finally {
+                    if (token === chatSessionToken) {
+                        flowBusy = false;
+                        composerInput?.focus({ preventScroll: true });
+                    }
+                }
+                return;
+            }
+
+            const draft = rawText;
+            const elapsedMs = commercialFlowStartedAt
+                ? Math.max(0, Date.now() - commercialFlowStartedAt)
+                : 0;
+            const honeypotValue = String(composerHoneypot?.value || '');
+
+            advertisingSubmitting = true;
+            flowBusy = true;
+            if (composerInput) {
+                composerInput.readOnly = true;
+                composerInput.setAttribute('aria-readonly', 'true');
+            }
+            syncComposerSendState();
+            appendUserMessage(text);
+            const loading = showLoading();
+
+            const controller =
+                typeof AbortController === 'function' ? new AbortController() : null;
+            advertisingAbortCtrl = controller;
+
+            let res = null;
+            let data = null;
+            let networkFailed = false;
+
+            try {
+                res = await fetch(ADVERTISING_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        channel: 'advertising',
+                        proposal: text,
+                        elapsedMs,
+                        website: honeypotValue,
+                        pageUrl: global.location ? global.location.href : '',
+                        articleSlug: ctx.slug,
+                        articleTitle: ctx.title
+                    }),
+                    signal: controller ? controller.signal : undefined
+                });
+                try {
+                    data = await res.json();
+                } catch (_) {
+                    data = null;
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError' && (token !== chatSessionToken || !open)) {
+                    return;
+                }
+                networkFailed = true;
+            } finally {
+                if (advertisingAbortCtrl === controller) advertisingAbortCtrl = null;
+            }
+
+            if (token !== chatSessionToken || !open) return;
+
+            loading.remove();
+
+            try {
+                if (!networkFailed && res && res.ok && data && data.ok === true) {
+                    exitAdvertisingMode({
+                        clearValue: true,
+                        disableCancel: true,
+                        nextMode: 'locked'
+                    });
+                    await say(ADVERTISING_SUCCESS);
+                    if (token === chatSessionToken && open) offerBackToMenu();
+                    return;
+                }
+
+                // Falha: mantém o fluxo comercial ativo e restaura o texto digitado.
+                if (composerInput) {
+                    composerInput.value = draft;
+                    composerInput.readOnly = false;
+                    composerInput.setAttribute('aria-readonly', 'false');
+                }
+                advertisingSubmitting = false;
+                resizeComposerInput();
+                syncComposerSendState();
+
+                let errorMsg =
+                    'Não foi possível encaminhar sua proposta no momento. Seu texto foi mantido no campo abaixo para você tentar enviar novamente.';
+                if (!networkFailed && res && res.status === 429) {
+                    errorMsg =
+                        data && data.error
+                            ? `${data.error} Seu texto foi mantido no campo abaixo.`
+                            : 'Muitas tentativas em pouco tempo. Aguarde alguns instantes e tente enviar novamente. Seu texto foi mantido no campo abaixo.';
+                } else if (!networkFailed && res && res.status === 400 && data && data.error) {
+                    errorMsg = `${data.error} Seu texto foi mantido no campo abaixo para você ajustar e tentar novamente.`;
+                }
+
+                await say(errorMsg);
+                if (token === chatSessionToken && open) {
+                    mountAdvertisingCancelChip();
+                    composerInput?.focus({ preventScroll: true });
+                }
+            } finally {
+                if (token === chatSessionToken) {
+                    advertisingSubmitting = false;
+                    flowBusy = false;
+                    syncComposerSendState();
+                }
+            }
+        };
+
         const ACTIONS = buildActions(ctx);
         ACTIONS.summarize.run = runSummarizeFlow;
         ACTIONS.related.run = runRelatedFlow;
@@ -1429,11 +1788,10 @@
                 flowBusy = false;
             }
         };
+        ACTIONS.advertising.run = runAdvertisingFlow;
 
         const availableActions = () =>
             Object.values(ACTIONS).filter((a) => a.available());
-
-        let presentMenu = () => {};
 
         const startGreeting = async () => {
             if (greeted) return;
@@ -1446,11 +1804,18 @@
             Boolean(messagesEl?.querySelector('.iara-chip:not([disabled])'));
 
         const clearChat = () => {
+            chatSessionToken += 1;
+            abortAdvertisingRequest();
             typewriter.stop();
             if (speech && typeof speech.stop === 'function') speech.stop();
             speech = null;
             flowBusy = false;
             greeted = false;
+            exitAdvertisingMode({
+                clearValue: true,
+                disableCancel: true,
+                nextMode: 'seed'
+            });
             setPresence('Online', { recording: false });
             const scroller = messagesScroller();
             if (scroller) scroller.replaceChildren();
@@ -1531,12 +1896,23 @@
         const onCloseClick = () => setOpen(false);
 
         const submitComposer = async () => {
-            if (composerLocked || !composerSeedReady) return;
+            if (composerMode === 'advertising') {
+                await submitAdvertisingProposal();
+                return;
+            }
+            if (composerMode !== 'seed' || composerLocked || !composerSeedReady) return;
             const text = COMPOSER_SEED_TEXT;
             resetComposerSurface();
             appendUserMessage(text);
+            composerMode = 'locked';
             setComposerSessionLocked(true);
             await startGreeting();
+        };
+
+        const onComposerInput = () => {
+            if (composerMode !== 'advertising') return;
+            resizeComposerInput();
+            syncComposerSendState();
         };
 
         const onComposerSubmit = (e) => {
@@ -1546,7 +1922,13 @@
 
         const onComposerKeydown = (e) => {
             if (e.key !== 'Enter' || e.shiftKey) return;
-            if (composerLocked || !composerSeedReady) return;
+            if (composerMode === 'advertising') {
+                if (advertisingSubmitting || flowBusy) return;
+                e.preventDefault();
+                submitComposer();
+                return;
+            }
+            if (composerMode !== 'seed' || composerLocked || !composerSeedReady) return;
             e.preventDefault();
             submitComposer();
         };
@@ -1574,6 +1956,7 @@
 
         composerForm?.addEventListener('submit', onComposerSubmit);
         composerForm?.addEventListener('keydown', onComposerKeydown);
+        composerInput?.addEventListener('input', onComposerInput);
 
         launcher?.addEventListener('click', onLauncherClick);
         closeBtn?.addEventListener('click', onCloseClick);
@@ -1583,6 +1966,8 @@
         showLauncherTip();
 
         const destroy = () => {
+            chatSessionToken += 1;
+            abortAdvertisingRequest();
             tipDead = true;
             clearLauncherTipTimers();
             launcher?.classList.remove('is-tip-active');
@@ -1598,6 +1983,7 @@
             closeBtn?.removeEventListener('click', onCloseClick);
             composerForm?.removeEventListener('submit', onComposerSubmit);
             composerForm?.removeEventListener('keydown', onComposerKeydown);
+            composerInput?.removeEventListener('input', onComposerInput);
             if (root.parentNode) root.parentNode.removeChild(root);
         };
 

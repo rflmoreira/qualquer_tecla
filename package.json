@@ -12,7 +12,7 @@
     "test:unit": "node test/smoke.mjs",
     "test:nav": "node test/partial-navigation.mjs",
     "test:audio": "node scripts/run-audio-tests.mjs",
-    "test:all": "node scripts/check-js.mjs && node test/smoke.mjs && node test/partial-navigation.mjs && node test/lofi-metadata-timeout.mjs && node test/http-api-security.mjs && node scripts/run-audio-tests.mjs",
+    "test:all": "node scripts/check-js.mjs && node test/smoke.mjs && node test/partial-navigation.mjs && node test/lofi-metadata-timeout.mjs && node test/http-api-security.mjs && node test/advertising-proposal-api.mjs && node scripts/run-audio-tests.mjs",
     "test:e2e": "node test/e2e/authors-social-crud.mjs && node test/e2e/wordmark-resize-cleanup.mjs && node test/e2e/iara-lofi-continuity.mjs"
   },
   "dependencies": {

@@ -9,7 +9,6 @@
     margin: 0 0 1rem;
     padding: 0.65rem 0.9rem;
     border: 1px solid var(--border-muted);
-    border-left: 3px solid var(--brand-mustard);
     border-radius: var(--radius-md);
     background: var(--surface);
     color: var(--text-primary, #0c0c0c);
@@ -17,35 +16,31 @@
     line-height: var(--leading-normal);
 }
 
-[data-theme='dark'] .admin-prototype-banner {
-    background: var(--surface);
-    border-color: var(--border-muted);
-    border-left-color: var(--brand-mustard);
-    color: #f2f2f3;
-}
-
 /*
- * Sidebar — tokens por tema.
- * Light: rail editorial neutro (sem subtom quente).
- * Dark: chrome premium preto/ouro.
+ * Sidebar — chrome escuro permanente (mesma regra do site público:
+ * navegação escura nos dois temas, canvas editorial claro no light).
+ * Os tokens abaixo NÃO herdam do canvas (--surface/--text-primary):
+ * são próprios do chrome para não acompanhar a inversão de tema.
  */
 .admin-sidebar {
     --admin-sidebar-width: 250px;
-    --admin-sb-bg: var(--surface);
-    --admin-sb-fg: #0c0c0c;
-    --admin-sb-fg-muted: #5a6268;
-    --admin-sb-fg-soft: color-mix(in srgb, var(--admin-sb-fg) 62%, transparent);
-    --admin-sb-border: var(--border-muted);
-    --admin-sb-hover-bg: color-mix(in srgb, #0c0c0c 4.5%, transparent);
-    --admin-sb-hover-fg: var(--brand-accent-ink);
+    --admin-sidebar-chrome: var(--qualquer-tecla-black);
+    --admin-sidebar-chrome-fg: var(--qualquer-tecla-white);
+    --admin-sb-bg: var(--admin-sidebar-chrome);
+    --admin-sb-fg: var(--admin-sidebar-chrome-fg);
+    --admin-sb-fg-muted: rgba(255, 255, 255, 0.52);
+    --admin-sb-fg-soft: rgba(255, 255, 255, 0.7);
+    --admin-sb-border: var(--qualquer-tecla-border);
+    --admin-sb-hover-bg: rgba(255, 255, 255, 0.06);
+    --admin-sb-hover-fg: var(--brand-mustard, var(--qualquer-tecla-gold-bright));
     --admin-sb-active-bg: var(--brand-mustard, var(--qualquer-tecla-gold-bright));
     --admin-sb-active-fg: var(--qualquer-tecla-black);
-    --admin-sb-user-bg: color-mix(in srgb, var(--surface) 55%, transparent);
-    --admin-sb-user-border: var(--border-muted);
-    --admin-sb-avatar-bg: var(--surface-muted);
-    --admin-sb-shadow: 1px 0 0 var(--border-muted);
-    --admin-sb-panel-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
-    --admin-sb-focus-ring: var(--brand-accent-ink);
+    --admin-sb-user-bg: color-mix(in srgb, #fff 5%, transparent);
+    --admin-sb-user-border: color-mix(in srgb, #fff 8%, transparent);
+    --admin-sb-avatar-bg: var(--qualquer-tecla-black);
+    --admin-sb-shadow: none;
+    --admin-sb-panel-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    --admin-sb-focus-ring: var(--brand-mustard, var(--qualquer-tecla-gold-bright));
 
     width: var(--admin-sidebar-width);
     background: var(--admin-sb-bg);
@@ -63,24 +58,6 @@
         box-shadow var(--duration-emphasized) ease;
     z-index: 30;
     isolation: isolate;
-}
-
-[data-theme='dark'] .admin-sidebar {
-    --admin-sb-bg: var(--qualquer-tecla-black);
-    --admin-sb-fg: var(--qualquer-tecla-white);
-    --admin-sb-fg-muted: rgba(255, 255, 255, 0.52);
-    --admin-sb-fg-soft: rgba(255, 255, 255, 0.7);
-    --admin-sb-border: var(--qualquer-tecla-border);
-    --admin-sb-hover-bg: rgba(255, 255, 255, 0.06);
-    --admin-sb-hover-fg: var(--brand-mustard, var(--qualquer-tecla-gold-bright));
-    --admin-sb-active-bg: var(--brand-mustard, var(--qualquer-tecla-gold-bright));
-    --admin-sb-active-fg: var(--qualquer-tecla-black);
-    --admin-sb-user-bg: color-mix(in srgb, #fff 5%, transparent);
-    --admin-sb-user-border: color-mix(in srgb, #fff 8%, transparent);
-    --admin-sb-avatar-bg: var(--qualquer-tecla-black);
-    --admin-sb-shadow: none;
-    --admin-sb-panel-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-    --admin-sb-focus-ring: var(--brand-mustard, var(--qualquer-tecla-gold-bright));
 }
 
 .admin-sidebar-compact {
@@ -208,12 +185,29 @@
     color: var(--text-primary);
 }
 
-[data-theme='light'] .admin-sidebar-logo .qt-footer-wordmark .brand-word--lead,
-[data-theme='light'] .admin-sidebar-logo .qt-footer-wordmark .brand-word--mark {
-    color: var(--qualquer-tecla-gold);
+[data-theme='light'] .admin-modal-close:focus-visible,
+[data-theme='light'] .auto-fill-banner-close:focus-visible,
+[data-theme='light'] .md-editor-expand:focus-visible,
+[data-theme='light'] .md-toolbar-btn:focus-visible,
+[data-theme='light'] .md-toolbar-btn:active,
+[data-theme='light'] .image-pick-search-clear:focus-visible,
+[data-theme='light'] .image-pick-search-clear:active,
+[data-theme='light'] .article-advanced-toggle:active,
+[data-theme='light'] .article-advanced-toggle[aria-expanded='true'],
+[data-theme='light'] .article-advanced-toggle:focus-visible,
+[data-theme='light'] .dashboard-panel-link:focus-visible,
+[data-theme='light'] .dashboard-page .dashboard-feed-actions .admin-btn-icon:focus-visible {
+    color: var(--brand-mustard);
 }
 
-[data-theme='light'] .admin-sidebar-toggle:focus-visible,
+[data-theme='light'] .admin-modal-close:hover,
+[data-theme='light'] .admin-modal-close:focus-visible,
+[data-theme='light'] .auto-fill-banner-close:hover,
+[data-theme='light'] .auto-fill-banner-close:focus-visible {
+    background: transparent;
+    box-shadow: none;
+}
+
 [data-theme='light'] .auto-fill-banner > .ph-sparkle,
 [data-theme='light'] .auto-fill-banner-sparkle > .ph-sparkle,
 [data-theme='light'] .article-editor-header-note > .ph-sparkle,
@@ -224,56 +218,142 @@
 [data-theme='light'] .import-md-dropzone-loading .ph-spinner,
 [data-theme='light'] .import-md-file-icon,
 [data-theme='light'] .import-preview-header-label i,
-[data-theme='light'] .admin-modal-close:focus-visible,
-[data-theme='light'] .auto-fill-banner-close:focus-visible,
-[data-theme='light'] .md-editor-expand:focus-visible,
-[data-theme='light'] .md-toolbar-btn:focus-visible,
-[data-theme='light'] .md-toolbar-btn:active,
 [data-theme='light'] .editorial-preview-frame .article-outro .article-source-link:focus-visible,
-[data-theme='light'] .image-pick-search-bar:focus-within .image-pick-search-field > i,
-[data-theme='light'] .image-pick-search-clear:focus-visible,
-[data-theme='light'] .image-pick-search-clear:active,
-[data-theme='light'] .article-advanced-toggle:active,
-[data-theme='light'] .article-advanced-toggle[aria-expanded='true'],
-[data-theme='light'] .article-advanced-toggle:focus-visible,
-[data-theme='light'] .article-advanced-toggle:active > i,
-[data-theme='light'] .article-advanced-toggle:active > svg,
-[data-theme='light'] .article-advanced-toggle:active .ph,
-[data-theme='light'] .article-advanced-toggle[aria-expanded='true'] > i,
-[data-theme='light'] .article-advanced-toggle[aria-expanded='true'] > svg,
-[data-theme='light'] .article-advanced-toggle[aria-expanded='true'] .ph,
-[data-theme='light'] .article-advanced-toggle:focus-visible > i,
-[data-theme='light'] .article-advanced-toggle:focus-visible > svg,
-[data-theme='light'] .article-advanced-toggle:focus-visible .ph,
-[data-theme='light'] .dashboard-panel-link:focus-visible,
-[data-theme='light'] .dashboard-page .dashboard-feed-actions .admin-btn-icon:focus-visible {
-    color: var(--brand-accent-ink);
+[data-theme='light'] .image-pick-search-bar:focus-within .image-pick-search-field > i {
+    color: var(--text-primary);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    [data-theme='light'] .admin-sidebar-toggle:hover,
     [data-theme='light'] .admin-theme-setting .admin-action:hover,
     [data-theme='light'] .admin-modal-close:hover,
     [data-theme='light'] .auto-fill-banner-close:hover,
     [data-theme='light'] .admin-social-url:hover,
     [data-theme='light'] .md-editor-expand:hover,
     [data-theme='light'] .md-toolbar-btn:hover,
-    [data-theme='light'] .editorial-preview-frame .article-outro .article-source-link:hover,
     [data-theme='light'] .image-pick-search-clear:hover,
     [data-theme='light'] .article-advanced-toggle:hover,
     [data-theme='light'] .article-advanced-toggle:hover > i,
     [data-theme='light'] .article-advanced-toggle:hover > svg,
     [data-theme='light'] .article-advanced-toggle:hover .ph,
     [data-theme='light'] .dashboard-panel-link:hover,
-    [data-theme='light'] .dashboard-feed-title-link:hover,
+    [data-theme='light'] .dashboard-feed-title-link:hover {
+        color: var(--brand-accent-ink);
+    }
+
     [data-theme='light'] .dashboard-page .dashboard-feed-actions .admin-btn-icon:hover {
         color: var(--brand-accent-ink);
+        background: transparent;
+        border-color: transparent;
     }
 }
 
 [data-theme='light'] .admin-page {
-    --bs-link-color: var(--brand-accent-ink);
-    --bs-link-hover-color: var(--brand-accent-ink-hover);
+    --bs-link-color: var(--text-primary);
+    --bs-link-hover-color: var(--brand-mustard-hover);
+}
+
+[data-theme='light'] .admin-page .admin-action--primary,
+[data-theme='light'] .admin-page .btn-primary,
+[data-theme='light'] .admin-page .btn-warning {
+    color: var(--qualquer-tecla-black);
+    background-color: var(--brand-mustard);
+    border-color: var(--brand-mustard);
+}
+
+[data-theme='light'] .admin-page .admin-action--primary:hover,
+[data-theme='light'] .admin-page .admin-action--primary:active,
+[data-theme='light'] .admin-page .btn-primary:hover,
+[data-theme='light'] .admin-page .btn-primary:active,
+[data-theme='light'] .admin-page .btn-warning:hover,
+[data-theme='light'] .admin-page .btn-warning:active {
+    color: var(--qualquer-tecla-black);
+    background-color: var(--brand-mustard-hover);
+    border-color: var(--brand-mustard-hover);
+}
+
+[data-theme='light'] .admin-page .admin-action--ghost:hover,
+[data-theme='light'] .admin-page .admin-action--ghost:focus-visible,
+[data-theme='light'] .admin-page .admin-action--ghost:active,
+[data-theme='light'] .admin-page .admin-btn-icon:hover,
+[data-theme='light'] .admin-page .admin-btn-icon:focus-visible,
+[data-theme='light'] .admin-page .admin-btn-icon:active {
+    color: var(--qualquer-tecla-black);
+    background-color: var(--brand-mustard-hover);
+    border-color: var(--brand-mustard-hover);
+}
+
+[data-theme='light'] .admin-page .admin-action--ghost:focus:not(:focus-visible),
+[data-theme='light'] .admin-page .admin-btn-icon:focus:not(:focus-visible) {
+    color: var(--text-secondary);
+    background: transparent;
+    border-color: transparent;
+    outline: none;
+    box-shadow: none;
+}
+
+[data-theme='light'] .admin-page .admin-action--ghost:disabled,
+[data-theme='light'] .admin-page .admin-btn-icon:disabled {
+    color: var(--text-secondary);
+    background: transparent;
+    border-color: transparent;
+}
+
+
+
+[data-theme='light'] .admin-page .form-control:focus,
+[data-theme='light'] .admin-page .form-select:focus,
+[data-theme='light'] .admin-page .form-check-input:focus {
+    border-color: var(--brand-mustard);
+    box-shadow: 0 0 0 1px var(--brand-mustard);
+}
+
+[data-theme='light'] .admin-page .admin-pagination .page-link,
+[data-theme='light'] .admin-page .pagination .page-link,
+[data-theme='light'] .admin-page .admin-table-pagination .page-link {
+    color: var(--text-primary);
+    border-color: var(--border-muted);
+}
+
+[data-theme='light'] .admin-page .admin-pagination .page-item.active .page-link,
+[data-theme='light'] .admin-page .pagination .page-item.active .page-link,
+[data-theme='light'] .admin-page .admin-table-pagination .page-item.active .page-link {
+    color: var(--qualquer-tecla-black);
+    background: var(--brand-mustard);
+    border-color: var(--brand-mustard);
+}
+
+[data-theme='light'] .admin-page .admin-pagination .page-link:hover,
+[data-theme='light'] .admin-page .pagination .page-link:hover,
+[data-theme='light'] .admin-page .admin-table-pagination .page-link:hover,
+[data-theme='light'] .admin-page .admin-pagination .page-link:focus-visible,
+[data-theme='light'] .admin-page .pagination .page-link:focus-visible,
+[data-theme='light'] .admin-page .admin-table-pagination .page-link:focus-visible {
+    color: var(--qualquer-tecla-black);
+    background: var(--brand-mustard);
+    border-color: var(--brand-mustard);
+}
+
+[data-theme='light'] .admin-page .page-item.disabled .page-link {
+    color: var(--text-secondary);
+    background: var(--surface-muted);
+    border-color: var(--border-muted);
+}
+
+[data-theme='light'] .admin-page .tooltip .tooltip-inner {
+    color: var(--qualquer-tecla-white);
+    background: var(--qualquer-tecla-black);
+}
+
+[data-theme='light'] .admin-page .tooltip .tooltip-arrow::before {
+    border-top-color: var(--qualquer-tecla-black);
+    border-bottom-color: var(--qualquer-tecla-black);
+}
+
+[data-theme='light'] .admin-page .admin-action--primary:focus-visible,
+[data-theme='light'] .admin-page .btn-primary:focus-visible,
+[data-theme='light'] .admin-page .btn-warning:focus-visible {
+    outline: 2px solid var(--brand-mustard-hover);
+    outline-offset: 2px;
 }
 
 [data-theme='light'] .admin-page .form-select {
@@ -2411,6 +2491,29 @@ body.login-bg-modal-open {
 }
 
 .admin-page {
+    /*
+     * Chrome do painel — mesma regra do site público (navegação escura nos
+     * dois temas). Tokens próprios: não herdam do canvas para não inverter
+     * junto com o tema claro/escuro.
+     */
+    --admin-chrome-surface: var(--qualquer-tecla-black);
+    --admin-chrome-fg: var(--qualquer-tecla-white);
+    --admin-chrome-fg-muted: rgba(255, 255, 255, 0.62);
+    --admin-chrome-fg-soft: rgba(255, 255, 255, 0.78);
+    --admin-chrome-border: rgba(255, 255, 255, 0.1);
+    --admin-chrome-border-strong: rgba(255, 255, 255, 0.16);
+    --admin-chrome-hover: rgba(255, 255, 255, 0.06);
+    --admin-chrome-accent: var(--brand-mustard);
+    --admin-chrome-accent-fg: var(--qualquer-tecla-black);
+
+    /*
+     * Dentro do chrome o acento volta a ser a mostarda canônica: o
+     * --brand-accent-ink neutro do tema claro existe para o canvas claro.
+     */
+    --brand-accent-ink: var(--brand-mustard);
+    --brand-accent-ink-hover: var(--brand-mustard-hover);
+    --focus-ring-color: var(--brand-mustard);
+
     --bs-primary: var(--qualquer-tecla-gold-bright);
     --bs-primary-rgb: 212, 175, 55;
     --bs-warning: var(--brand-mustard);
@@ -2687,14 +2790,15 @@ body.login-bg-modal-open {
     color: var(--text-primary);
 }
 
+/* Cabeçalho de tabela = faixa de chrome; corpo segue o canvas. */
 .admin-table thead th {
-    background: var(--surface-muted);
-    border-bottom: 1px solid var(--border-muted);
+    background: var(--admin-chrome-surface);
+    border-bottom: 1px solid var(--admin-chrome-border);
     font-size: var(--text-ui-2xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--text-secondary);
+    color: var(--admin-chrome-fg-muted);
     padding: 0.75rem 1rem;
     white-space: nowrap;
 }
@@ -2703,6 +2807,7 @@ body.login-bg-modal-open {
     padding: 0.85rem 1rem;
     border-bottom: 1px solid var(--border-hairline);
     vertical-align: middle;
+    background: var(--surface);
 }
 
 .admin-table tbody tr:last-child td {
@@ -5263,19 +5368,24 @@ body.article-editor-page.modal-open {
     max-height: 100%;
 }
 
+/*
+ * Topo do editor = chrome escuro permanente (como masthead/subnav do site):
+ * cabeçalho + etapas. O corpo das etapas, formulários e preview seguem canvas.
+ */
 .article-editor-top {
     position: sticky;
     top: 0;
     z-index: 25;
     flex-shrink: 0;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border-muted);
+    background: var(--admin-chrome-surface);
+    color: var(--admin-chrome-fg);
+    border-bottom: 1px solid var(--admin-chrome-border);
 }
 
 .article-editor-header {
     padding: 0.85rem 1.5rem;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border-hairline);
+    background: transparent;
+    border-bottom: 1px solid var(--admin-chrome-border);
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -5308,7 +5418,7 @@ body.article-editor-page.modal-open {
     margin: 0;
     line-height: var(--leading-tight);
     letter-spacing: -0.015em;
-    color: var(--text-primary);
+    color: var(--admin-chrome-fg);
 }
 
 .article-editor-header-heading .admin-badge {
@@ -5324,6 +5434,7 @@ body.article-editor-page.modal-open {
     padding-inline: 0;
     min-height: 0;
     padding-block: 0;
+    color: var(--admin-chrome-fg-muted);
 }
 
 .article-editor-header-note {
@@ -5333,7 +5444,7 @@ body.article-editor-page.modal-open {
     gap: 0.45rem;
     font-size: var(--text-ui-compact);
     line-height: var(--leading-normal);
-    color: var(--text-secondary);
+    color: var(--admin-chrome-fg-muted);
     max-width: 42rem;
 }
 
@@ -5351,8 +5462,8 @@ body.article-editor-page.modal-open {
 
 .article-editor-header-note code {
     font-size: 0.82em;
-    color: var(--text-primary);
-    background: var(--surface-muted);
+    color: var(--admin-chrome-fg);
+    background: var(--admin-chrome-hover);
     padding: 0.1em 0.35em;
     border-radius: var(--radius-xs);
 }
@@ -5550,11 +5661,11 @@ body.article-editor-page.modal-open {
     }
 }
 
-/* Step navigation */
+/* Step navigation — dentro do chrome escuro do editor */
 .article-steps {
     display: flex;
     gap: 0;
-    background: var(--surface);
+    background: transparent;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
@@ -5573,7 +5684,7 @@ body.article-editor-page.modal-open {
     padding: 0.75rem 0.85rem;
     border: none;
     background: transparent;
-    color: var(--text-secondary);
+    color: var(--admin-chrome-fg-muted);
     font-family: var(--font-ui);
     font-size: var(--text-ui-compact);
     font-weight: 600;
@@ -5585,6 +5696,7 @@ body.article-editor-page.modal-open {
     justify-content: center;
     gap: var(--space-sm);
     -webkit-tap-highlight-color: transparent;
+    transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
 }
 
 .article-step-btn .step-label-short {
@@ -5592,20 +5704,26 @@ body.article-editor-page.modal-open {
 }
 
 @media (hover: hover) and (pointer: fine) {
-.article-step-btn:hover {
-    color: var(--text-primary);
-    background: var(--surface-muted);
+    .article-step-btn:hover {
+        color: var(--admin-chrome-fg);
+        background: var(--admin-chrome-hover);
     }
 }
 
+.article-step-btn:focus-visible {
+    outline: 2px solid var(--admin-chrome-accent);
+    outline-offset: -2px;
+    color: var(--admin-chrome-fg);
+}
+
 .article-step-btn.active {
-    color: var(--text-primary);
-    border-bottom-color: var(--qualquer-tecla-gold);
-    background: var(--surface);
+    color: var(--admin-chrome-fg);
+    border-bottom-color: var(--admin-chrome-accent);
+    background: transparent;
 }
 
 .article-step-btn.completed {
-    color: var(--text-primary);
+    color: var(--admin-chrome-fg-soft);
 }
 
 .article-step-num {
@@ -5617,22 +5735,23 @@ body.article-editor-page.modal-open {
     justify-content: center;
     font-size: var(--text-meta);
     font-weight: 700;
-    background: var(--surface-muted);
-    border: 1px solid var(--border-muted);
+    background: transparent;
+    border: 1px solid var(--admin-chrome-border-strong);
+    color: var(--admin-chrome-fg-soft);
     flex-shrink: 0;
     transition: transform var(--admin-motion-base) var(--admin-ease-out);
 }
 
 .article-step-btn.active .article-step-num {
-    background: var(--qualquer-tecla-gold-bright);
-    border-color: var(--qualquer-tecla-gold-bright);
-    color: var(--qualquer-tecla-black);
+    background: var(--admin-chrome-accent);
+    border-color: var(--admin-chrome-accent);
+    color: var(--admin-chrome-accent-fg);
 }
 
 .article-step-btn.completed .article-step-num {
-    background: color-mix(in srgb, var(--admin-success) 15%, transparent);
-    border-color: color-mix(in srgb, var(--admin-success) 35%, transparent);
-    color: var(--admin-success);
+    background: transparent;
+    border-color: color-mix(in srgb, var(--admin-success) 62%, var(--admin-chrome-border));
+    color: color-mix(in srgb, var(--admin-success) 72%, #fff);
 }
 
 /* Step panels */
@@ -5941,13 +6060,41 @@ body.article-editor-page.modal-open {
     flex-shrink: 0;
 }
 
+/* Cabeçalho de modal = chrome escuro (barra de título), corpo/footer = canvas. */
 .admin-page .modal-header {
     padding: 1.1rem 1.35rem;
-    border-bottom: 1px solid var(--admin-chrome-border, var(--border-muted));
+    border-bottom: 1px solid var(--admin-chrome-border);
     align-items: flex-start;
     flex-shrink: 0;
     gap: var(--space-xl);
-    background: color-mix(in srgb, var(--surface-muted) 28%, var(--admin-chrome-bg, var(--surface)));
+    background: var(--admin-chrome-surface);
+    color: var(--admin-chrome-fg);
+}
+
+.admin-page .modal-header .modal-title,
+.admin-page .modal-header .admin-modal-heading {
+    color: var(--admin-chrome-fg);
+}
+
+.admin-page .modal-header .admin-modal-lead,
+.admin-page .modal-header .modal-heading-note {
+    color: var(--admin-chrome-fg-muted);
+}
+
+.admin-page .modal-header .admin-modal-close {
+    color: var(--admin-chrome-fg-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .admin-page .modal-header .admin-modal-close:hover {
+        color: var(--admin-chrome-accent);
+    }
+}
+
+.admin-page .modal-header .admin-modal-close:focus-visible {
+    color: var(--admin-chrome-accent);
+    outline: 2px solid var(--admin-chrome-accent);
+    outline-offset: 2px;
 }
 
 .admin-page .modal-title {
@@ -7194,14 +7341,16 @@ body.article-editor-page.modal-open {
     outline-offset: var(--admin-focus-offset);
 }
 
-/* Rail tipográfico — texto + / , sem chips */
+/* Rail tipográfico — texto + / , sem chips (chrome escuro, como a subnav do site) */
 .dashboard-rail {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0;
-    padding: 0 0 0.8rem;
-    border-bottom: 1px solid var(--border-hairline);
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--admin-chrome-border);
+    background: var(--admin-chrome-surface);
+    border-radius: var(--radius-md);
 }
 
 .dashboard-rail-link {
@@ -7210,7 +7359,7 @@ body.article-editor-page.modal-open {
     align-items: center;
     padding: 0.15rem 0;
     margin-right: 1.3rem;
-    color: var(--text-primary);
+    color: var(--admin-chrome-fg);
     text-decoration: none;
     font-family: var(--font-ui);
     font-size: 0.9rem;
@@ -7234,8 +7383,8 @@ body.article-editor-page.modal-open {
     right: -0.8rem;
     top: 50%;
     transform: translateY(-52%);
-    color: var(--text-secondary);
-    opacity: 0.55;
+    color: var(--admin-chrome-fg-muted);
+    opacity: 0.7;
     pointer-events: none;
     font-weight: 400;
     font-size: 0.88em;
@@ -7243,15 +7392,15 @@ body.article-editor-page.modal-open {
 
 @media (hover: hover) and (pointer: fine) {
     .dashboard-rail-link:hover {
-        color: var(--text-primary);
-        opacity: 0.55;
+        color: var(--admin-chrome-accent);
+        opacity: 1;
         background: none;
     }
 }
 
 .dashboard-rail-link:focus,
 .dashboard-rail-link:active {
-    color: var(--text-primary);
+    color: var(--admin-chrome-fg);
     opacity: 1;
     background: none;
     outline: none;

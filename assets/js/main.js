@@ -3485,25 +3485,52 @@ function ensureCommentsRoot() {
 function hideCommentsPanelImmediate() {
     const panel = document.getElementById('commentsOffcanvas');
     if (panel) {
-        if (window.bootstrap && window.bootstrap.Offcanvas) {
-            const inst = window.bootstrap.Offcanvas.getInstance(panel);
-            if (inst && typeof inst.hide === 'function') {
-                try {
-                    inst.hide();
-                } catch (_) { /* ignore */ }
-            }
-        }
+        const inst =
+            window.bootstrap && window.bootstrap.Offcanvas
+                ? window.bootstrap.Offcanvas.getInstance(panel)
+                : null;
         panel.classList.remove('show', 'showing', 'hiding');
         panel.removeAttribute('aria-modal');
         panel.removeAttribute('role');
         panel.setAttribute('aria-hidden', 'true');
+        if (inst) {
+            if (inst._scrollBar && typeof inst._scrollBar.reset === 'function') {
+                try {
+                    inst._scrollBar.reset();
+                } catch (_) { /* ignore */ }
+            }
+            if (typeof inst.dispose === 'function') {
+                try {
+                    inst.dispose();
+                } catch (_) { /* ignore */ }
+            }
+        }
     }
     document.querySelectorAll('.offcanvas-backdrop').forEach((el) => {
-        if (!document.querySelector('.offcanvas.show')) el.remove();
+        if (!document.querySelector('.offcanvas.show, .offcanvas.showing')) el.remove();
     });
     const root = document.getElementById('comments-root');
     if (root) root.innerHTML = '';
     window.__qualquerTeclaCommentsArticle = null;
+    if (
+        document.body &&
+        !document.querySelector('.offcanvas.show, .offcanvas.showing, .modal.show')
+    ) {
+        if (
+            document.body.hasAttribute('data-bs-overflow') ||
+            document.body.style.overflow === 'hidden'
+        ) {
+            document.body.style.removeProperty('overflow');
+            document.body.removeAttribute('data-bs-overflow');
+        }
+        if (document.body.hasAttribute('data-bs-padding-right')) {
+            document.body.style.removeProperty('padding-right');
+            document.body.removeAttribute('data-bs-padding-right');
+        }
+    }
+    if (window.SiteScrollbar && typeof window.SiteScrollbar.refresh === 'function') {
+        window.SiteScrollbar.refresh();
+    }
 }
 
 function cleanupCurrentPage(options = {}) {

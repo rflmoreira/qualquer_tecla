@@ -7,6 +7,7 @@ import { handleAiSummaryApi } from '../scripts/ai-summary-api.mjs';
 import { handleArticleAudioApi } from '../scripts/article-audio/service.mjs';
 import { handleGoogleImagesApi } from '../scripts/google-images-api.mjs';
 import { handleUnsplashBackgroundApi } from '../scripts/unsplash-background-api.mjs';
+import { handleAdvertisingProposalApi } from '../scripts/advertising-proposal-api.mjs';
 
 // 1. Matriz completa SameSite
 const targetHttps = new URL('https://qualquertecla.com.br/api/ai-summary');
@@ -120,6 +121,41 @@ try {
         body: '{}'
     });
     assert.notEqual(aiStillAllowed.status, 429, 'Bucket de ai-summary deve permanecer isolado de google-images');
+
+    // 3f. advertising-proposal: Origin estrangeiro + Referer válido -> 403 sem CORS aberto; bucket isolado
+    const advBlocked = await handleAdvertisingProposalApi(
+        new URL('http://127.0.0.1:8765/api/advertising-proposal'),
+        'POST',
+        {
+            clientIp: testIp,
+            origin: 'https://evil.example',
+            referer: 'http://127.0.0.1:8765/noticia.html',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+                channel: 'advertising',
+                proposal: 'Proposta de teste para validar bloqueio same-origin.',
+                elapsedMs: 3000
+            })
+        }
+    );
+    assert.equal(advBlocked.status, 403, 'advertising-proposal deve bloquear Origin estrangeiro mesmo com Referer local');
+    assert.equal(advBlocked.headers['Access-Control-Allow-Origin'], undefined, 'advertising-proposal não deve ampliar CORS');
+
+    const advSameSite = await handleAdvertisingProposalApi(
+        new URL('http://127.0.0.1:8765/api/advertising-proposal'),
+        'POST',
+        {
+            clientIp: testIp,
+            origin: 'http://127.0.0.1:8765',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+                channel: 'advertising',
+                proposal: 'Proposta de teste para validar isolamento do rate limit.',
+                elapsedMs: 3000
+            })
+        }
+    );
+    assert.notEqual(advSameSite.status, 429, 'Bucket de advertising-proposal deve permanecer isolado de google-images');
 } finally {
     if (prevLocal == null) delete process.env.QT_ALLOW_LOCAL_ADMIN_API;
     else process.env.QT_ALLOW_LOCAL_ADMIN_API = prevLocal;

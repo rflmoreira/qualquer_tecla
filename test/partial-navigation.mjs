@@ -1008,6 +1008,47 @@ async function runTests() {
     }
     console.log('✓ 4. Erro de rede recuperável sem reload e fallback para HTML incompatível');
 
+    // 4b. Navegação parcial fecha #commentsOffcanvas aberto via closeTransientOverlays()
+    {
+        let commentsHiddenCount = 0;
+        const commentsPanel = {
+            id: 'commentsOffcanvas',
+            classList: {
+                _set: new Set(['show']),
+                contains(c) { return this._set.has(c); },
+                remove(...cs) { cs.forEach((c) => this._set.delete(c)); }
+            },
+            removeAttribute() {},
+            setAttribute() {}
+        };
+        const env = createTransitionHarness({
+            docs: {
+                '/politica-editorial.html': {
+                    url: 'https://qualquertecla.com.br/politica-editorial.html',
+                    title: 'Política Editorial'
+                }
+            }
+        });
+        const origGetById = env.doc.getElementById.bind(env.doc);
+        env.doc.getElementById = (id) => (id === 'commentsOffcanvas' ? commentsPanel : origGetById(id));
+        env.windowObj.bootstrap = {
+            Offcanvas: {
+                getInstance(el) {
+                    if (el !== commentsPanel) return null;
+                    return {
+                        hide() {
+                            commentsHiddenCount += 1;
+                            commentsPanel.classList.remove('show', 'showing');
+                        }
+                    };
+                }
+            }
+        };
+        await env.windowObj.SitePageTransition.go('https://qualquertecla.com.br/politica-editorial.html');
+        assert.equal(commentsHiddenCount, 1, 'Navegação parcial deve chamar hide() em #commentsOffcanvas aberto');
+    }
+    console.log('✓ 4b. Fechamento de #commentsOffcanvas em navegação parcial');
+
     // 5. Proteção de MediaSession do Lo-Fi no ArticleListen + unmount()
     {
         const mediaSessionActions = new Map();
@@ -1131,13 +1172,13 @@ async function runTests() {
         const expectedScriptVersions = {
             'page-loader.js': '20261205pjax7',
             'keycap-logo.js': '20261204pjax1',
-            'page-transition.js': '20261218refine1',
+            'page-transition.js': '20261223scroll1',
             'layout.js': '20261218refine1',
             'public-skeleton.js': '20261204pjax1',
-            'article-listen.js': '20261206mustard1',
-            'main.js': '20261218cache1',
+            'article-listen.js': '20261218audio2',
+            'main.js': '20261223scroll1',
             'pwa-install.js': '20261218refine1',
-            'simple-scrollbar-init.js': '20261205loader2'
+            'simple-scrollbar-init.js': '20261223scroll1'
         };
         for (const file of htmlFiles) {
             const html = loadSource(file);

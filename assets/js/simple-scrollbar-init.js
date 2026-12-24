@@ -28,7 +28,8 @@
     let started = false;
     let pageBridgeInstalled = false;
     let lockBound = false;
-    let pageLockCount = 0;
+    const activeBlockingOffcanvases = new Map();
+    let scrollRestoreSeq = 0;
     let nativeScrollTo = null;
     let nativeScrollBy = null;
     let nativeScrollYDesc = null;
@@ -200,6 +201,7 @@
     }
 
     function scrollTo() {
+        scrollRestoreSeq += 1;
         const scroller = getPageScroller();
         const parsed = parseScrollArgs(arguments);
         if (scroller) {
@@ -217,6 +219,7 @@
     }
 
     function scrollBy() {
+        scrollRestoreSeq += 1;
         const scroller = getPageScroller();
         const parsed = parseScrollArgs(arguments);
         if (scroller) {
@@ -310,19 +313,52 @@
         return el.id === 'mobileMenu' || el.id === 'commentsOffcanvas';
     }
 
+    function isOffcanvasOpenOrTransitioning(el) {
+        return Boolean(
+            el &&
+                el.isConnected &&
+                (el.classList.contains('show') ||
+                    el.classList.contains('showing') ||
+                    el.classList.contains('hiding'))
+        );
+    }
+
+    function syncBlockingOffcanvases() {
+        for (const [el, state] of activeBlockingOffcanvases.entries()) {
+            if (!el || !el.isConnected || (state !== 'opening' && !isOffcanvasOpenOrTransitioning(el))) {
+                activeBlockingOffcanvases.delete(el);
+            }
+        }
+    }
+
+    function hasActiveBlockingOffcanvas() {
+        syncBlockingOffcanvases();
+        if (activeBlockingOffcanvases.size > 0) return true;
+        const ids = ['mobileMenu', 'commentsOffcanvas'];
+        for (let i = 0; i < ids.length; i += 1) {
+            if (isOffcanvasOpenOrTransitioning(document.getElementById(ids[i]))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     function isSearchOpen() {
         return document.documentElement.classList.contains('search-open');
     }
 
     function restorePageScrollTop(scroller, top) {
         if (!scroller) return;
+        const seq = ++scrollRestoreSeq;
         scroller.scrollTop = top;
         // Mudar overflow pode zerar scrollTop no Chromium; reaplicar em frames seguintes.
         requestAnimationFrame(() => {
+            if (seq !== scrollRestoreSeq) return;
             if (!scroller.isConnected) return;
             if (scroller.dataset.ssLocked === '1') return;
             scroller.scrollTop = top;
             requestAnimationFrame(() => {
+                if (seq !== scrollRestoreSeq) return;
                 if (!scroller.isConnected) return;
                 if (scroller.dataset.ssLocked === '1') return;
                 scroller.scrollTop = top;
@@ -334,7 +370,7 @@
         const scroller = getPageScroller();
         if (!scroller) return;
         const shouldLock =
-            pageLockCount > 0 ||
+            hasActiveBlockingOffcanvas() ||
             isSearchOpen() ||
             document.documentElement.classList.contains('pix-modal-open') ||
             document.body.classList.contains('iara-is-expanded');
@@ -360,7 +396,7 @@
             'show.bs.offcanvas',
             (ev) => {
                 if (!isBlockingOffcanvas(ev.target)) return;
-                pageLockCount += 1;
+                activeBlockingOffcanvases.set(ev.target, 'opening');
                 applyPageLock();
             },
             true
@@ -369,6 +405,7 @@
             'shown.bs.offcanvas',
             (ev) => {
                 if (!isBlockingOffcanvas(ev.target)) return;
+                activeBlockingOffcanvases.set(ev.target, 'open');
                 applyPageLock();
                 refresh();
             },
@@ -379,6 +416,7 @@
             'hide.bs.offcanvas',
             (ev) => {
                 if (!isBlockingOffcanvas(ev.target)) return;
+                activeBlockingOffcanvases.set(ev.target, 'closing');
                 applyPageLock();
             },
             true
@@ -387,7 +425,7 @@
             'hidden.bs.offcanvas',
             (ev) => {
                 if (!isBlockingOffcanvas(ev.target)) return;
-                pageLockCount = Math.max(0, pageLockCount - 1);
+                activeBlockingOffcanvases.delete(ev.target);
                 applyPageLock();
                 refresh();
             },

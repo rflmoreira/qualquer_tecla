@@ -456,6 +456,120 @@ async function assertHttpSmoke() {
         assert.equal(mainEl.parentNode.id, 'page-scroll', '#main-content deve ser movido para dentro de #page-scroll');
     }
 
+    // Regressão: Orb da Iara não pode entrar em PiP / Remote Playback
+    {
+        const iaraSource = fs.readFileSync(path.join(ROOT, 'assets/js/iara.js'), 'utf8');
+        const styleSource = fs.readFileSync(path.join(ROOT, 'assets/css/style.css'), 'utf8');
+        assert.match(iaraSource, /disablepictureinpicture/, 'orbMarkup deve definir atributo disablepictureinpicture');
+        assert.match(iaraSource, /disableremoteplayback/, 'orbMarkup deve definir atributo disableremoteplayback');
+        assert.match(iaraSource, /disablePictureInPicture\s*=\s*true/, 'initOrbVideos deve definir video.disablePictureInPicture = true');
+        assert.match(iaraSource, /enterpictureinpicture/, 'initOrbVideos deve proteger contra enterpictureinpicture');
+        assert.match(styleSource, /\.iara-orb__video\s*\{[^}]*pointer-events:\s*none;/, '.iara-orb__video deve ter pointer-events: none');
+    }
+
+    // Regressão: remoção abrupta de #commentsOffcanvas não pode travar o scroll nem restaurar scroll antigo após scrollTo(0)
+    {
+        const ssSource = fs.readFileSync(path.join(ROOT, 'assets/js/simple-scrollbar-init.js'), 'utf8');
+        const docListeners = new Map();
+        const rafQueue = [];
+        const scroller = {
+            isConnected: true,
+            scrollTop: 420,
+            scrollHeight: 2000,
+            clientHeight: 800,
+            dataset: {},
+            style: {},
+            scrollTo(opts) {
+                this.scrollTop = opts && opts.top != null ? Number(opts.top) : 0;
+            },
+            scrollBy(opts) {
+                this.scrollTop += opts && opts.top != null ? Number(opts.top) : 0;
+            },
+            addEventListener() {}
+        };
+        const pageRoot = {
+            id: 'page-scroll',
+            isConnected: true,
+            contains: () => false,
+            querySelector: (sel) => (sel === ':scope > .ss-wrapper > .ss-content' ? scroller : null),
+            'data-simple-scrollbar': { moveBar() {} }
+        };
+        let commentsConnected = true;
+        const commentsPanel = {
+            id: 'commentsOffcanvas',
+            get isConnected() { return commentsConnected; },
+            classList: {
+                _set: new Set(['show']),
+                contains(c) { return this._set.has(c); },
+                add(c) { this._set.add(c); },
+                remove(c) { this._set.delete(c); }
+            }
+        };
+        const body = {
+            classList: { contains: () => false },
+            childNodes: [],
+            contains: () => false
+        };
+        const docEl = {
+            classList: { add() {}, remove() {}, contains: () => false }
+        };
+        const sandbox = {
+            window: null,
+            document: {
+                body,
+                documentElement: docEl,
+                getElementById(id) {
+                    if (id === 'page-scroll') return pageRoot;
+                    if (id === 'commentsOffcanvas' && commentsConnected) return commentsPanel;
+                    return null;
+                },
+                querySelectorAll: () => [],
+                addEventListener(type, fn) {
+                    if (!docListeners.has(type)) docListeners.set(type, []);
+                    docListeners.get(type).push(fn);
+                }
+            },
+            MutationObserver: class {
+                observe() {}
+                disconnect() {}
+            },
+            SimpleScrollbar: {
+                initEl(el) { el['data-simple-scrollbar'] = { moveBar() {} }; }
+            },
+            Event: class { constructor(type) { this.type = type; } },
+            requestAnimationFrame(cb) {
+                rafQueue.push(cb);
+                return rafQueue.length;
+            },
+            scrollTo() {},
+            scrollBy() {},
+            dispatchEvent() {}
+        };
+        sandbox.window = sandbox;
+        vm.runInNewContext(ssSource, sandbox);
+        sandbox.SiteScrollbar.init();
+
+        // 1. show.bs.offcanvas trava o scroller
+        (docListeners.get('show.bs.offcanvas') || []).forEach((fn) => fn({ target: commentsPanel }));
+        assert.equal(scroller.dataset.ssLocked, '1', 'show.bs.offcanvas em #commentsOffcanvas deve travar o scroller');
+        assert.equal(scroller.style.overflow, 'hidden', 'overflow do scroller deve ficar hidden enquanto travado');
+
+        // 2. Remoção abrupta sem hidden.bs.offcanvas + refresh() deve destravar
+        commentsConnected = false;
+        sandbox.SiteScrollbar.refresh();
+        assert.equal(scroller.dataset.ssLocked, '0', 'refresh() após remover #commentsOffcanvas deve destravar o scroller');
+        assert.equal(scroller.style.overflow, '', 'overflow do scroller deve ser limpo ao destravar');
+
+        // 3. scrollTo(0) após unlock deve cancelar rAF de restauração do scroll antigo (420)
+        sandbox.SiteScrollbar.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        assert.equal(scroller.scrollTop, 0);
+        while (rafQueue.length > 0) {
+            const cb = rafQueue.shift();
+            cb();
+        }
+        assert.equal(scroller.scrollTop, 0, 'rAF pendente não pode restaurar scroll antigo (420) após scrollTo(0)');
+    }
+
     const activeHtmlFiles = [
         'index.html',
         'noticia.html',

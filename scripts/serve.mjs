@@ -12,6 +12,10 @@ import { fileURLToPath } from 'node:url';
 import { getGoogleImagesProviders } from './google-images-fetch.mjs';
 import { handleGoogleImagesApi } from './google-images-api.mjs';
 import { handleAiSummaryApi } from './ai-summary-api.mjs';
+import {
+    handleAdvertisingProposalApi,
+    isAdvertisingEmailConfigured
+} from './advertising-proposal-api.mjs';
 import { handleArticleAudioApi } from './article-audio/service.mjs';
 import { isGeminiTtsConfigured } from './article-audio/tts.mjs';
 import { handleUnsplashBackgroundApi } from './unsplash-background-api.mjs';
@@ -141,6 +145,45 @@ async function handleAiSummaryHttp(req, res, reqUrl) {
     }
 
     const out = await handleAiSummaryApi(reqUrl, req.method || 'GET', {
+        clientIp,
+        origin: (req.headers.origin || '').toString(),
+        referer: (req.headers.referer || '').toString(),
+        headers: req.headers,
+        body: bodyText
+    });
+    Object.entries(out.headers || {}).forEach(([key, value]) => res.setHeader(key, value));
+    res.writeHead(out.status);
+    res.end(out.body || '');
+    return true;
+}
+
+/** Propostas comerciais da Iara (Publicidade e parcerias) via Resend REST. */
+async function handleAdvertisingProposalHttp(req, res, reqUrl) {
+    if (reqUrl.pathname.replace(/\/+$/, '') !== '/api/advertising-proposal') return false;
+
+    const clientIp =
+        (req.headers['x-forwarded-for'] || '').toString().split(',')[0].trim() ||
+        req.socket?.remoteAddress ||
+        '';
+
+    let bodyText = '';
+    if ((req.method || 'GET').toUpperCase() === 'POST') {
+        bodyText = await readRequestBody(req, 16_000);
+    }
+
+    if (bodyText === '__TOO_LARGE__') {
+        res.writeHead(413, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(
+            JSON.stringify({
+                ok: false,
+                code: 'PAYLOAD_TOO_LARGE',
+                error: 'Payload muito grande.'
+            })
+        );
+        return true;
+    }
+
+    const out = await handleAdvertisingProposalApi(reqUrl, req.method || 'GET', {
         clientIp,
         origin: (req.headers.origin || '').toString(),
         referer: (req.headers.referer || '').toString(),
@@ -419,6 +462,7 @@ const server = http.createServer(async (req, res) => {
 
     if (await handleGoogleImagesHttp(req, res, reqUrl)) return;
     if (await handleAiSummaryHttp(req, res, reqUrl)) return;
+    if (await handleAdvertisingProposalHttp(req, res, reqUrl)) return;
     if (await handleArticleAudioHttp(req, res, reqUrl)) return;
     if (await handleUnsplashBackgroundHttp(req, res, reqUrl)) return;
     if (handleNoticiaSeo(req, res, reqUrl)) return;
@@ -471,6 +515,7 @@ server.listen(PORT, '127.0.0.1', () => {
     console.info('[serve] admin: http://127.0.0.1:' + PORT + '/admin/nova-noticia.html');
     console.info('[serve] imagens (Serper): /api/google-images/search?query=tecnologia');
     console.info('[serve] resumo IA (Groq): POST /api/ai-summary');
+    console.info('[serve] publicidade Iara (Resend): POST /api/advertising-proposal');
     console.info('[serve] áudio matéria (Gemini Leda): POST /api/article-audio/generate · GET /api/article-audio');
     console.info('[serve] fundo Unsplash: /api/unsplash/background?collection=…');
     const providers = getGoogleImagesProviders();
@@ -500,6 +545,13 @@ server.listen(PORT, '127.0.0.1', () => {
     } else {
         console.info(
             '[serve] Unsplash: defina UNSPLASH_ACCESS_KEY no .env (https://unsplash.com/oauth/applications)'
+        );
+    }
+    if (isAdvertisingEmailConfigured()) {
+        console.info('[serve] Resend ativo — envio de propostas comerciais da Iara disponível');
+    } else {
+        console.info(
+            '[serve] Resend: defina RESEND_API_KEY e ADVERTISING_EMAIL_FROM (domínio verificado) no .env para ativar o envio real de propostas'
         );
     }
 });

@@ -343,6 +343,30 @@
         }
 
         try {
+            const commentsPanel = document.getElementById('commentsOffcanvas');
+            if (
+                commentsPanel &&
+                (commentsPanel.classList.contains('show') ||
+                    commentsPanel.classList.contains('showing'))
+            ) {
+                const inst =
+                    global.bootstrap &&
+                    global.bootstrap.Offcanvas &&
+                    global.bootstrap.Offcanvas.getInstance(commentsPanel);
+                if (inst && typeof inst.hide === 'function') {
+                    inst.hide();
+                } else {
+                    commentsPanel.classList.remove('show', 'showing', 'hiding');
+                    commentsPanel.removeAttribute('aria-modal');
+                    commentsPanel.removeAttribute('role');
+                    commentsPanel.setAttribute('aria-hidden', 'true');
+                }
+            }
+        } catch (_) {
+            /* ignore */
+        }
+
+        try {
             document.querySelectorAll('.main-header .dropdown-toggle.show').forEach((btn) => {
                 if (global.bootstrap && global.bootstrap.Dropdown) {
                     const inst = global.bootstrap.Dropdown.getInstance(btn);
